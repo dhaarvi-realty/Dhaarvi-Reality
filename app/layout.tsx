@@ -32,7 +32,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} antialiased`}>
+    // data-intro is set before hydration by the intro loader script.
+    <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${inter.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-linen font-body text-espresso">
         <SmoothScroll />
         <Header />

@@ -73,9 +73,82 @@
 }
 
 @layer base {
+  /* Cormorant's default old-style figures make "01" read as "OI". */
+  .font-display {
+    font-variant-numeric: lining-nums;
+  }
   body {
     background-color: var(--linen);
     color: var(--espresso);
     font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}
+
+/* ---------- Intro loader (homepage, first visit per session) ----------
+   <html data-intro> is set by an inline script before first paint
+   (components/home/IntroLoader.tsx). Pure CSS so it never waits on JS;
+   finished by 1.2s. Never shown with reduced motion. */
+.intro-loader {
+  display: none;
+}
+html[data-intro] .intro-loader {
+  display: grid;
+  animation: intro-out 0.3s var(--ease-luxe) 0.9s forwards;
+}
+.intro-emblem {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: intro-in 0.5s var(--ease-luxe) forwards;
+}
+.intro-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-line 0.6s var(--ease-luxe) 0.3s forwards;
+}
+@keyframes intro-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .intro-loader {
+    display: none;
+  }
+}
+
+/* ---------- Marquee (testimonials) ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-group:hover .marquee,
+.marquee-group:focus-within .marquee,
+.marquee-paused {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
   }
 }

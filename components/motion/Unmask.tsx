@@ -36,7 +36,7 @@ export function Unmask({ children, className }: { children: ReactNode; className
       transition={transition}
     >
       <motion.div
-        className="h-full w-full"
+        className="relative h-full w-full"
         style={{ scale }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 0.25 }}

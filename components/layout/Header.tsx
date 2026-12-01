@@ -49,7 +49,7 @@ export function Header() {
         className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,padding] duration-700 ease-luxe motion-reduce:duration-200 ${
           solid
             ? "border-olive/10 bg-linen/90 py-3 backdrop-blur-xl"
-            : "border-transparent bg-transparent py-5"
+            : "border-transparent bg-transparent pt-9 pb-5" /* clears the hero's 28px frame */
         }`}
       >
         <div className="container-site flex items-center justify-between gap-6">

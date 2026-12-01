@@ -7,34 +7,40 @@ export const EASE_STD = [0.4, 0, 0.2, 1] as const;
 ```
 
 ## LineReveal
+Put `whileInView` on the overflow-hidden **wrapper**, never on the moving line: a line pushed 110% down inside its mask is fully clipped, so an observer on the line never fires and the heading stays invisible. The wrapper's `"shown"` state reaches the line through variants.
+Start values live in motion values (not `initial`) so the server HTML and first client render match; reduced motion swaps travel for opacity after mount. Live version: `components/motion/LineReveal.tsx`.
 ```tsx
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode, ElementType } from "react";
-import { EASE_LUXE } from "./ease";
+import { useEffect, type ElementType, type ReactNode } from "react";
+import { motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
+import { DURATION, EASE_LUXE, STAGGER } from "./ease";
 
-export function LineReveal({ lines, as: Tag = "h2", className }: { lines: ReactNode[]; as?: ElementType; className?: string }) {
-  const reduce = useReducedMotion();
+export function LineReveal({ lines, as: Tag = "h2", className, delay = 0 }: { lines: ReactNode[]; as?: ElementType; className?: string; delay?: number }) {
   return (
     <Tag className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em]">
-          <motion.span
-            className="block"
-            initial={reduce ? { opacity: 0 } : { y: "110%" }}
-            whileInView={reduce ? { opacity: 1 } : { y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: reduce ? 0.2 : 1.1, ease: EASE_LUXE, delay: reduce ? 0 : i * 0.12 }}
-          >
-            {line}
-          </motion.span>
-        </span>
+        <motion.span key={i} className="block overflow-hidden pb-[0.08em]" whileInView="shown" viewport={{ once: true, amount: 0.6 }}>
+          <Line delay={delay + i * STAGGER.lines}>{line}</Line>
+        </motion.span>
       ))}
     </Tag>
   );
 }
+
+function Line({ children, delay }: { children: ReactNode; delay: number }) {
+  const reduce = useReducedMotion();
+  const y = useMotionValue("110%");
+  const opacity = useMotionValue(1);
+  useEffect(() => { if (reduce) { y.set("0%"); opacity.set(0); } }, [reduce, y, opacity]);
+  const variants: Variants = {
+    shown: { y: "0%", opacity: 1, transition: { duration: reduce ? DURATION.reduced : DURATION.lineReveal, ease: EASE_LUXE, delay: reduce ? 0 : delay } },
+  };
+  return <motion.span className="block" style={{ y, opacity }} variants={variants}>{children}</motion.span>;
+}
 // <LineReveal as="h1" lines={["Find your place.", <em key="a" className="italic text-champagne">Own your landmark.</em>]} />
 ```
+
+> FadeUp, Unmask and GoldRule in `components/motion/` use the same hydration-safe pattern (start values in motion values, reduced-motion swap after mount). Reuse those components rather than re-deriving them from the shorter recipes below.
 
 ## FadeUp and Stagger
 ```tsx
