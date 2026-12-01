@@ -1,0 +1,135 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { enquireLink, heroRoutes, mainNav } from "@/content/navigation";
+import { useScrolled } from "@/components/motion";
+import { buttonClass } from "@/components/ui/Button";
+import { MenuIcon } from "@/components/ui/icons";
+import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
+
+/** Header height in its solid state; non-hero pages are padded by this much. */
+export const HEADER_SPACER = "h-[68px] lg:h-20";
+
+export function isHeroRoute(pathname: string) {
+  return heroRoutes.includes(pathname);
+}
+
+/**
+ * Fixed header. Over an olive hero it starts transparent with logo-light;
+ * after 40px of scroll (or on pages without a hero) it turns linen with blur
+ * and logo-gold.
+ */
+export function Header() {
+  const pathname = usePathname();
+  const scrolled = useScrolled(40);
+  const solid = !isHeroRoute(pathname) || scrolled;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }, []);
+  const navigateFromMenu = useCallback(() => setMenuOpen(false), []);
+
+  const ring = solid ? "focus-visible:ring-clay" : "focus-visible:ring-champagne";
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-sm bg-clay px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-linen focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+
+      <header
+        className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,padding] duration-700 ease-luxe motion-reduce:duration-200 ${
+          solid
+            ? "border-olive/10 bg-linen/90 py-3 backdrop-blur-xl"
+            : "border-transparent bg-transparent py-5"
+        }`}
+      >
+        <div className="container-site flex items-center justify-between gap-6">
+          <Link
+            href="/"
+            aria-label="Dhaarvi Realty, home"
+            className={`relative block rounded-sm focus-visible:outline-none focus-visible:ring-2 ${ring}`}
+          >
+            {/* Both logos are rendered and cross-faded so the swap never flashes. */}
+            <span
+              className={`block transition-opacity duration-700 ease-luxe ${solid ? "opacity-0" : "opacity-100"}`}
+            >
+              <Logo tone="light" eager className="h-11 w-auto lg:h-14" />
+            </span>
+            <span
+              aria-hidden
+              className={`absolute inset-0 transition-opacity duration-700 ease-luxe ${solid ? "opacity-100" : "opacity-0"}`}
+            >
+              <Logo tone="gold" eager className="h-11 w-auto lg:h-14" />
+            </span>
+          </Link>
+
+          <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
+            <ul className="flex items-center gap-8">
+              {mainNav.map((link) => {
+                const current = link.href === pathname;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={current ? "page" : undefined}
+                      className={`relative py-2 text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-500 ease-std focus-visible:outline-none focus-visible:ring-2 ${ring} ${
+                        solid ? "text-olive hover:text-clay" : "text-linen hover:text-champagne"
+                      } after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-700 after:ease-luxe ${
+                        current ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link
+              href={enquireLink.href}
+              className={buttonClass(solid ? "primary" : "onDark", "px-5 py-3")}
+            >
+              {enquireLink.label}
+            </Link>
+          </nav>
+
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+            className={`-mr-2 grid h-11 w-11 place-items-center rounded-sm transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 lg:hidden ${ring} ${
+              solid ? "text-olive" : "text-linen"
+            }`}
+          >
+            <MenuIcon />
+          </button>
+        </div>
+      </header>
+
+      <MobileMenu
+        open={menuOpen}
+        pathname={pathname}
+        onClose={closeMenu}
+        onNavigate={navigateFromMenu}
+      />
+    </>
+  );
+}
+
+/** Keeps content clear of the fixed header on pages without a hero. */
+export function HeaderSpacer() {
+  const pathname = usePathname();
+  if (isHeroRoute(pathname)) return null;
+  return <div aria-hidden className={HEADER_SPACER} />;
+}

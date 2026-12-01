@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { FadeUp, LineReveal, Stagger, Unmask } from "@/components/motion";
+import { ButtonLink } from "@/components/ui/Button";
 import { readTokens } from "@/lib/tokens";
 
 // Temporary Phase 0 page: shows every token from styles/tokens.css so the
@@ -40,15 +43,71 @@ export default function TokensPage() {
   const nonColour = tokens.filter((t) => !t.value.startsWith("#"));
 
   return (
-    <main>
+    <div>
+      {/* Temporary hero (Phase 1): lets the transparent header be checked. Phase 2 replaces it. */}
+      <section className="flex min-h-[85svh] items-end bg-olive text-linen">
+        <div className="container-site pt-40 pb-24 md:pb-32">
+          <FadeUp>
+            <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-tagline text-tagline-dark">
+              <span aria-hidden className="h-px w-8 bg-current" />
+              {TAGLINE}
+            </p>
+          </FadeUp>
+          <LineReveal
+            as="h1"
+            className="mt-6 font-display text-[clamp(3.25rem,7vw,6.5rem)] font-normal leading-[0.98] text-linen"
+            lines={["Find your place.", <em key="accent" className="text-champagne italic">Own your landmark.</em>]}
+          />
+          <FadeUp delay={0.3}>
+            <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-sand md:text-[17px]">
+              [PLACEHOLDER] One-line intro. This hero is a stand-in so the header can be checked; the
+              real hero arrives in Phase 2.
+            </p>
+          </FadeUp>
+          <FadeUp delay={0.4} className="mt-10 flex flex-wrap gap-4">
+            <ButtonLink href="/properties" variant="onDark" arrow>
+              Explore properties
+            </ButtonLink>
+            <ButtonLink href="/contact" variant="outlineOnDark">
+              Talk to us
+            </ButtonLink>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Motion primitives check */}
+      <section className="container-site py-24 md:py-36">
+        <Label>Phase 1 · Motion primitives</Label>
+        <LineReveal
+          className="mt-6 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05] text-olive"
+          lines={["LineReveal, FadeUp", <em key="accent" className="text-clay italic">and Unmask.</em>]}
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-[7fr_5fr] md:items-center">
+          <Unmask className="rounded-sm">
+            <div className="grid aspect-[4/3] place-items-center bg-sand">
+              <Image src="/brand/emblem-gold.png" alt="" width={565} height={424} className="w-1/3" />
+            </div>
+          </Unmask>
+          <Stagger as="ul" itemAs="li" className="space-y-4">
+            {["FadeUp: 28px rise (16px on mobile), 0.9s", "Stagger: 0.08s between siblings", "Reduced motion: 0.2s fade only"].map(
+              (text) => (
+                <span key={text} className="block rounded-sm bg-white p-5 text-sm">
+                  {text}
+                </span>
+              ),
+            )}
+          </Stagger>
+        </div>
+      </section>
+
       {/* Intro */}
       <section className="container-site py-24 md:py-36">
         <Label>Phase 0 · Token check</Label>
-        <h1 className="mt-6 font-display text-[clamp(3.25rem,7vw,6.5rem)] font-normal leading-[0.98] text-olive">
+        <h2 className="mt-6 font-display text-[clamp(3.25rem,7vw,6.5rem)] font-normal leading-[0.98] text-olive">
           Linen &amp; Olive
           <br />
           <em className="text-clay">tokens on screen.</em>
-        </h1>
+        </h2>
         <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-taupe md:text-[17px]">
           Every value below is read from styles/tokens.css and rendered through its Tailwind
           class. If a swatch looks wrong, the mapping in app/globals.css is wrong.
@@ -194,6 +253,6 @@ export default function TokensPage() {
           ))}
         </dl>
       </section>
-    </main>
+    </div>
   );
 }
