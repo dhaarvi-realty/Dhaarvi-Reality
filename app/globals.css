@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Only scan app code for class names, not docs or agent notes. */
+@source not "../.claude";
+@source not "../docs";
+
+/*
+ * Tailwind theme mapped from styles/tokens.css.
+ * Values live only in tokens.css; this block just exposes them as utilities.
+ * `reference` stops Tailwind re-emitting these on :root, where names shared
+ * with tokens.css (--radius-sm, --ease-luxe, --shadow-raised...) would
+ * otherwise point at themselves.
+ */
+@theme inline reference {
+  /* Drop Tailwind's default palette. transparent / current / inherit are
+     built into the utilities, so they keep working. */
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-linen: var(--linen);
+  --color-sand: var(--sand);
+  --color-sage-tint: var(--sage-tint);
+  --color-white: var(--white);
+
+  /* Brand */
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-clay-hover: var(--clay-hover);
+
+  /* Text */
+  --color-espresso: var(--espresso);
+  --color-taupe: var(--taupe);
+
+  /* Gold */
+  --color-gold-rich: var(--gold-rich);
+  --color-gold-light: var(--gold-light);
+  --color-champagne: var(--champagne);
+
+  /* Tagline */
+  --color-tagline-light: var(--tagline-on-light);
+  --color-tagline-dark: var(--tagline-on-dark);
+  --tracking-tagline: var(--tagline-tracking);
+
+  /* Type: next/font variables first, tokens.css fallbacks after */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-luxe: var(--ease-luxe);
+  --ease-std: var(--ease-std);
+
+  /* Layout */
+  --container-site: var(--container);
+  --radius-sm: var(--radius-sm);
+  --shadow-raised: var(--shadow-raised);
+}
+
+/* 1240px container with 24 / 40 / 64px side padding */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--linen);
+    color: var(--espresso);
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}

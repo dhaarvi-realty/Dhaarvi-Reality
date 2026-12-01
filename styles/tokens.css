@@ -1,0 +1,42 @@
+/* Dhaarvi Realty — Linen & Olive theme (final). Import once in app/globals.css. */
+:root {
+  /* Surfaces */
+  --linen:      #FAF7F2; /* page background */
+  --sand:       #EFE6D8; /* alternate sections */
+  --sage-tint:  #E3E8E0; /* tags, soft fills */
+  --white:      #FFFFFF; /* cards, forms */
+
+  /* Brand */
+  --olive:      #3E4A42; /* hero, footer, headings */
+  --olive-deep: #2F3A33; /* hover / pressed on olive */
+  --sage:       #9FB3A1; /* accents, dividers, icons (never text) */
+  --clay:       #8A5A3C; /* primary buttons and links on light (5.5:1) */
+  --clay-hover: #74492F;
+
+  /* Text */
+  --espresso:   #2F2A26; /* body text (13.3:1 on linen) */
+  --taupe:      #6B5950; /* secondary text (6.2:1 on linen) */
+
+  /* Gold (from the logo) */
+  --gold-rich:  #926B28;
+  --gold-light: #D9B375;
+  --champagne:  #E8D3A6; /* text and buttons on olive (6.3:1) */
+
+  /* Tagline */
+  --tagline-on-light: #745D3B; /* bronze, as in the logo */
+  --tagline-on-dark:  #E8D3A6; /* champagne */
+  --tagline-tracking: 0.28em;
+
+  /* Type */
+  --font-display: "Cormorant Garamond", Georgia, serif; /* headings, accent line italic */
+  --font-body:    "Inter", system-ui, sans-serif;
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-std:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --container: 1240px;
+  --radius-sm: 2px;
+  --shadow-raised: 0 30px 80px -30px rgba(47, 42, 38, 0.30);
+}
