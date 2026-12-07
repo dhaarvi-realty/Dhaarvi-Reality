@@ -1,8 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { whatsappHref } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
-/** Floating WhatsApp button, bottom-right on every page. */
+/** Property detail pages have their own Enquire + WhatsApp bar instead. */
+const isPropertyDetail = (pathname: string) => /^\/properties\/[^/]+\/?$/.test(pathname);
+
+/** Floating WhatsApp button, bottom-right on every page except property detail. */
 export function WhatsAppButton() {
+  const pathname = usePathname();
+  if (isPropertyDetail(pathname)) return null;
   return (
     <a
       href={whatsappHref()}

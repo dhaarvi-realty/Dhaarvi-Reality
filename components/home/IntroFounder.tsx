@@ -5,7 +5,7 @@ import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
 /** Section 5: magazine spread. Portrait over a sand block that bleeds off the left edge. */
-export function IntroFounder() {
+export function IntroFounder({ numbered = true, aboutLink = true }: { numbered?: boolean; aboutLink?: boolean }) {
   return (
     <section aria-label="Our story" className="overflow-hidden bg-linen py-24 md:py-36">
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
@@ -25,7 +25,7 @@ export function IntroFounder() {
 
         {/* Story */}
         <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7 lg:pt-6">
-          <SectionHeading number="01" eyebrow="Our story" title={["A personal approach", "to landmark homes."]} />
+          <SectionHeading number={numbered ? "01" : undefined} eyebrow="Our story" title={["A personal approach", "to landmark homes."]} />
           <Stagger className="mt-10 max-w-[56ch] space-y-5 text-base leading-relaxed text-espresso md:text-[17px]">
             {founder.story.map((p) => (
               <p key={p}>{p}</p>
@@ -43,11 +43,13 @@ export function IntroFounder() {
             </Stagger>
           )}
 
-          <FadeUp className="mt-12">
-            <ButtonLink href="/about" variant="text" arrow>
-              Our story
-            </ButtonLink>
-          </FadeUp>
+          {aboutLink && (
+            <FadeUp className="mt-12">
+              <ButtonLink href="/about" variant="text" arrow>
+                Our story
+              </ButtonLink>
+            </FadeUp>
+          )}
         </div>
       </div>
     </section>

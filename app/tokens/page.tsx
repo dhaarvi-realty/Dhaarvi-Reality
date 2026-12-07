@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { readTokens } from "@/lib/tokens";
 
 export const metadata: Metadata = {
-  title: "Tokens · Dhaarvi Realty (dev)",
+  title: { absolute: "Tokens · Dhaarvi Realty (dev)" },
   robots: { index: false, follow: false },
 };
 
@@ -41,6 +42,8 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 export default function TokensPage() {
+  // Dev only: a 404 in production builds, still available under `npm run dev`.
+  if (process.env.NODE_ENV === "production") notFound();
   const tokens = readTokens();
   const byName = new Map(tokens.map((t) => [t.name, t]));
   const nonColour = tokens.filter((t) => !t.value.startsWith("#"));

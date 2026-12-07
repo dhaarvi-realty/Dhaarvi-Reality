@@ -2,23 +2,49 @@
 
 Run one phase per session. Start each with `/clear`, paste the prompt, review the plan before saying "go", and commit when the phase passes. Paste screenshots of the matching canvas board when a phase builds something visual.
 
-## Phase 0 — Scaffold
+## Status
+
+| Phase | Status |
+|---|---|
+| 0 Scaffold | Done, pushed (9fbb7c6) |
+| 1 Layout shell | Done, pushed (6ce55ff) |
+| 2 Homepage | Done, pushed (6fd54b0). Left for later: slow hero zoom (only once the real hero photo arrives), real partner logos, founder story and stats |
+| 3 Pages + Properties | In progress (plan: docs/plans/phase-3.md) |
+| 4 Enquiries | Not started |
+| 5 CMS | Not started |
+| 6 Launch checks | Not started |
+
+Ownership: the repo moves to the client's GitHub organization `dhaarvi-realty` and is hosted on the client's Vercel account (Pro plan, needed for a business site). The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
+
+## Phase 0 — Scaffold (done)
 This is a fresh create-next-app project (App Router, TypeScript, Tailwind, ESLint) with our kit copied in: CLAUDE.md, docs/, styles/ and public/brand/. Keep those as they are. Map every variable in styles/tokens.css into the Tailwind theme (colours, fonts, ease curves, container), load Cormorant Garamond and Inter with next/font, and set the favicon and apple icon from public/brand/. Install framer-motion and lenis. Finish with a bare home page that shows the tokens as swatches so I can check them. Run typecheck, lint and build and show me the output.
 
-## Phase 1 — Layout shell
+## Phase 1 — Layout shell (done)
 Read docs/SPEC.md sections 2, 3 and 6. Build the site shell: header (transparent over the hero, then linen with blur after 40px scroll), full-screen mobile menu on olive, footer exactly as SPEC section 4 item 12, floating WhatsApp button, Lenis smooth scroll on desktop, and reusable motion primitives (LineReveal, FadeUp, Unmask) that respect prefers-reduced-motion. Plan first, then build. Check at 390px and 1440px.
 
-## Phase 2 — Homepage
+## Phase 2 — Homepage (done)
 Build homepage sections 1–12 from docs/SPEC.md section 4 using placeholder content from content/*.ts (no invented facts: use [PLACEHOLDER] strings). Match the "Homepage preview" board for colours and spacing. Be ambitious: loader, hover states, empty states, keyboard access. Plan first.
 
-## Phase 3 — Properties
-Add lib/types.ts from SPEC section 5 and 6 sample properties in content/properties.ts marked as sample. Build /properties with URL-synced filters and Framer layout animation, and /properties/[slug] with gallery + lightbox, sticky info card, amenities, map embed, similar homes. Add generateStaticParams and metadata.
+## Phase 3 — Pages + Properties
+Read docs/SPEC.md sections 3, 5 and 6 first.
+1. Properties: finish lib/types.ts from SPEC section 5. Keep the 4 placeholder properties in content/properties.ts, all marked as sample. Prices, RERA numbers and developer names stay [PLACEHOLDER]; never invent them. Build /properties with URL-synced filters (show a filter only when at least one property has data for it), a working search from the homepage search bar and Framer layout animation. Build /properties/[slug] with gallery + lightbox, sticky info card, a mobile bottom bar with Enquire + WhatsApp, amenities, map embed and similar homes. Add generateStaticParams and metadata.
+2. Missing pages: /about and /contact (reuse homepage sections and components; copy stays [PLACEHOLDER]; /contact?property=slug shows an "Enquiring about" chip), /privacy and /terms as simple placeholder pages linked from the footer, and a custom app/not-found.tsx in the Linen & Olive style with a search bar and links to Home and Properties.
+3. Hide /tokens in production: call notFound() when NODE_ENV === "production".
+4. Check every internal link (header, footer, hero buttons, search, cards) and confirm none goes to a 404.
+5. Check at 390px and 1440px with no console errors. If the in-app browser isn't available, say so and I'll check with npm run dev.
+Plan first, then wait for "go".
 
 ## Phase 4 — Enquiries
-Build the enquiry form as a server action with zod validation, honeypot and Turnstile, sending email through Resend (keys in .env.local, add .env.example). Add WhatsApp and call links with the property name pre-filled, and GA4 events for enquiry, WhatsApp and call clicks.
+Build the enquiry form as a server action with zod validation, honeypot and Turnstile, sending email through Resend. Replace the PHASE 4 stub in components/home/EnquiryForm.tsx; the form lives on the homepage and /contact; property pages link to /contact?property=slug, and the hidden property slug goes into the email. Keys go in .env.local; add a .env.example with the names only. Add WhatsApp and call links with the property name pre-filled, and GA4 events for enquiry, WhatsApp and call clicks.
+Accounts: I'll create Resend, Turnstile and GA4 under the client's email (dhaarvirealty@gmail.com) and add the keys to the client's Vercel project (Settings → Environment Variables). Tell me exactly which variables to add and where. Never commit a key. Verify the Resend sending domain on dhaarvirealty.in and list the DNS records I need to add in GoDaddy.
+Plan first.
 
 ## Phase 5 — CMS
-Set up Sanity with schemas matching lib/types.ts, an embedded studio at /studio, and swap content/*.ts reads for GROQ queries with ISR. Keep the sample data as a seed script.
+Set up Sanity (project created under the client's email) with schemas matching lib/types.ts, an embedded studio at /studio, and swap content/*.ts reads for GROQ queries with revalidation (respect cacheComponents: use "use cache" / cacheLife, not route segment configs). Keep the sample data as a seed script. Add the Sanity env vars to .env.example and tell me which ones to add in Vercel. Write a one-page docs/CLIENT-GUIDE.md showing the client how to add a property.
+Plan first.
 
 ## Phase 6 — Launch checks
-Add sitemap, robots, JSON-LD and OG images; run Lighthouse on home, browse and one property page and fix anything under 90; check contrast and keyboard navigation; then prepare the Vercel deploy steps for me.
+Add sitemap, robots, JSON-LD (RealEstateAgent + property listings) and OG images, all using SITE_URL from lib/site.ts. Run Lighthouse on home, /properties and one property page and fix anything under 90. Check contrast and keyboard navigation. Confirm /tokens is hidden and no [PLACEHOLDER] or "(sample photo)" text is left. List any that remain as client content still needed; don't invent replacements.
+Re-check that unknown property slugs return 404 or noindex once slugs come from Sanity.
+Then give me a go-live checklist for the client's Vercel project: production env vars set, dhaarvirealty.in and www (redirect to the bare domain) attached, DNS correct in GoDaddy, HTTPS working, the enquiry form sending a real email, GA4 receiving events, and the site submitted to Google Search Console.
+Plan first.

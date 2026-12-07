@@ -35,7 +35,8 @@ export function SectionHeading({
   size = "h2",
   className = "",
 }: {
-  number: string;
+  /** Homepage section number. Leave out on other pages. */
+  number?: string;
   eyebrow: string;
   title: [string, string];
   tone?: Tone;
@@ -49,13 +50,15 @@ export function SectionHeading({
       : "text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05]";
 
   return (
-    <div className={`relative pt-[clamp(4.25rem,9vw,7.5rem)] ${className}`}>
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute top-0 -left-1 font-display text-[clamp(6.5rem,13vw,11rem)] leading-[0.8] font-normal select-none ${numberTone[tone]}`}
-      >
-        {number}
-      </span>
+    <div className={`relative ${number ? "pt-[clamp(4.25rem,9vw,7.5rem)]" : ""} ${className}`}>
+      {number && (
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute top-0 -left-1 font-display text-[clamp(6.5rem,13vw,11rem)] leading-[0.8] font-normal select-none ${numberTone[tone]}`}
+        >
+          {number}
+        </span>
+      )}
       <div className="relative">
         <FadeUp>
           <Eyebrow tone={tone}>{eyebrow}</Eyebrow>

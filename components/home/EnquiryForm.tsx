@@ -41,15 +41,21 @@ const input = (invalid: boolean) =>
     invalid ? "border-clay" : "border-espresso/20 hover:border-espresso/40"
   }`;
 
+/** The listing an enquiry is about, from /contact?property=<slug>. */
+export type EnquiryProperty = { slug: string; name: string; type: string; area: string };
+
 /**
  * Section 12 form. Validates in the browser and shows the success state.
+ * With `property`, shows an "Enquiring about" chip, pre-selects type and area,
+ * and carries the slug in a hidden `property` field.
  * PHASE 4: replace the onSubmit stub with the server action (zod, honeypot,
  * Turnstile, Resend). Nothing is sent anywhere yet.
  */
-export function EnquiryForm() {
+export function EnquiryForm({ property, onClearProperty }: { property?: EnquiryProperty; onClearProperty?: () => void }) {
   const id = useId();
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<{ name: string } | null>(null);
+  const [about, setAbout] = useState(property);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,6 +93,29 @@ export function EnquiryForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} aria-label="Enquiry" className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+      {about && (
+        <div className="md:col-span-2">
+          <input type="hidden" name="property" value={about.slug} />
+          <p className="inline-flex max-w-full items-center gap-3 rounded-sm bg-sage-tint py-2 pr-2 pl-4 text-sm text-olive">
+            <span className="shrink-0 text-[10px] font-medium tracking-[0.2em] uppercase">Enquiring about</span>
+            <span className="truncate font-medium">{about.name}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setAbout(undefined);
+                onClearProperty?.();
+              }}
+              aria-label={`Remove ${about.name} from this enquiry`}
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-sm transition-colors duration-500 hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+            >
+              <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="m3 3 6 6M9 3 3 9" />
+              </svg>
+            </button>
+          </p>
+        </div>
+      )}
+
       <div>
         <label htmlFor={`${id}-name`} className={label}>
           Name
@@ -145,6 +174,7 @@ export function EnquiryForm() {
         label="Interested in"
         variant="field"
         anyLabel="Not sure yet"
+        defaultValue={property?.type}
         options={PROPERTY_TYPES.map(({ value, label }) => ({ value, label }))}
       />
       <Select
@@ -152,6 +182,7 @@ export function EnquiryForm() {
         label="Preferred area"
         variant="field"
         anyLabel="Open to suggestions"
+        defaultValue={property?.area}
         options={areas.map((a) => ({ value: a.slug, label: a.name }))}
       />
 

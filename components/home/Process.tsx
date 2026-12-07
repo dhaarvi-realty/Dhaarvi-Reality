@@ -3,13 +3,13 @@ import { FadeUp, GoldRule } from "@/components/motion";
 import { SectionHeading } from "./SectionHeading";
 
 /** Section 10: four steps on a gold line that draws in (horizontal desktop, vertical mobile). */
-export function Process() {
+export function Process({ numbered = true }: { numbered?: boolean }) {
   return (
     <section aria-label="Our process" className="bg-linen py-24 md:py-36">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeading number="06" eyebrow="How we work" title={["From first call", "to your keys."]} />
+            <SectionHeading number={numbered ? "06" : undefined} eyebrow="How we work" title={["From first call", "to your keys."]} />
           </div>
         </div>
 

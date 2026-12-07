@@ -20,6 +20,7 @@ export function Select({
   onChange,
   invalid = false,
   describedBy,
+  defaultValue = "",
 }: {
   name: string;
   label: string;
@@ -32,6 +33,8 @@ export function Select({
   onChange?: (value: string) => void;
   invalid?: boolean;
   describedBy?: string;
+  /** Initial value when uncontrolled. */
+  defaultValue?: string;
 }) {
   const id = useId();
   const labelId = `${id}-label`;
@@ -39,7 +42,7 @@ export function Select({
   const listId = `${id}-list`;
   const all: Option[] = [{ value: "", label: anyLabel }, ...options];
 
-  const [internal, setInternal] = useState("");
+  const [internal, setInternal] = useState(defaultValue);
   const value = controlled ?? internal;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);

@@ -128,6 +128,14 @@ html[data-intro] .intro-loader {
   }
 }
 
+/* ---------- Property detail: mobile Enquire / WhatsApp bar ----------
+   Pads the page so the fixed bar never covers the end of the footer. */
+@media (max-width: 1023px) {
+  body:has([data-mobile-bar]) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---------- Marquee (testimonials) ---------- */
 @keyframes marquee {
   to {

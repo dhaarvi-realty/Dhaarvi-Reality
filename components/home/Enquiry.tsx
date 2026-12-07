@@ -3,7 +3,9 @@ import { settings } from "@/content/settings";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { Suspense } from "react";
 import { EnquiryForm } from "./EnquiryForm";
+import { EnquiryFormFromUrl } from "./EnquiryFormFromUrl";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
@@ -31,15 +33,20 @@ function Contact({ href, icon, children, external }: { href?: string; icon: Reac
   );
 }
 
-/** Section 12: olive block behind a split card (photo + contact | form). */
-export function Enquiry() {
+/**
+ * Section 12: olive block behind a split card (photo + contact | form).
+ * `variant="contact"`: no heading (the page header has it), a shorter olive
+ * block continuing the header, and the form pre-filled from ?property=<slug>.
+ */
+export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) {
+  const home = variant === "home";
   return (
     <section id="enquiry" aria-label="Enquire" className="relative scroll-mt-24 bg-linen pb-24 md:pb-36">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[620px] bg-olive md:h-[760px]" />
-      <div className="container-site relative pt-24 md:pt-36">
-        <SectionHeading number="08" tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />
+      <div aria-hidden className={`absolute inset-x-0 top-0 bg-olive ${home ? "h-[620px] md:h-[760px]" : "h-48 md:h-64"}`} />
+      <div className={`container-site relative ${home ? "pt-24 md:pt-36" : ""}`}>
+        {home && <SectionHeading number="08" tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />}
 
-        <FadeUp className="mt-14 grid rounded-sm bg-white shadow-raised md:mt-20 lg:grid-cols-12">
+        <FadeUp className={`grid rounded-sm bg-white shadow-raised lg:grid-cols-12 ${home ? "mt-14 md:mt-20" : ""}`}>
           <div className="relative lg:col-span-5">
             <Unmask className="relative aspect-[4/3] rounded-t-sm lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-l-sm lg:rounded-tr-none">
               <Photo image={enquiryImage} sizes="(min-width: 1024px) 40vw, 100vw" />
@@ -61,7 +68,13 @@ export function Enquiry() {
             </div>
           </div>
           <div className="p-7 md:p-12 lg:col-span-7 lg:min-h-[640px] lg:p-16">
-            <EnquiryForm />
+            {home ? (
+              <EnquiryForm />
+            ) : (
+              <Suspense fallback={<EnquiryForm />}>
+                <EnquiryFormFromUrl />
+              </Suspense>
+            )}
           </div>
         </FadeUp>
       </div>

@@ -24,7 +24,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dhaarvi Realty",
+  title: { default: "Dhaarvi Realty", template: "%s · Dhaarvi Realty" },
   description: "Dhaarvi Realty: authorised sales partner for leading developers.",
   icons: {
     icon: [{ url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" }],

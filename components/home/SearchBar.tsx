@@ -8,9 +8,9 @@ import { Select } from "@/components/ui/Select";
  * Section 3: search panel overlapping the hero by 64px. A plain GET form to
  * /properties, so it works before hydration too (filter names match SPEC 3).
  */
-export function SearchBar() {
+export function SearchBar({ overlap = true }: { /** Pull up over the hero edge (homepage only). */ overlap?: boolean }) {
   return (
-    <div className="relative z-30 -mt-16">
+    <div className={`relative z-30 ${overlap ? "-mt-16" : ""}`}>
       <div className="container-site">
         <FadeUp>
           <form

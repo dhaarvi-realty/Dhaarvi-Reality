@@ -36,4 +36,4 @@ export const legalNav: NavLink[] = [
 ];
 
 /** Routes that open on an olive hero, where the header starts transparent. */
-export const heroRoutes = ["/"];
+export const heroRoutes = ["/", "/about", "/contact", "/properties"];

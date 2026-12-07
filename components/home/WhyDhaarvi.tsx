@@ -3,12 +3,12 @@ import { FadeUp, GoldRule, Stagger } from "@/components/motion";
 import { SectionHeading } from "./SectionHeading";
 
 /** Section 9: olive band, large pull quote left, numbered reasons right. */
-export function WhyDhaarvi() {
+export function WhyDhaarvi({ numbered = true }: { numbered?: boolean }) {
   return (
     <section aria-label="Why Dhaarvi" className="overflow-hidden bg-olive py-24 text-linen md:py-36">
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <SectionHeading number="05" tone="olive" eyebrow="Why Dhaarvi" title={["Why choose", "Dhaarvi."]} />
+          <SectionHeading number={numbered ? "05" : undefined} tone="olive" eyebrow="Why Dhaarvi" title={["Why choose", "Dhaarvi."]} />
           <FadeUp delay={0.2}>
             <figure className="relative mt-14">
               <span
@@ -28,7 +28,7 @@ export function WhyDhaarvi() {
           </FadeUp>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-[clamp(4.25rem,9vw,7.5rem)]">
+        <div className={`lg:col-span-6 lg:col-start-7 ${numbered ? "lg:pt-[clamp(4.25rem,9vw,7.5rem)]" : ""}`}>
           <GoldRule />
           <Stagger as="ol" itemAs="li" delay={0.2}>
             {whyDhaarvi.reasons.map((r, i) => (

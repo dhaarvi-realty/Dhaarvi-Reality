@@ -70,3 +70,14 @@ export type TeamMember = {
 };
 
 export type Stat = { value: string; label: string };
+
+/** /properties filters, as they appear in the URL (SPEC 3). All values are strings. */
+export type PropertyFilters = {
+  type?: string;
+  area?: string;
+  developer?: string;
+  budget?: string;
+  beds?: string;
+  possession?: string;
+  sort?: string;
+};
