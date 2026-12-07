@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useTransition, type FormEvent } from "react";
+import { Suspense, useCallback, useId, useRef, useState, useTransition, type FormEvent } from "react";
 import { sendEnquiry } from "@/app/actions/enquiry";
 import { areas } from "@/content/areas";
 import { track } from "@/lib/analytics";
@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/Select";
 import { buttonClass } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { TURNSTILE_SITE_KEY, Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
+import { PropertyFromUrl } from "./PropertyFromUrl";
 
 /** How long to wait for an invisible Turnstile check before giving up. */
 const TOKEN_TIMEOUT_MS = 15000;
@@ -41,16 +42,16 @@ export type EnquiryProperty = { slug: string; name: string; type: string; area: 
  * Section 12 form. Browser checks give instant feedback; the `sendEnquiry`
  * server action re-validates (zod), checks the honeypot and Turnstile, and
  * emails the enquiry through Resend. Success is shown only when it was sent.
- * With `property`, shows an "Enquiring about" chip, pre-selects type and area,
- * and carries the slug in a hidden `property` field.
+ * With `fromUrl` (the contact page), a listing from ?property=<slug> shows an
+ * "Enquiring about" chip, pre-selects type and area (unless already chosen)
+ * and carries the slug in a hidden `property` field. The listing arrives
+ * after hydration, without remounting the form.
  */
 export function EnquiryForm({
-  property,
-  onClearProperty,
+  fromUrl = false,
   placement = "home",
 }: {
-  property?: EnquiryProperty;
-  onClearProperty?: () => void;
+  fromUrl?: boolean;
   /** GA4 `form_location` for generate_lead. */
   placement?: string;
 }) {
@@ -64,7 +65,26 @@ export function EnquiryForm({
   const [result, setResult] = useState<EnquiryState>({ status: "idle" });
   const [waiting, setWaiting] = useState(false);
   const [sending, startSending] = useTransition();
-  const [about, setAbout] = useState(property);
+  const [about, setAbout] = useState<EnquiryProperty>();
+  const [interest, setInterest] = useState("");
+  const [area, setArea] = useState("");
+  const picked = useRef({ interest: false, area: false });
+
+  // Stable, so PropertyFromUrl's effect only re-runs when the slug changes.
+  const applyProperty = useCallback((p: EnquiryProperty | undefined) => {
+    setAbout(p);
+    if (!p) return;
+    if (!picked.current.interest) setInterest(p.type);
+    if (!picked.current.area) setArea(p.area);
+  }, []);
+
+  function clearProperty() {
+    setAbout(undefined);
+    // Drop ?property= without a navigation; Next keeps useSearchParams in sync.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("property");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
   const busy = sending || waiting;
 
   const err = (f: EnquiryField) => `${id}-${f}-error`;
@@ -172,6 +192,12 @@ export function EnquiryForm({
       data-property={about?.name}
       className="relative grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2"
     >
+      {fromUrl && (
+        <Suspense fallback={null}>
+          <PropertyFromUrl onChange={applyProperty} />
+        </Suspense>
+      )}
+
       {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
@@ -188,10 +214,7 @@ export function EnquiryForm({
             <span className="min-w-0 truncate font-medium">{about.name}</span>
             <button
               type="button"
-              onClick={() => {
-                setAbout(undefined);
-                onClearProperty?.();
-              }}
+              onClick={clearProperty}
               aria-label={`Remove ${about.name} from this enquiry`}
               className="grid h-7 w-7 shrink-0 place-items-center rounded-sm transition-colors duration-500 hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
             >
@@ -262,7 +285,11 @@ export function EnquiryForm({
         label="Interested in"
         variant="field"
         anyLabel="Not sure yet"
-        defaultValue={property?.type}
+        value={interest}
+        onChange={(v) => {
+          picked.current.interest = true;
+          setInterest(v);
+        }}
         options={PROPERTY_TYPES.map(({ value, label }) => ({ value, label }))}
       />
       <Select
@@ -270,7 +297,11 @@ export function EnquiryForm({
         label="Preferred area"
         variant="field"
         anyLabel="Open to suggestions"
-        defaultValue={property?.area}
+        value={area}
+        onChange={(v) => {
+          picked.current.area = true;
+          setArea(v);
+        }}
         options={areas.map((a) => ({ value: a.slug, label: a.name }))}
       />
 
