@@ -3,9 +3,7 @@ import { settings } from "@/content/settings";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { Suspense } from "react";
 import { EnquiryForm } from "./EnquiryForm";
-import { EnquiryFormFromUrl } from "./EnquiryFormFromUrl";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
@@ -68,13 +66,7 @@ export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) 
             </div>
           </div>
           <div className="p-7 md:p-12 lg:col-span-7 lg:min-h-[640px] lg:p-16">
-            {home ? (
-              <EnquiryForm />
-            ) : (
-              <Suspense fallback={<EnquiryForm placement="contact" />}>
-                <EnquiryFormFromUrl />
-              </Suspense>
-            )}
+            {home ? <EnquiryForm /> : <EnquiryForm fromUrl placement="contact" />}
           </div>
         </FadeUp>
       </div>
