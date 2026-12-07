@@ -14,7 +14,8 @@ Theme: **Linen & Olive** (final). Tokens: `styles/tokens.css`.
 | Content | Phase 1–3: typed data in `content/*.ts`. Phase 5: Sanity CMS |
 | Forms | Server action → email via Resend (+ optional Google Sheet). Honeypot + Cloudflare Turnstile |
 | WhatsApp | `https://wa.me/<number>?text=<prefilled message with property name>` |
-| Hosting | Vercel; GA4 events for enquiry, WhatsApp and call clicks |
+| Hosting | Vercel on the client's account; GA4 events for enquiry, WhatsApp and call clicks |
+| Repo + deploys | Client's personal GitHub (`dhaarvirealty/dhaarvi-realty`). Work happens on `dev`; production deploys when a pull request is merged into `main` |
 | Domain | `https://dhaarvirealty.in` (bought). Single source: `SITE_URL` in `lib/site.ts`, used for `metadataBase` |
 
 ## 2. Design rules

@@ -14,7 +14,7 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | 5 CMS | Not started |
 | 6 Launch checks | Not started |
 
-Ownership: the repo moves to the client's GitHub organization `dhaarvi-realty` and is hosted on the client's Vercel account (Pro plan, needed for a business site). The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
+Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealty/dhaarvi-realty`) and is hosted on the client's Vercel account (Pro plan, needed for a business site). Work and push only on `dev`; `main` changes only through a pull request that the client account merges with "Create a merge commit", and that merge triggers the Vercel production deploy. The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
 
 ## Phase 0 — Scaffold (done)
 This is a fresh create-next-app project (App Router, TypeScript, Tailwind, ESLint) with our kit copied in: CLAUDE.md, docs/, styles/ and public/brand/. Keep those as they are. Map every variable in styles/tokens.css into the Tailwind theme (colours, fonts, ease curves, container), load Cormorant Garamond and Inter with next/font, and set the favicon and apple icon from public/brand/. Install framer-motion and lenis. Finish with a bare home page that shows the tokens as swatches so I can check them. Run typecheck, lint and build and show me the output.
