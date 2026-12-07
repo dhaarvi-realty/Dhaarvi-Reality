@@ -23,7 +23,7 @@ export function InfoCard({ property: p }: { property: Property }) {
   const developer = developerBySlug(p.developer);
   const tel = telHref();
   return (
-    <aside aria-label="Key facts and enquiry" className="rounded-sm bg-white p-7 shadow-raised md:p-9">
+    <aside aria-label="Key facts and enquiry" data-track-area="property-info" data-property={p.name} className="rounded-sm bg-white p-7 shadow-raised md:p-9">
       <div className="flex flex-wrap items-center gap-2">
         {p.status && (
           <span className="rounded-sm bg-sage-tint px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">{p.status}</span>

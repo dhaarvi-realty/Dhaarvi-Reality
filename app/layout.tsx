@@ -4,7 +4,8 @@ import { SmoothScroll } from "@/components/motion";
 import { Footer } from "@/components/layout/Footer";
 import { Header, HeaderSpacer } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { SITE_URL } from "@/lib/site";
+import { Analytics } from "@/components/analytics/Analytics";
+import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Dhaarvi Realty", template: "%s · Dhaarvi Realty" },
   description: "Dhaarvi Realty: authorised sales partner for leading developers.",
+  // Pre-launch: keep search engines out until NEXT_PUBLIC_ALLOW_INDEXING=true.
+  ...(ALLOW_INDEXING ? {} : { robots: { index: false, follow: false } }),
   icons: {
     icon: [{ url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/brand/apple-touch-icon.png" }],
@@ -45,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );

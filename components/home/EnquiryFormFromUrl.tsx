@@ -29,6 +29,7 @@ export function EnquiryFormFromUrl() {
     <EnquiryForm
       property={property}
       onClearProperty={() => router.replace(pathname, { scroll: false })}
+      placement="contact"
     />
   );
 }

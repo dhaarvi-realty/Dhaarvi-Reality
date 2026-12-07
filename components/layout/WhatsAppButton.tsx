@@ -17,6 +17,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
+      data-track-area="floating-button"
       className="group fixed right-6 bottom-6 z-30 grid h-14 w-14 place-items-center rounded-full bg-olive text-champagne ring-1 ring-champagne/40 transition-colors duration-500 ease-std hover:bg-olive-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
     >
       <WhatsAppIcon className="h-6 w-6" />

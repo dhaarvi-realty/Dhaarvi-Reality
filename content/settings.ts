@@ -1,11 +1,12 @@
-// Business contact details. Every value is a placeholder until the client
-// supplies the real one (SPEC section 8). Do not fill these with guesses.
+// Business contact details: the single source for every phone, WhatsApp and
+// email link. Phone and WhatsApp are confirmed by the client; the rest stay
+// placeholders until the client supplies them (SPEC section 8). Do not fill these with guesses.
 
 export type SocialNetwork = "instagram" | "facebook" | "linkedin" | "youtube";
 
 export type Settings = {
   phone: string;
-  /** Digits only with country code, e.g. 9198xxxxxxxx. Empty until supplied. */
+  /** Digits only with country code, no + or spaces (used for wa.me links). */
   whatsapp: string;
   email: string;
   address: string;
@@ -15,8 +16,8 @@ export type Settings = {
 export const PLACEHOLDER = "[PLACEHOLDER]";
 
 export const settings: Settings = {
-  phone: "[PLACEHOLDER] phone",
-  whatsapp: "",
+  phone: "+91 91603 04234",
+  whatsapp: "919160304234",
   email: "[PLACEHOLDER] email",
   address: "[PLACEHOLDER] office address",
   // Networks to confirm with the client; trim any they don't use.

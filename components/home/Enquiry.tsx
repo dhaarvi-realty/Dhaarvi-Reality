@@ -51,7 +51,7 @@ export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) 
             <Unmask className="relative aspect-[4/3] rounded-t-sm lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-l-sm lg:rounded-tr-none">
               <Photo image={enquiryImage} sizes="(min-width: 1024px) 40vw, 100vw" />
             </Unmask>
-            <div className="relative bg-olive p-7 md:p-9 lg:absolute lg:right-10 lg:bottom-10 lg:left-10">
+            <div data-track-area="enquiry-contact" className="relative bg-olive p-7 md:p-9 lg:absolute lg:right-10 lg:bottom-10 lg:left-10">
               <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">Talk to us directly</p>
               <ul className="mt-5 space-y-3.5">
                 <Contact href={telHref()} icon={<PhoneIcon />}>
@@ -71,7 +71,7 @@ export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) 
             {home ? (
               <EnquiryForm />
             ) : (
-              <Suspense fallback={<EnquiryForm />}>
+              <Suspense fallback={<EnquiryForm placement="contact" />}>
                 <EnquiryFormFromUrl />
               </Suspense>
             )}

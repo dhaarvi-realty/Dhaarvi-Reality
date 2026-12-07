@@ -155,7 +155,7 @@ export function MobileMenu({
             </motion.div>
           </nav>
 
-          <motion.div {...item(mainNav.length + 1)} className="container-site pt-12 pb-10">
+          <motion.div {...item(mainNav.length + 1)} data-track-area="mobile-menu" className="container-site pt-12 pb-10">
             <div className="flex flex-col gap-3 border-t border-champagne/20 pt-6 text-sm">
               {tel ? (
                 <a href={tel} className="flex items-center gap-3 text-linen">
