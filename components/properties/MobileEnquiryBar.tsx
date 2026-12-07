@@ -12,6 +12,8 @@ export function MobileEnquiryBar({ property }: { property: Property }) {
   return (
     <div
       data-mobile-bar
+      data-track-area="property-mobile-bar"
+      data-property={property.name}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-olive/10 bg-linen/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden"
     >
       <div className="mx-auto grid max-w-[640px] grid-cols-2 gap-3">

@@ -56,7 +56,7 @@ function ContactLine({
 /** Site footer (SPEC section 4, item 12). */
 export function Footer() {
   return (
-    <footer className="bg-olive text-linen">
+    <footer data-track-area="footer" className="bg-olive text-linen">
       {/* CTA */}
       <div className="container-site pt-24 pb-16 md:pt-36 md:pb-24">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">

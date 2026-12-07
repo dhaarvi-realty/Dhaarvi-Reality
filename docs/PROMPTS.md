@@ -9,12 +9,12 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | 0 Scaffold | Done, pushed (9fbb7c6) |
 | 1 Layout shell | Done, pushed (6ce55ff) |
 | 2 Homepage | Done, pushed (6fd54b0). Left for later: slow hero zoom (only once the real hero photo arrives), real partner logos, founder story and stats |
-| 3 Pages + Properties | In progress (plan: docs/plans/phase-3.md) |
-| 4 Enquiries | Not started |
+| 3 Pages + Properties | Done, pushed (5aec5e7) |
+| 4 Enquiries | In progress |
 | 5 CMS | Not started |
 | 6 Launch checks | Not started |
 
-Ownership: the repo moves to the client's GitHub organization `dhaarvi-realty` and is hosted on the client's Vercel account (Pro plan, needed for a business site). The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
+Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealty/dhaarvi-realty`) and is hosted on the client's Vercel account (Hobby plan for now; upgrade to Pro if Vercel flags commercial use — no code changes needed). Work and push only on `dev`; `main` changes only through a pull request that the client account merges with "Create a merge commit", and that merge triggers the Vercel production deploy. The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
 
 ## Phase 0 — Scaffold (done)
 This is a fresh create-next-app project (App Router, TypeScript, Tailwind, ESLint) with our kit copied in: CLAUDE.md, docs/, styles/ and public/brand/. Keep those as they are. Map every variable in styles/tokens.css into the Tailwind theme (colours, fonts, ease curves, container), load Cormorant Garamond and Inter with next/font, and set the favicon and apple icon from public/brand/. Install framer-motion and lenis. Finish with a bare home page that shows the tokens as swatches so I can check them. Run typecheck, lint and build and show me the output.
@@ -46,5 +46,6 @@ Plan first.
 ## Phase 6 — Launch checks
 Add sitemap, robots, JSON-LD (RealEstateAgent + property listings) and OG images, all using SITE_URL from lib/site.ts. Run Lighthouse on home, /properties and one property page and fix anything under 90. Check contrast and keyboard navigation. Confirm /tokens is hidden and no [PLACEHOLDER] or "(sample photo)" text is left. List any that remain as client content still needed; don't invent replacements.
 Re-check that unknown property slugs return 404 or noindex once slugs come from Sanity.
+Set NEXT_PUBLIC_ALLOW_INDEXING=true in Vercel and redeploy.
 Then give me a go-live checklist for the client's Vercel project: production env vars set, dhaarvirealty.in and www (redirect to the bare domain) attached, DNS correct in GoDaddy, HTTPS working, the enquiry form sending a real email, GA4 receiving events, and the site submitted to Google Search Console.
 Plan first.

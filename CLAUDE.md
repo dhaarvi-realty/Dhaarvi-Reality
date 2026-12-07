@@ -11,6 +11,7 @@ Full spec: @docs/SPEC.md · Build prompts: docs/PROMPTS.md
 # Workflow
 - One phase per session, from docs/PROMPTS.md. Show a plan and wait for my "go" before editing files.
 - Commit only when I say so, after the checks below pass.
+- Work and push only on the dev branch. Never push to main; main only changes through a pull request that the client account merges with 'Create a merge commit' (that's what triggers the Vercel deploy).
 
 # Commands
 - Install: npm install
