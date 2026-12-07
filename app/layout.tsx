@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/motion";
 import { Footer } from "@/components/layout/Footer";
 import { Header, HeaderSpacer } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -22,6 +23,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Dhaarvi Realty",
   description: "Dhaarvi Realty: authorised sales partner for leading developers.",
   icons: {

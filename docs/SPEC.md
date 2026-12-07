@@ -15,6 +15,7 @@ Theme: **Linen & Olive** (final). Tokens: `styles/tokens.css`.
 | Forms | Server action → email via Resend (+ optional Google Sheet). Honeypot + Cloudflare Turnstile |
 | WhatsApp | `https://wa.me/<number>?text=<prefilled message with property name>` |
 | Hosting | Vercel; GA4 events for enquiry, WhatsApp and call clicks |
+| Domain | `https://dhaarvirealty.in` (bought). Single source: `SITE_URL` in `lib/site.ts`, used for `metadataBase` |
 
 ## 2. Design rules
 - Surfaces: linen page, sand alternate sections, white cards, olive hero/footer/dark bands.
@@ -77,4 +78,4 @@ Price display: `₹3.20 – 3.90 Cr`; "Price on request" when empty. Budget band
 - Show RERA numbers on property pages.
 
 ## 8. Content still needed from the client
-Founder name/photo/story · real listings with photos, prices, RERA numbers · developer logos (with permission) · areas covered · testimonials (with permission) · phone, WhatsApp, email, address · social links · domain + enquiry inbox.
+Founder name/photo/story · real listings with photos, prices, RERA numbers · developer logos (with permission) · areas covered · testimonials (with permission) · phone, WhatsApp, email, address · social links · enquiry inbox (domain dhaarvirealty.in is bought).
