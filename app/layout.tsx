@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SmoothScroll } from "@/components/motion";
-import { Footer } from "@/components/layout/Footer";
-import { Header, HeaderSpacer } from "@/components/layout/Header";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Analytics } from "@/components/analytics/Analytics";
 import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -41,13 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${inter.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-linen font-body text-espresso">
         <SmoothScroll />
-        <Header />
-        <HeaderSpacer />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppButton />
+        {children}
         <Analytics />
       </body>
     </html>
