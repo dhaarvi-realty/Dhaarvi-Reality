@@ -15,11 +15,14 @@ export function IntroFounder({
   numbered = true,
   aboutLink = true,
   founderBlock = false,
+  showStats = true,
 }: {
   numbered?: boolean;
   aboutLink?: boolean;
   /** About: portrait, name, title and the founder story. */
   founderBlock?: boolean;
+  /** False on About, where the stats sit on the hero render. */
+  showStats?: boolean;
 }) {
   if (!founderBlock || !founder?.photo) return <StoryOnly numbered={numbered} aboutLink={aboutLink} founderLine={!founderBlock && showFounderOnHome} />;
   return (
@@ -51,7 +54,7 @@ export function IntroFounder({
             ))}
           </Stagger>
 
-          <Stats />
+          {showStats && <Stats />}
 
           {aboutLink && (
             <FadeUp className="mt-12">
@@ -106,10 +109,11 @@ function StoryOnly({ numbered, aboutLink, founderLine }: { numbered: boolean; ab
 }
 
 /** The numbers row: two columns on phones, four from sm. Hidden while `stats` is empty. */
-function Stats() {
+/** The stats row. `bare`: no top rule or margin (inside the About hero panel). */
+export function Stats({ bare = false }: { bare?: boolean }) {
   if (stats.length === 0) return null;
   return (
-    <Stagger as="ul" itemAs="li" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-espresso/10 pt-10 sm:grid-cols-4">
+    <Stagger as="ul" itemAs="li" className={`grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 ${bare ? "" : "mt-12 border-t border-espresso/10 pt-10"}`}>
       {stats.map((s) => (
         <div key={s.label}>
           <p className="font-display text-5xl leading-none text-olive">{s.value}</p>

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { settings } from "@/content/settings";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { founder } from "@/content/home";
+import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
+import { ArrowIcon } from "@/components/ui/Button";
 import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
-import { PinIcon } from "@/components/ui/icons";
+import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,17 +16,67 @@ export const metadata: Metadata = {
   description: "Contact Dhaarvi Realty in Hyderabad: call or WhatsApp +91 91603 04234, or send an enquiry about a project.",
 };
 
+/** A direct-contact card: a large tap target with an icon, the channel and its value. */
+function DirectCard({ href, icon, label, value, external }: { href?: string; icon: React.ReactNode; label: string; value: string; external?: boolean }) {
+  const body = (
+    <>
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-champagne text-olive">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-medium tracking-tagline text-champagne uppercase">{label}</span>
+        <span className="mt-1 block truncate text-base text-linen">{value}</span>
+      </span>
+      {href && <ArrowIcon className="ml-auto shrink-0 text-champagne" />}
+    </>
+  );
+  const box = "group flex min-h-[76px] items-center gap-4 rounded-sm bg-olive-deep/50 px-5 py-4 ring-1 ring-champagne/30";
+  return (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className={`${box} transition-colors duration-500 ease-std hover:bg-olive-deep hover:ring-champagne focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none`}
+        >
+          {body}
+        </a>
+      ) : (
+        <p className={box}>{body}</p>
+      )}
+    </li>
+  );
+}
+
 /**
- * Contact: enquiry card (form + direct contact details), then the office.
- * ?property=<slug> pre-fills the form (read inside <Suspense> in Enquiry).
+ * Contact: split olive hero (headline left; Call / WhatsApp / Email cards and
+ * the founder's portrait right), the enquiry form straight after, then the
+ * office. ?property=<slug> pre-fills the form (read inside <Suspense> in Enquiry).
  */
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
+        crumbs={[{ name: "Contact", href: "/contact" }]}
         eyebrow="Contact"
-        title={["Tell us what", "you're looking for."]}
-        intro={`Call or WhatsApp ${settings.phone}, or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
+        title={["Talk", "to us."]}
+        intro={`Call, WhatsApp or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
+        size="md"
+        className="pb-24! md:pb-32!"
+        aside={
+          <div data-track-area="contact-hero">
+            <ul className="grid gap-3">
+              <DirectCard href={telHref()} icon={<PhoneIcon className="h-5 w-5" />} label="Call" value={settings.phone} />
+              <DirectCard href={whatsappHref()} icon={<WhatsAppIcon className="h-5 w-5" />} label="WhatsApp" value="Chat with us" external />
+              {settings.email && <DirectCard href={mailHref()} icon={<MailIcon className="h-5 w-5" />} label="Email" value={settings.email} />}
+            </ul>
+            {founder?.photo && (
+              // The founder's small round portrait (shown 56px; real detail is ~320px, so sharp).
+              <div className="mt-6 flex items-center gap-4">
+                <Image src={founder.photo.src} alt={founder.photo.alt} width={56} height={56} sizes="56px" className="size-14 shrink-0 rounded-full object-cover object-[50%_25%] ring-1 ring-champagne/60" />
+                <p className="text-[11px] leading-relaxed font-medium tracking-tagline text-champagne uppercase">Talk to {founder.shortName} directly</p>
+              </div>
+            )}
+          </div>
+        }
       />
       <Enquiry variant="contact" />
 

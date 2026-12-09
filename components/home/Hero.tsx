@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from "react";
-import { FadeUp, LineReveal, useHeroParallax } from "@/components/motion";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { FadeUp, LineReveal, useHeroParallax, usePrefersReducedMotion } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import type { HeroSlide } from "@/lib/hero";
 import { KIND_LABEL } from "./Photo";
@@ -28,20 +28,6 @@ const SLIDE_SECONDS = 6;
 const SIZES = "(max-width: 767px) 140vw, (orientation: portrait) 130vw, 100vw";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** prefers-reduced-motion, hydration-safe: false on the server and during hydration, then the real value. */
-const REDUCE = "(prefers-reduced-motion: reduce)";
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia(REDUCE);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(REDUCE).matches,
-    () => false,
-  );
-}
 
 /**
  * Section 2, the "Cinematic Showcase" hero: full-viewport olive hero whose background

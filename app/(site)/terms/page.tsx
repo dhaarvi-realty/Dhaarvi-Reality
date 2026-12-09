@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
+      crumb={{ name: "Terms of use", href: "/terms" }}
       eyebrow="Legal"
       title={["Terms", "of use."]}
       updated={LEGAL_UPDATED}
