@@ -50,3 +50,11 @@ export function placeLine(locality?: string, area?: string): string {
   if (!area || area.toLowerCase().includes(locality.toLowerCase())) return area ?? locality;
   return `${locality}, ${area}`;
 }
+
+/**
+ * Possession where only a year fits (cards, featured specs, the filter):
+ * "July 2030" -> "2030". Values without a year are returned as they are.
+ */
+export function possessionYear(possession?: string): string | undefined {
+  return possession?.match(/\b\d{4}\b/)?.[0] ?? possession;
+}

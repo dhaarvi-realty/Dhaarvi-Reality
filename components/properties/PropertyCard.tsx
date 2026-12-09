@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Property } from "@/lib/types";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
-import { formatPrice, formatSqft, placeLine } from "@/lib/format";
+import { formatPrice, formatSqft, placeLine, possessionYear } from "@/lib/format";
 import { ArrowIcon } from "@/components/ui/Button";
 import { cardCoverOf } from "@/content/properties";
 import { ProjectCover } from "./ProjectArt";
@@ -57,7 +57,7 @@ export function PropertyCard({ property: p, sizes = "(min-width: 1024px) 33vw, (
             {/* Without a photo there's no price strip, so the price leads here. */}
             {!photo && <p className="font-display text-xl leading-tight text-olive">{formatPrice(p.priceMin, p.priceMax)}</p>}
             {p.possession ? (
-              <p className={`text-taupe ${photo ? "text-sm" : "mt-1 text-xs"}`}>Possession {p.possession}</p>
+              <p className={`text-taupe ${photo ? "text-sm" : "mt-1 text-xs"}`}>Possession {possessionYear(p.possession)}</p>
             ) : (
               photo && p.status && <p className="text-sm text-taupe">{p.status}</p>
             )}

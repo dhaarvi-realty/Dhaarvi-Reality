@@ -4,6 +4,8 @@
 //
 // - Project images: renders from the developer's own website or a brochure
 //   hosted there (domain verified against the developer's LinkedIn page).
+//   Godrej: the official brochure, downloaded by the client (godrejproperties.com
+//   refuses automated access); only pages marked "Artistic impression".
 //   Shown with an "Artist's impression" label. Basis is the developer's own
 //   publication; the client confirms permission with each developer.
 // - Partner logos: the developer's official file, untouched.
@@ -40,6 +42,7 @@ const PRESTIGE = "Prestige Estates Projects Ltd (Prestige Group)";
 const BRIGADE = "Brigade Enterprises Ltd (Brigade Group)";
 const VAISHNAOI = "Vaishnaoi Group";
 const SREENIVASA = "Sreenivasa Constructions";
+const GODREJ = "Godrej Properties Ltd";
 
 const dev = (file: string, sourceUrl: string, sourcePage: string, owner: string, basis: CreditBasis, note?: string): Credit => ({
   file,
@@ -62,6 +65,9 @@ const PRESTIGE_CDN = "https://dsc1bri60i31v.cloudfront.net/projectgallery/";
 const PRESTIGE_CDN2 = "https://d1t2fddy6amcvs.cloudfront.net/projectgallery/";
 const GARUDA_UP = "https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/";
 const ECO_UP = "https://sreenivasa.in/wp-content/uploads/";
+const GODREJ_SITE = "https://www.godrejproperties.com";
+const GBA_PDF = (page: number) =>
+  `Official brochure "Godrej HYD_Brochure-29-06-26" (RERA P02200010981), page ${page}, marked "Artistic impression. Not actual site image."; supplied by the client`;
 
 export const projectCredits: Credit[] = [
   dev("/projects/the-prestige-city/1.webp", `${PRESTIGE_CDN}12312fee-74b6-479d-8d27-f207bae04c97.webp`, TPC, PRESTIGE, "Developer official site"),
@@ -97,6 +103,12 @@ export const projectCredits: Credit[] = [
   dev("/projects/sonthalia-ecorise-by-sreenivasa/1.webp", `${ECO_UP}2026/03/ecorise-elevation-Godrays.webp`, ECO, SREENIVASA, "Developer official site"),
   dev("/projects/sonthalia-ecorise-by-sreenivasa/2.webp", `${ECO_UP}2026/04/clubhouse.webp`, ECO, SREENIVASA, "Developer official site"),
   dev("/projects/sonthalia-ecorise-by-sreenivasa/3.webp", `${ECO_UP}2026/04/sreenivasa-ecorise-02.webp`, ECO, SREENIVASA, "Developer official site"),
+
+  dev("/projects/godrej-brooklyn-avenue/1.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(9)),
+  dev("/projects/godrej-brooklyn-avenue/2.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(17)),
+  dev("/projects/godrej-brooklyn-avenue/3.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(19)),
+  dev("/projects/godrej-brooklyn-avenue/4.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(18)),
+  dev("/projects/godrej-brooklyn-avenue/5.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(28)),
 ];
 
 export const logoCredits: Credit[] = [

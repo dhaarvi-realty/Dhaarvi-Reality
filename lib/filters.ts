@@ -1,5 +1,5 @@
 import type { Property, PropertyFilters } from "./types";
-import { BUDGET_BANDS, PROPERTY_TYPES } from "./format";
+import { BUDGET_BANDS, PROPERTY_TYPES, possessionYear as possessionLabel } from "./format";
 import { searchProperties } from "./search";
 import { areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
@@ -90,7 +90,7 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
       (!f.developer || p.developer === f.developer) &&
       (!f.budget || !on.budget || inBudget(p, f.budget)) &&
       (!f.beds || !on.beds || p.bhk.some((b) => String(b) === f.beds)) &&
-      (!f.possession || !on.possession || p.possession === f.possession),
+      (!f.possession || !on.possession || possessionLabel(p.possession) === f.possession),
   );
 
   const byOrder = (a: Property, b: Property) => a.order - b.order;
@@ -138,7 +138,7 @@ export function withCounts<O extends { value: string; label: string }>(
 export function filterOptions(list: Property[]) {
   const types = PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type || p.alsoTypes?.includes(t.type)));
   const beds = [...new Set(list.flatMap((p) => p.bhk))].sort((a, b) => a - b);
-  const possession = [...new Set(list.map((p) => p.possession).filter((v): v is string => isReal(v)))].sort();
+  const possession = [...new Set(list.map((p) => possessionLabel(p.possession)).filter((v): v is string => isReal(v)))].sort();
   return {
     types: types.map(({ value, label }) => ({ value, label })),
     budget: BUDGET_BANDS.map(({ value, label }) => ({ value, label })),

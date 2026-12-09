@@ -95,14 +95,16 @@ export const properties: Property[] = [
     developer: "godrej-properties",
     area: "rajendra-nagar",
     locality: "Gaganpahad",
-    configuration: "3, 4 BHK",
-    bhk: [3, 4],
-    possession: "2030",
+    // Configuration and possession from Godrej's official project page.
+    // No brochure yet, so it keeps the branded card.
+    configuration: "2, 3, 4 BHK",
+    bhk: [2, 3, 4],
+    possession: "July 2030",
     status: "Under construction",
     rera: [{ number: "P02400009910" }],
     featured: true,
     order: 4,
-    overview: "3 and 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar. Under construction, with possession in 2030.",
+    overview: "2, 3 and 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar. Under construction, with possession in July 2030.",
   }),
   project({
     slug: "godrej-epoque",
@@ -114,6 +116,7 @@ export const properties: Property[] = [
     configuration: "3, 3.5, 4 BHK",
     bhk: [3, 3.5, 4],
     status: "New launch",
+    // Brochure images not used: its only disclaimer says images are AI generated, without marking which.
     order: 5,
     overview: "3, 3.5 and 4 BHK apartments by Godrej Properties in Neopolis, Kokapet. A new launch.",
   }),
@@ -129,6 +132,14 @@ export const properties: Property[] = [
     possession: "2031",
     status: "New launch",
     rera: [{ number: "P02200010981" }],
+    // From the official brochure (RERA P02200010981): pages marked "Artistic impression".
+    images: [
+      render("godrej-brooklyn-avenue/1.webp", "Godrej Brooklyn Avenue's towers rising above trees in morning light"),
+      render("godrej-brooklyn-avenue/2.webp", "Tree-lined pocket garden walkway between the towers"),
+      render("godrej-brooklyn-avenue/3.webp", "Children's play area with a Brooklyn Bridge themed climbing frame"),
+      render("godrej-brooklyn-avenue/4.webp", "Landscaped podium with a skating path and play area"),
+      render("godrej-brooklyn-avenue/5.webp", "Home theatre room with tiered lounge seating"),
+    ],
     order: 6,
     overview: "3 and 4 BHK apartments by Godrej Properties in KPHB Phase 4, Kukatpally. A new launch, with possession in 2031.",
   }),

@@ -3,7 +3,7 @@ import type { Property } from "@/lib/types";
 import { featuredProperties, properties } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
-import { formatPrice, formatSqft, placeLine } from "@/lib/format";
+import { formatPrice, formatSqft, placeLine, possessionYear } from "@/lib/format";
 import { FadeUp, Unmask } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProjectCover } from "@/components/properties/ProjectArt";
@@ -26,7 +26,7 @@ function Row({ property, index }: { property: Property; index: number }) {
   const specs = [
     { label: "Configuration", value: property.configuration },
     { label: "Size", value: formatSqft(property.areaSqft) },
-    { label: "Possession", value: property.possession },
+    { label: "Possession", value: possessionYear(property.possession) },
   ].filter((s): s is { label: string; value: string } => !!s.value);
 
   return (
