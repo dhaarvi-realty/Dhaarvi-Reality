@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 
-export type Option = { value: string; label: string };
+/** `count`: results this option gives, shown at the right of the list. */
+export type Option = { value: string; label: string; count?: number };
+
+const noop = () => () => {};
+/** False in the server HTML and during hydration, true once React runs in the browser. */
+const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 /**
  * Accessible custom select (button + listbox). Keyboard: Enter/Space/Arrows
  * open; Arrows/Home/End move; Enter/Space choose; Esc closes; letters jump.
- * Submits through a hidden input, so it works inside a plain GET form.
+ * Submits through a hidden input, so it works inside a plain GET form. Until
+ * JavaScript runs it is a styled native <select>, so forms work without JS.
  */
 export function Select({
   name,
@@ -50,6 +56,7 @@ export function Select({
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
 
+  const hydrated = useHydrated();
   const selectedIndex = Math.max(0, all.findIndex((o) => o.value === value));
   const selected = all[selectedIndex];
 
@@ -151,74 +158,103 @@ export function Select({
       >
         {label}
       </span>
-      <input type="hidden" name={name} value={value} />
-      <button
-        ref={button}
-        id={buttonId}
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-labelledby={`${labelId} ${buttonId}`}
-        aria-describedby={describedBy}
-        onClick={() => (open ? close(false) : openList())}
-        onKeyDown={onButtonKey}
-        className={`${trigger} mt-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-white`}
-      >
-        <span className={`truncate ${value ? "" : "text-taupe"}`}>{selected.label}</span>
-        <svg
-          aria-hidden
-          viewBox="0 0 12 12"
-          className={`h-3 w-3 shrink-0 text-clay transition-transform duration-500 ease-luxe ${open ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        >
-          <path d="m2 4 4 4 4-4" />
-        </svg>
-      </button>
+      {!hydrated ? (
+        <span className="relative mt-1.5 block">
+          <select
+            name={name}
+            defaultValue={value}
+            aria-labelledby={labelId}
+            aria-describedby={describedBy}
+            className={`${trigger} appearance-none rounded-sm pr-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-white ${value ? "" : "text-taupe"}`}
+          >
+            {all.map((o) => (
+              <option key={o.value || "any"} value={o.value}>
+                {o.count != null && o.value ? `${o.label} (${o.count})` : o.label}
+              </option>
+            ))}
+          </select>
+          <svg aria-hidden viewBox="0 0 12 12" className="pointer-events-none absolute top-1/2 right-0 h-3 w-3 -translate-y-1/2 text-clay" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="m2 4 4 4 4-4" />
+          </svg>
+        </span>
+      ) : (
+        <>
+          <input type="hidden" name={name} value={value} />
+          <button
+            ref={button}
+            id={buttonId}
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={listId}
+            aria-labelledby={`${labelId} ${buttonId}`}
+            aria-describedby={describedBy}
+            onClick={() => (open ? close(false) : openList())}
+            onKeyDown={onButtonKey}
+            className={`${trigger} mt-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-white`}
+          >
+            <span className={`truncate ${value ? "" : "text-taupe"}`}>{selected.label}</span>
+            <svg
+              aria-hidden
+              viewBox="0 0 12 12"
+              className={`h-3 w-3 shrink-0 text-clay transition-transform duration-500 ease-luxe ${open ? "rotate-180" : ""}`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <path d="m2 4 4 4 4-4" />
+            </svg>
+          </button>
 
-      {open && (
-        <ul
-          ref={list}
-          id={listId}
-          role="listbox"
-          tabIndex={-1}
-          aria-labelledby={labelId}
-          aria-activedescendant={`${id}-opt-${active}`}
-          onKeyDown={onListKey}
-          data-lenis-prevent
-          className="absolute top-full left-0 z-40 mt-3 max-h-72 min-w-full overflow-auto rounded-sm bg-white py-2 shadow-raised focus:outline-none sm:min-w-64"
-        >
-          {all.map((o, i) => {
-            const isSelected = i === selectedIndex;
-            return (
-              <li
-                key={o.value || "any"}
-                id={`${id}-opt-${i}`}
-                role="option"
-                aria-selected={isSelected}
-                onClick={() => choose(i)}
-                onPointerMove={() => setActive(i)}
-                className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-2.5 text-sm ${
-                  isSelected ? "bg-olive text-linen" : i === active ? "bg-sage-tint text-olive" : "text-espresso"
-                } ${isSelected && i === active ? "ring-2 ring-inset ring-champagne" : ""}`}
-              >
-                <span className="whitespace-nowrap">{o.label}</span>
-                {isSelected && (
-                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-champagne" fill="none" stroke="currentColor" strokeWidth="1.6">
-                    <path d="m2 6.5 2.5 2.5L10 3" />
-                  </svg>
-                )}
-              </li>
-            );
-          })}
-          {options.length === 0 && emptyText && (
-            <li role="presentation" className="px-4 pt-2 pb-1 text-xs text-taupe">
-              {emptyText}
-            </li>
+          {open && (
+            <ul
+              ref={list}
+              id={listId}
+              role="listbox"
+              tabIndex={-1}
+              aria-labelledby={labelId}
+              aria-activedescendant={`${id}-opt-${active}`}
+              onKeyDown={onListKey}
+              data-lenis-prevent
+              className="absolute top-full left-0 z-40 mt-3 max-h-72 min-w-full overflow-auto rounded-sm bg-white py-2 shadow-raised focus:outline-none sm:min-w-64"
+            >
+              {all.map((o, i) => {
+                const isSelected = i === selectedIndex;
+                return (
+                  <li
+                    key={o.value || "any"}
+                    id={`${id}-opt-${i}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => choose(i)}
+                    onPointerMove={() => setActive(i)}
+                    className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-2.5 text-sm ${
+                      isSelected ? "bg-olive text-linen" : i === active ? "bg-sage-tint text-olive" : "text-espresso"
+                    } ${isSelected && i === active ? "ring-2 ring-inset ring-champagne" : ""}`}
+                  >
+                    <span className="whitespace-nowrap">{o.label}</span>
+                    {o.count != null && o.value !== "" && (
+                      <span className="ml-auto text-xs tabular-nums">
+                        {o.count}
+                        <span className="sr-only">{o.count === 1 ? " result" : " results"}</span>
+                      </span>
+                    )}
+                    {isSelected && (
+                      <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-champagne" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <path d="m2 6.5 2.5 2.5L10 3" />
+                      </svg>
+                    )}
+                  </li>
+                );
+              })}
+              {options.length === 0 && emptyText && (
+                <li role="presentation" className="px-4 pt-2 pb-1 text-xs text-taupe">
+                  {emptyText}
+                </li>
+              )}
+            </ul>
           )}
-        </ul>
+        </>
       )}
     </div>
   );

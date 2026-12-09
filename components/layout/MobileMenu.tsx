@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { enquireLink, mainNav } from "@/content/navigation";
 import { settings } from "@/content/settings";
-import { DURATION, EASE_LUXE, STAGGER, startSmoothScroll, stopSmoothScroll } from "@/components/motion";
+import { DURATION, EASE_LUXE, STAGGER } from "@/components/motion";
 import { buttonClass } from "@/components/ui/Button";
-import { CloseIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { CloseIcon, PhoneIcon, SearchIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
+import { useModal } from "./useModal";
 
 const TAGLINE = "BUILDING TRUST • CREATING LANDMARKS";
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Full-screen olive menu below the lg breakpoint. */
 export function MobileMenu({
@@ -20,53 +20,20 @@ export function MobileMenu({
   pathname,
   onClose,
   onNavigate,
+  onSearch,
 }: {
   open: boolean;
   pathname: string;
   onClose: () => void;
   onNavigate: () => void;
+  /** Closes the menu and opens quick search. */
+  onSearch: () => void;
 }) {
   const reduce = useReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
 
-  // Lock page scroll, move focus in, trap Tab, close on Escape.
-  useEffect(() => {
-    if (!open) return;
-    const root = document.documentElement;
-    const prevOverflow = root.style.overflow;
-    root.style.overflow = "hidden";
-    stopSmoothScroll();
-
-    const first = panel.current?.querySelector<HTMLElement>(FOCUSABLE);
-    first?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !panel.current) return;
-      const items = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (items.length === 0) return;
-      const firstItem = items[0];
-      const lastItem = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === firstItem) {
-        e.preventDefault();
-        lastItem.focus();
-      } else if (!e.shiftKey && document.activeElement === lastItem) {
-        e.preventDefault();
-        firstItem.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      root.style.overflow = prevOverflow;
-      startSmoothScroll();
-    };
-  }, [open, onClose]);
+  // Lock page scroll, move focus in, trap Tab, close on Escape, restore focus.
+  useModal(open, panel, onClose);
 
   const tel = telHref();
 
@@ -148,10 +115,14 @@ export function MobileMenu({
               })}
             </ul>
 
-            <motion.div {...item(mainNav.length)} className="mt-10">
+            <motion.div {...item(mainNav.length)} className="mt-10 flex flex-wrap gap-4">
               <Link href={enquireLink.href} onClick={onNavigate} className={buttonClass("onDark")}>
                 {enquireLink.label}
               </Link>
+              <button type="button" onClick={onSearch} aria-haspopup="dialog" className={buttonClass("outlineOnDark")}>
+                <SearchIcon className="h-4 w-4" />
+                Search
+              </button>
             </motion.div>
           </nav>
 

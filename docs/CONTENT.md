@@ -1,6 +1,6 @@
 # Editing site content
 
-All content lives in typed files under `content/`. After any change run `npm run check` (typecheck, lint, tests, build, placeholder and link check).
+All content lives in typed files under `content/`. After any change run `npm run check` (typecheck, lint, unit tests, build, placeholder and link check).
 
 Golden rule: **never invent** a price, size, date, RERA number, quote, stat or name. Leave a field out and the site hides it.
 
@@ -34,11 +34,26 @@ The first image becomes the cover on cards, featured rows, the gallery and the s
 
 ## Areas: `content/areas.ts`
 
-`aliases` are other names people search for (localities, landmarks). Listing counts are computed. Add `image` only with a real photo of that area; without one the tile is typographic.
+`aliases` are other names people search for (localities, landmarks, short forms). They feed every search box: typing "KPHB" finds Kukatpally, "Airport" finds Mamidipally – RGIA Road. Add any name buyers actually use. Listing counts are computed. Add `image` only with a real photo of that area; without one the tile is typographic.
 
-## Developers: `content/developers.ts`
+Search also matches project names, developers, the project's `locality`, type ("villa", "flat") and BHK ("3 bhk"). The rules live in `lib/search.ts`, with tests in `lib/search.test.ts` (`npm test`).
 
-Text wordmarks. Add `logo: { src: "/brand/partners/<slug>.svg", alt: "<name>" }` only once the developer has given written permission.
+## Developers and partner logos: `content/developers.ts`
+
+Without a logo, the homepage partner strip sets each developer's name as a Cormorant wordmark, with its project count, linking to its projects.
+
+To show an official logo (only with the developer's written permission, and only their own file, never redrawn or recoloured by us):
+
+1. Save it as `public/partners/<slug>.svg` (preferred) or `.png`, e.g. `public/partners/prestige-group.svg`. **Transparent background**, trimmed to the mark with no extra padding.
+2. Add to that developer's entry its intrinsic size (the PNG's pixel size, or the SVG's `viewBox` width and height):
+
+```ts
+{ slug: "prestige-group", name: "Prestige Group", logo: { src: "/partners/prestige-group.svg", width: 240, height: 80 } },
+```
+
+All logos are sized to the same optical weight (wide wordmarks and square marks look equally prominent), so the numbers only set the shape.
+
+By default a logo appears in a muted taupe silhouette and comes to full colour on hover or keyboard focus. If a developer's brand rules don't allow that, add `logoMode: "original"` to keep it in full colour at all times.
 
 ## Business details: `content/settings.ts`
 
