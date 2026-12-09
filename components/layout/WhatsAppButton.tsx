@@ -9,10 +9,11 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 const isPropertyDetail = (pathname: string) => /^\/properties\/[^/]+\/?$/.test(pathname);
 
 /**
- * True while any <form> on the page is on screen, so the button never sits
- * over a field. Watches forms that mount later too (Suspense, client widgets).
+ * True while an enquiry form (`form[data-enquiry-form]`, the name/phone form)
+ * is on screen, so the button never sits over its fields. Search forms don't
+ * count. Watches forms that mount later too (Suspense, client widgets).
  */
-function useFormInView(pathname: string) {
+function useEnquiryFormInView(pathname: string) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const visible = new Set<Element>();
@@ -25,7 +26,7 @@ function useFormInView(pathname: string) {
     });
     const watched = new Set<Element>();
     const scan = () => {
-      for (const f of document.querySelectorAll("main form")) {
+      for (const f of document.querySelectorAll("main form[data-enquiry-form]")) {
         if (!watched.has(f)) {
           watched.add(f);
           io.observe(f);
@@ -54,14 +55,14 @@ function useFormInView(pathname: string) {
 /**
  * Floating WhatsApp button, bottom-right. Not on property pages (they have
  * the bottom bar) or /contact (WhatsApp is in the page itself), and it fades
- * out while any form is in view so it never covers a field. Olive circle
+ * out while an enquiry form is in view so it never covers a field. Olive circle
  * (clear against linen and olive alike) with the official green glyph.
  */
 export function WhatsAppButton() {
   const pathname = usePathname();
-  const formInView = useFormInView(pathname);
+  const enquiryInView = useEnquiryFormInView(pathname);
   if (isPropertyDetail(pathname) || pathname === "/contact") return null;
-  const hidden = formInView;
+  const hidden = enquiryInView;
   return (
     <a
       href={whatsappHref()}
