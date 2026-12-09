@@ -7,10 +7,12 @@ import { Process } from "@/components/home/Process";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
+import { settings } from "@/content/settings";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Dhaarvi Realty: an authorised sales partner for leading developers, offering personal guidance from first call to keys.",
+  alternates: { canonical: "/about" },
+  description: "Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects.",
 };
 
 /** About: founder story, partner developers, values, process, then a CTA band. Reuses the homepage sections without their numbers. */
@@ -20,7 +22,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About Dhaarvi"
         title={["Building trust,", "creating landmarks."]}
-        intro="[PLACEHOLDER] One or two lines on who Dhaarvi Realty is and who it works for."
+        intro="Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects."
       />
       <IntroFounder numbered={false} aboutLink={false} />
       <Partners />
@@ -39,7 +41,7 @@ export default function AboutPage() {
             />
             <FadeUp delay={0.2}>
               <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-espresso md:text-[17px]">
-                [PLACEHOLDER] One line inviting visitors to get in touch.
+                {`Call or WhatsApp ${settings.phone}, or send an enquiry and we'll get back to you.`}
               </p>
             </FadeUp>
           </div>

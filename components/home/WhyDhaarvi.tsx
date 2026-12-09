@@ -9,6 +9,7 @@ export function WhyDhaarvi({ numbered = true }: { numbered?: boolean }) {
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeading number={numbered ? "05" : undefined} tone="olive" eyebrow="Why Dhaarvi" title={["Why choose", "Dhaarvi."]} />
+          {whyDhaarvi.quote && (
           <FadeUp delay={0.2}>
             <figure className="relative mt-14">
               <span
@@ -18,14 +19,15 @@ export function WhyDhaarvi({ numbered = true }: { numbered?: boolean }) {
                 &ldquo;
               </span>
               <blockquote className="relative font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.2] text-champagne italic">
-                {whyDhaarvi.quote}
+                {whyDhaarvi.quote.text}
               </blockquote>
               <figcaption className="relative mt-8 flex items-center gap-3 text-[11px] font-medium tracking-tagline text-champagne uppercase">
                 <span aria-hidden className="h-px w-8 bg-current" />
-                {whyDhaarvi.attribution}
+                {whyDhaarvi.quote.attribution}
               </figcaption>
             </figure>
           </FadeUp>
+          )}
         </div>
 
         <div className={`lg:col-span-6 lg:col-start-7 ${numbered ? "lg:pt-[clamp(4.25rem,9vw,7.5rem)]" : ""}`}>

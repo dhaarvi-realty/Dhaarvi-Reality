@@ -3,50 +3,69 @@
 export type ImageRef = {
   src: string;
   alt: string;
-  /** True for free-licence stand-in photos in public/sample/ (see content/credits.ts). */
+  /** True for free-licence atmosphere photos in public/sample/ (see content/credits.ts). Never used for a project. */
   sample?: boolean;
 };
 
 export type PropertyType = "Apartment" | "Villa" | "Plot" | "Commercial";
-export type PropertyStatus = "Available" | "Few units left" | "Sold out" | "New launch";
+export type PropertyStatus = "Under construction" | "New launch" | "Available" | "Few units left" | "Sold out";
+
+/** A RERA registration. `label` tells several apart, e.g. "Apartments" and "Villas". */
+export type Rera = { number: string; label?: string };
 
 export type Developer = {
   slug: string;
   name: string;
+  /** Only with the developer's permission. Until then the name is set as a text wordmark. */
   logo?: ImageRef;
-  story: string;
+  story?: string;
 };
 
 export type Area = {
   slug: string;
   name: string;
   city: string;
-  image: ImageRef;
-  pitch: string;
+  /** Other names people search for: localities and landmarks in or near this area. */
+  aliases: string[];
+  /** A real photo of the area. Without one the tile is typographic. */
+  image?: ImageRef;
 };
 
 export type Property = {
   slug: string;
   name: string;
+  /** Main type; drives the type badge. */
   type: PropertyType;
+  /** Further types in the same project (e.g. a township with villas too). Matched by the type filter. */
+  alsoTypes?: PropertyType[];
   /** Developer slug */
   developer: string;
   /** Area slug */
   area: string;
+  /** Neighbourhood within the area, e.g. "Budvel" or "KPHB Phase 4". */
+  locality: string;
   /** Rupees. Empty means "Price on request". */
   priceMin?: number;
   priceMax?: number;
+  /** Display line, e.g. "3, 4 BHK". */
   configuration: string;
-  bedrooms?: number;
+  /** BHK values offered, for the BHK filter, e.g. [3, 3.5, 4]. */
+  bhk: number[];
   bathrooms?: number;
   areaSqft?: { min: number; max: number };
-  possession: string;
+  /** Year or date. Empty = not shown. */
+  possession?: string;
   status?: PropertyStatus;
-  reraNumber?: string;
+  /** Empty = not shown. */
+  rera: Rera[];
   featured: boolean;
   order: number;
-  coverImage: ImageRef;
-  gallery: ImageRef[];
+  /**
+   * Real project photos only (from the developer or our own shoot), first one
+   * is the cover. Empty = the branded project card is shown instead.
+   * Never put a stock photo here. See docs/CONTENT.md.
+   */
+  images?: ImageRef[];
   floorPlans: ImageRef[];
   brochure?: string;
   overview: string;
@@ -55,11 +74,15 @@ export type Property = {
   seo?: { title?: string; description?: string; image?: ImageRef };
 };
 
+/** Published only with the buyer's written consent. */
 export type Testimonial = {
-  name: string;
-  place: string;
   quote: string;
+  name: string;
+  /** What they bought, e.g. "3 BHK, Kokapet". */
+  purchase: string;
+  year: number;
   photo?: ImageRef;
+  consent: true;
 };
 
 export type TeamMember = {

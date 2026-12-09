@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, createElement, useEffect, type ReactNode } from "react";
+import { Children, createElement, useEffect, type CSSProperties, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { DURATION, EASE_LUXE, STAGGER } from "./ease";
 
@@ -19,11 +19,38 @@ export function FadeUp({
   delay = 0,
   className,
   as = "div",
+  instant = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   as?: FadeTag;
+  /**
+   * Above the fold: run on first paint with the CSS twin of this animation
+   * (globals.css .enter-fade) instead of waiting for hydration and in-view.
+   */
+  instant?: boolean;
+}) {
+  if (instant) {
+    return createElement(
+      as,
+      { className: `enter-fade ${className ?? ""}`, style: { "--enter-delay": `${delay}s` } as CSSProperties },
+      children,
+    );
+  }
+  return <FadeUpInView delay={delay} className={className} as={as}>{children}</FadeUpInView>;
+}
+
+function FadeUpInView({
+  children,
+  delay,
+  className,
+  as,
+}: {
+  children: ReactNode;
+  delay: number;
+  className?: string;
+  as: FadeTag;
 }) {
   const reduce = useReducedMotion();
   const y = useMotionValue(28);

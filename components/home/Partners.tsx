@@ -11,11 +11,11 @@ export function Partners() {
         <div className="lg:col-span-3">
           <Eyebrow>Authorised sales partner for</Eyebrow>
         </div>
-        {developers.length > 0 ? (
+        {developers.length > 0 && (
           <Stagger
             as="ul"
             itemAs="li"
-            className="grid grid-cols-2 gap-px bg-olive/10 ring-1 ring-olive/10 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-6"
+            className="grid grid-cols-2 gap-px bg-olive/10 ring-1 ring-olive/10 lg:col-span-9 lg:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1"
           >
             {developers.map((d) => (
               <div key={d.slug} className="group grid h-24 place-items-center bg-linen px-4 text-center">
@@ -30,13 +30,11 @@ export function Partners() {
                     />
                   </div>
                 ) : (
-                  <span className="text-[11px] leading-snug text-taupe">{d.name}</span>
+                  <span className="font-display text-xl leading-tight text-olive">{d.name}</span>
                 )}
               </div>
             ))}
           </Stagger>
-        ) : (
-          <p className="text-sm text-taupe lg:col-span-9">Partner developers will be listed here.</p>
         )}
       </div>
     </section>

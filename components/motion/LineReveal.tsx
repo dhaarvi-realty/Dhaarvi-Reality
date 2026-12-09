@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ElementType, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
 import { DURATION, EASE_LUXE, STAGGER } from "./ease";
 
@@ -19,13 +19,29 @@ export function LineReveal({
   as: Tag = "h2",
   className,
   delay = 0,
+  instant = false,
 }: {
   lines: ReactNode[];
   as?: ElementType;
   className?: string;
   /** Extra delay before the first line, in seconds. */
   delay?: number;
+  /** Above the fold: CSS twin (globals.css .enter-line) from first paint, no hydration wait. */
+  instant?: boolean;
 }) {
+  if (instant) {
+    return (
+      <Tag className={className}>
+        {lines.map((line, i) => (
+          <span key={i} className="block overflow-hidden pb-[0.08em]">
+            <span className="enter-line block" style={{ "--enter-delay": `${delay + i * STAGGER.lines}s` } as CSSProperties}>
+              {line}
+            </span>
+          </span>
+        ))}
+      </Tag>
+    );
+  }
   return (
     <Tag className={className}>
       {lines.map((line, i) => (

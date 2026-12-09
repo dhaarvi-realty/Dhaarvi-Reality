@@ -1,5 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GATED_HOSTS, GATE_HEADER, LAUNCH_PATH, PREVIEW_COOKIE, PREVIEW_PARAM, launchTime, previewToken } from "@/lib/launch";
+import { properties } from "@/content/properties";
+
+const PROPERTY_SLUGS = new Set(properties.map((p) => p.slug));
+const PROPERTY_PATH = /^\/properties\/([^/]+)\/?$/;
+
+/**
+ * Unknown /properties/<slug> → real 404. With Cache Components the page's
+ * notFound() runs after the shell has streamed with a 200, so the check has
+ * to happen here (Next docs: loading.js → Status codes). Rewriting to a path
+ * no route matches renders app/not-found.tsx with a 404 status.
+ */
+function safeDecode(s: string) {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+function pageResponse(request: NextRequest, init?: Parameters<typeof NextResponse.next>[0]) {
+  const m = PROPERTY_PATH.exec(request.nextUrl.pathname);
+  if (m && !PROPERTY_SLUGS.has(safeDecode(m[1]))) {
+    return NextResponse.rewrite(new URL("/__not-found", request.url), { status: 404 });
+  }
+  return NextResponse.next(init);
+}
 
 const PREVIEW_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 let warned = false;
@@ -14,7 +40,7 @@ let warned = false;
 export async function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
   const { pathname } = request.nextUrl;
-  if (!GATED_HOSTS.has(host)) return NextResponse.next();
+  if (!GATED_HOSTS.has(host)) return pageResponse(request);
 
   const at = launchTime();
   if (at === null && process.env.LAUNCH_AT && !warned) {
@@ -26,7 +52,7 @@ export async function proxy(request: NextRequest) {
   if (!gateOn) {
     // After launch (or with no LAUNCH_AT) the holding page isn't reachable on the real domain.
     if (pathname === LAUNCH_PATH) return NextResponse.redirect(new URL("/", request.url));
-    return NextResponse.next();
+    return pageResponse(request);
   }
 
   const key = process.env.LAUNCH_PREVIEW_KEY;
@@ -51,7 +77,7 @@ export async function proxy(request: NextRequest) {
     }
 
     if (request.cookies.get(PREVIEW_COOKIE)?.value === token) {
-      const res = NextResponse.next();
+      const res = pageResponse(request);
       res.headers.set("Cache-Control", "private, no-store");
       return res;
     }

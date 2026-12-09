@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Property } from "@/lib/types";
-import { featuredProperties } from "@/content/properties";
+import { featuredProperties, properties } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
-import { formatPrice, formatSqft } from "@/lib/format";
+import { formatPrice, formatSqft, placeLine } from "@/lib/format";
 import { FadeUp, Unmask } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Photo } from "./Photo";
+import { ProjectCover } from "@/components/properties/ProjectArt";
 import { SectionHeading } from "./SectionHeading";
 
 function Spec({ label, value }: { label: string; value: string }) {
@@ -23,6 +23,11 @@ function Row({ property, index }: { property: Property; index: number }) {
   const developer = developerBySlug(property.developer);
   const area = areaBySlug(property.area);
   const href = `/properties/${property.slug}`;
+  const specs = [
+    { label: "Configuration", value: property.configuration },
+    { label: "Size", value: formatSqft(property.areaSqft) },
+    { label: "Possession", value: property.possession },
+  ].filter((s): s is { label: string; value: string } => !!s.value);
 
   return (
     <li className="grid lg:grid-cols-12">
@@ -30,7 +35,13 @@ function Row({ property, index }: { property: Property; index: number }) {
       <div className={`lg:row-start-1 lg:col-span-7 ${flip ? "lg:col-start-6" : "lg:col-start-1"}`}>
         <Link href={href} tabIndex={-1} aria-hidden className="group block">
           <Unmask className="relative aspect-[3/2] rounded-sm">
-            <Photo image={property.coverImage} sizes="(min-width: 1024px) 58vw, 100vw" zoom />
+            <ProjectCover
+              property={property}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              zoom
+              place="top"
+              align={flip ? "end" : "start"}
+            />
           </Unmask>
         </Link>
       </div>
@@ -43,14 +54,18 @@ function Row({ property, index }: { property: Property; index: number }) {
         }`}
       >
         <FadeUp delay={0.15} className="relative overflow-hidden rounded-sm bg-white p-7 shadow-raised md:p-10 lg:p-12">
-          <span aria-hidden className="pointer-events-none absolute -top-4 right-6 font-display text-[7rem] leading-none text-sand select-none md:text-[9rem]">
-            {String(index + 1).padStart(2, "0")}
-          </span>
+          <span
+            aria-hidden
+            data-number={String(index + 1).padStart(2, "0")}
+            className="pointer-events-none absolute -top-4 right-6 font-display text-[7rem] leading-none text-sand select-none before:content-[attr(data-number)] md:text-[9rem]"
+          />
           <div className="relative">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-sm bg-sage-tint px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">
-                {developer?.name ?? "[PLACEHOLDER] Developer"}
-              </span>
+              {developer && (
+                <span className="rounded-sm bg-sage-tint px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">
+                  {developer.name}
+                </span>
+              )}
               <span className="rounded-sm bg-linen px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">
                 {property.type}
               </span>
@@ -65,12 +80,16 @@ function Row({ property, index }: { property: Property; index: number }) {
             </h3>
             <p className="mt-3 flex items-center gap-2 text-sm text-taupe">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sage" />
-              {area?.name ?? "[PLACEHOLDER] Area"}
+              {placeLine(property.locality, area?.name)}
             </p>
-            <dl className="mt-7 grid border-y border-espresso/10 py-2 sm:grid-cols-3 sm:divide-x sm:divide-espresso/10 sm:py-4">
-              <Spec label="Configuration" value={property.configuration} />
-              <Spec label="Size" value={formatSqft(property.areaSqft) ?? "[PLACEHOLDER] sq.ft"} />
-              <Spec label="Possession" value={property.possession} />
+            <dl
+              className={`mt-7 grid border-y border-espresso/10 py-2 sm:divide-x sm:divide-espresso/10 sm:py-4 ${
+                specs.length === 3 ? "sm:grid-cols-3" : specs.length === 2 ? "sm:grid-cols-2" : ""
+              }`}
+            >
+              {specs.map((s) => (
+                <Spec key={s.label} label={s.label} value={s.value} />
+              ))}
             </dl>
             <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
               <p className="font-display text-2xl text-olive">{formatPrice(property.priceMin, property.priceMax)}</p>
@@ -96,7 +115,7 @@ export function Featured() {
           </div>
           <FadeUp className="lg:col-span-4 lg:col-start-9 lg:pb-3">
             <p className="text-base leading-relaxed text-taupe">
-              [PLACEHOLDER] One line introducing the featured selection.
+              {`A selection from the ${properties.length} projects we represent across Hyderabad. Prices are shared on request.`}
             </p>
             <ButtonLink href="/properties" variant="text" arrow className="mt-6">
               View all properties

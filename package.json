@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:site": "node scripts/check-site.mjs",
+    "check": "tsc --noEmit && eslint && next build && node scripts/check-site.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

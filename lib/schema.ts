@@ -1,0 +1,73 @@
+import type { Property } from "./types";
+import { settings } from "@/content/settings";
+import { areas, areaBySlug } from "@/content/areas";
+import { developerBySlug } from "@/content/developers";
+import { SITE_URL } from "./site";
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const telephone = settings.phone.replace(/\s/g, "");
+
+/** Home: the business. No street address until the client confirms one. */
+export function realEstateAgent() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "@id": ORG_ID,
+    name: "Dhaarvi Realty",
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/icon-512.png`,
+    image: `${SITE_URL}/opengraph-image`,
+    slogan: "Building trust • Creating landmarks",
+    telephone,
+    ...(settings.email ? { email: settings.email } : {}),
+    ...(settings.address ? { address: settings.address } : {}),
+    areaServed: [
+      { "@type": "City", name: settings.city },
+      ...areas.map((a) => ({ "@type": "Place", name: `${a.name}, ${a.city}` })),
+    ],
+    ...(settings.socials.length ? { sameAs: settings.socials.map((s) => s.url) } : {}),
+  };
+}
+
+/** Property page: the project as a residence, with RERA numbers. No price or offer. */
+export function residence(p: Property) {
+  const area = areaBySlug(p.area);
+  const developer = developerBySlug(p.developer);
+  const url = `${SITE_URL}/properties/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": p.type === "Apartment" ? "ApartmentComplex" : "Residence",
+        "@id": `${url}#residence`,
+        name: p.name,
+        description: p.overview,
+        url,
+        ...(p.images?.length ? { image: p.images.map((i) => `${SITE_URL}${i.src}`) } : {}),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: p.locality,
+          addressLocality: area ? `${area.name}, ${area.city}` : settings.city,
+          addressRegion: "Telangana",
+          addressCountry: "IN",
+        },
+        ...(p.location ? { geo: { "@type": "GeoCoordinates", latitude: p.location.lat, longitude: p.location.lng } } : {}),
+        additionalProperty: [
+          { "@type": "PropertyValue", name: "Configuration", value: p.configuration },
+          ...(developer ? [{ "@type": "PropertyValue", name: "Developer", value: developer.name }] : []),
+          ...(p.possession ? [{ "@type": "PropertyValue", name: "Possession", value: p.possession }] : []),
+          ...(p.status ? [{ "@type": "PropertyValue", name: "Status", value: p.status }] : []),
+          ...p.rera.map((r) => ({ "@type": "PropertyValue", name: r.label ? `TS RERA (${r.label})` : "TS RERA", value: r.number })),
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Properties", item: `${SITE_URL}/properties` },
+          { "@type": "ListItem", position: 3, name: p.name, item: url },
+        ],
+      },
+    ],
+  };
+}

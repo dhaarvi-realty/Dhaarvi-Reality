@@ -42,7 +42,7 @@ export function Filters({
     available.area && { key: "area", label: "Area", options: withCurrent(areaOptions, values.area, allAreas) },
     available.developer && { key: "developer", label: "Developer", options: withCurrent(developerOptions, values.developer, allDevelopers) },
     available.budget && { key: "budget", label: "Budget", options: opts.budget },
-    available.beds && { key: "beds", label: "Bedrooms", options: opts.beds },
+    available.beds && { key: "beds", label: "BHK", options: opts.beds },
     available.possession && { key: "possession", label: "Possession", options: opts.possession },
     available.sort && { key: "sort", label: "Sort", anyLabel: "Featured", options: SORT_OPTIONS },
   ].filter((f): f is Field => !!f);
