@@ -14,6 +14,21 @@ export const hero: { intro: string; image: ImageRef } = {
   image: atmosphere("hero-tower.webp", "Slender residential tower against a pale evening sky"),
 };
 
+/**
+ * Hero focal points per project cover (CSS object-position), so the building
+ * stays in frame. `portrait`: phones and tablets held upright, where a tall
+ * crop shows under half of a 16:9 image's width. `landscape`: laptops and
+ * desktops, where the image fills the right 70% of the hero. Checked in docs/hero-review.html. Omitted = centre.
+ */
+export const heroFocus: Record<string, { portrait?: string; landscape?: string }> = {
+  "the-prestige-city": { portrait: "50% 50%", landscape: "45% 30%" },
+  "prestige-golden-grove": { portrait: "48% 50%", landscape: "50% 40%" },
+  "brigade-barcelona": { portrait: "49% 50%", landscape: "50% 35%" },
+  "vaishnaoi-southwoods": { portrait: "45% 50%", landscape: "50% 50%" },
+  "godrej-brooklyn-avenue": { portrait: "57% 50%", landscape: "55% 40%" },
+  "sonthalia-ecorise-by-sreenivasa": { portrait: "50% 50%", landscape: "60% 50%" },
+};
+
 /** Founder block (name, portrait, own story). Null until the client supplies it; About then shows `story` only. */
 export const founder: (TeamMember & { story: string[] }) | null = null;
 
