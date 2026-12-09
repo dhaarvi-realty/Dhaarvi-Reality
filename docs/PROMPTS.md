@@ -11,7 +11,8 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | 2 Homepage | Done, pushed (6fd54b0). Left for later: slow hero zoom (only once the real hero photo arrives), real partner logos, founder story and stats |
 | 3 Pages + Properties | Done, pushed (5aec5e7) |
 | 4 Enquiries | Done, pushed (fc24184; launch gate b9c97f9) |
-| Launch readiness | In review: PR "Launch readiness" (real projects, branded project cards, no placeholders, legal drafts, sitemap/robots/OG/JSON-LD, Lighthouse) |
+| Launch readiness | Done, merged (PR #4, 6e2e471) (real projects, branded project cards, no placeholders, legal drafts, sitemap/robots/OG/JSON-LD, Lighthouse) |
+| Search & partners | In review: PR "Search & partners" (lib/search + tests, homepage search with suggestions, /properties search/chips/sorts, quick search, logo-ready partner strip, GA4 search events) |
 | 5 CMS | Not started |
 | 6 Launch checks | Partly done in Launch readiness. Left: client review of legal pages, NEXT_PUBLIC_ALLOW_INDEXING=true + redeploy at launch, apex/www domain fix, go-live checklist |
 

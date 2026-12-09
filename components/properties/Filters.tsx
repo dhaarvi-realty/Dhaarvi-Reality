@@ -1,51 +1,55 @@
 "use client";
 
 import type { Property, PropertyFilters } from "@/lib/types";
-import { type AvailableFilters, filterOptions, SORT_OPTIONS } from "@/lib/filters";
+import { type AvailableFilters, filterOptions, SORT_DEFAULT_LABEL, sortOptions, withCounts } from "@/lib/filters";
 import { developers } from "@/content/developers";
 import { areas } from "@/content/areas";
 import { Select, type Option } from "@/components/ui/Select";
+import { SearchIcon } from "@/components/ui/icons";
+import { SEARCH_PLACEHOLDER } from "@/components/search/SearchCombobox";
 
 type Field = { key: keyof PropertyFilters; label: string; anyLabel?: string; options: Option[] };
 
-/** Keeps a value from the URL selectable even if no listing has it (e.g. an area tile with 0 listings). */
-function withCurrent(options: Option[], current: string | undefined, all: Option[]): Option[] {
-  if (!current || options.some((o) => o.value === current)) return options;
-  const known = all.find((o) => o.value === current);
-  return known ? [...options, known] : options;
-}
-
 /**
  * Filter panel under the page header (white, raised, like the homepage search
- * bar). Only filters with data behind them render: budget, beds, possession
- * and sort appear automatically once listings carry those values.
+ * bar): a search box, then the dropdowns. Only filters with data behind them
+ * render (budget appears once listings carry prices). Each option shows how
+ * many residences it gives with the other filters; options giving none are
+ * hidden unless selected.
  */
 export function Filters({
   properties,
   values,
+  text,
+  onText,
   available,
   onChange,
 }: {
   properties: Property[];
   values: PropertyFilters;
+  /** Search box text (debounced into `q` by the parent). */
+  text: string;
+  onText: (value: string) => void;
   available: AvailableFilters;
   onChange: (key: keyof PropertyFilters, value: string) => void;
 }) {
   const opts = filterOptions(properties);
-  const allAreas = areas.map((a) => ({ value: a.slug, label: a.name }));
-  const allDevelopers = developers.map((d) => ({ value: d.slug, label: d.name }));
-  const areaOptions = allAreas.filter((a) => properties.some((p) => p.area === a.value));
-  const developerOptions = allDevelopers.filter((d) => properties.some((p) => p.developer === d.value));
+  const count = (key: Exclude<keyof PropertyFilters, "sort">, options: Option[]) => withCounts(properties, values, key, options);
 
-  const fields: Field[] = [
-    available.type && { key: "type", label: "Type", options: opts.types },
-    available.area && { key: "area", label: "Area", options: withCurrent(areaOptions, values.area, allAreas) },
-    available.developer && { key: "developer", label: "Developer", options: withCurrent(developerOptions, values.developer, allDevelopers) },
-    available.budget && { key: "budget", label: "Budget", options: opts.budget },
-    available.beds && { key: "beds", label: "BHK", options: opts.beds },
-    available.possession && { key: "possession", label: "Possession", options: opts.possession },
-    available.sort && { key: "sort", label: "Sort", anyLabel: "Featured", options: SORT_OPTIONS },
-  ].filter((f): f is Field => !!f);
+  const candidates: (Field | false)[] = [
+    available.type && { key: "type", label: "Type", options: count("type", opts.types) },
+    available.area && { key: "area", label: "Area", options: count("area", areas.map((a) => ({ value: a.slug, label: a.name }))) },
+    available.developer && {
+      key: "developer",
+      label: "Developer",
+      options: count("developer", developers.map((d) => ({ value: d.slug, label: d.name }))),
+    },
+    available.budget && { key: "budget", label: "Budget", options: count("budget", opts.budget) },
+    available.beds && { key: "beds", label: "BHK", options: count("beds", opts.beds) },
+    available.possession && { key: "possession", label: "Possession", options: count("possession", opts.possession) },
+    { key: "sort", label: "Sort", anyLabel: SORT_DEFAULT_LABEL, options: sortOptions(available) },
+  ];
+  const fields = candidates.filter((f): f is Field => !!f);
 
   return (
     <div className="relative z-30 -mt-12 md:-mt-16">
@@ -55,10 +59,28 @@ export function Filters({
           aria-label="Filter properties"
           className="grid grid-cols-2 gap-px rounded-sm bg-espresso/10 shadow-raised md:grid-cols-3"
         >
+          <div className="col-span-full rounded-t-sm bg-white px-4 py-4 sm:px-5 lg:px-7 lg:py-5">
+            <label htmlFor="properties-q" className="block text-[10px] font-medium tracking-[0.2em] text-clay uppercase">
+              Search
+            </label>
+            <div className="mt-1.5 flex items-center gap-3">
+              <SearchIcon className="h-4 w-4 shrink-0 text-clay" />
+              <input
+                id="properties-q"
+                type="search"
+                value={text}
+                onChange={(e) => onText(e.target.value)}
+                placeholder={SEARCH_PLACEHOLDER}
+                autoComplete="off"
+                enterKeyHint="search"
+                className="w-full rounded-sm bg-transparent py-1 text-[15px] text-espresso placeholder:text-taupe focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-white [&::-webkit-search-cancel-button]:hidden"
+              />
+            </div>
+          </div>
           {fields.map((f, i) => (
             <div
               key={f.key}
-              className={`bg-white px-5 py-4 lg:px-7 lg:py-6 ${fields.length % 2 === 1 && i === fields.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+              className={`bg-white px-4 py-4 sm:px-5 lg:px-7 lg:py-6 ${fields.length % 2 === 1 && i === fields.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
             >
               <Select
                 name={f.key}

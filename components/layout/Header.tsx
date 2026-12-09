@@ -1,14 +1,24 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { enquireLink, heroRoutes, mainNav } from "@/content/navigation";
 import { useScrolled } from "@/components/motion";
 import { buttonClass } from "@/components/ui/Button";
-import { MenuIcon } from "@/components/ui/icons";
+import { MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+
+// Quick search loads on first open (icon or "/"), not with the page.
+const QuickSearch = dynamic(() => import("./QuickSearch"), { ssr: false });
+
+/** True when a key press is meant for a text field, not a page shortcut. */
+function isTyping(target: EventTarget | null) {
+  const el = target as HTMLElement | null;
+  return !!el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
+}
 
 /** Header height in its solid state; non-hero pages are padded by this much. */
 export const HEADER_SPACER = "h-[68px] lg:h-20";
@@ -33,6 +43,26 @@ export function Header() {
     menuButton.current?.focus();
   }, []);
   const navigateFromMenu = useCallback(() => setMenuOpen(false), []);
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoaded, setSearchLoaded] = useState(false);
+  const openSearch = useCallback(() => {
+    setMenuOpen(false);
+    setSearchLoaded(true);
+    setSearchOpen(true);
+  }, []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  // "/" opens quick search from anywhere except a text field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+      e.preventDefault();
+      openSearch();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openSearch]);
 
   const ring = solid ? "focus-visible:ring-clay" : "focus-visible:ring-champagne";
 
@@ -93,6 +123,18 @@ export function Header() {
                 );
               })}
             </ul>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search"
+              aria-keyshortcuts="/"
+              aria-haspopup="dialog"
+              className={`-mx-2 grid h-11 w-11 place-items-center rounded-sm transition-colors duration-500 ease-std focus-visible:outline-none focus-visible:ring-2 ${ring} ${
+                solid ? "text-olive hover:text-clay" : "text-linen hover:text-champagne"
+              }`}
+            >
+              <SearchIcon />
+            </button>
             <Link
               href={enquireLink.href}
               className={buttonClass(solid ? "primary" : "onDark", "px-5 py-3")}
@@ -101,19 +143,32 @@ export function Header() {
             </Link>
           </nav>
 
-          <button
-            ref={menuButton}
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen(true)}
-            className={`-mr-2 grid h-11 w-11 place-items-center rounded-sm transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 lg:hidden ${ring} ${
-              solid ? "text-olive" : "text-linen"
-            }`}
-          >
-            <MenuIcon />
-          </button>
+          <div className="-mr-2 flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search"
+              aria-haspopup="dialog"
+              className={`grid h-11 w-11 place-items-center rounded-sm transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 ${ring} ${
+                solid ? "text-olive" : "text-linen"
+              }`}
+            >
+              <SearchIcon />
+            </button>
+            <button
+              ref={menuButton}
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+              className={`grid h-11 w-11 place-items-center rounded-sm transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 ${ring} ${
+                solid ? "text-olive" : "text-linen"
+              }`}
+            >
+              <MenuIcon />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -122,7 +177,10 @@ export function Header() {
         pathname={pathname}
         onClose={closeMenu}
         onNavigate={navigateFromMenu}
+        onSearch={openSearch}
       />
+
+      {searchLoaded && <QuickSearch open={searchOpen} onClose={closeSearch} />}
     </>
   );
 }

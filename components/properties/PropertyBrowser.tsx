@@ -1,19 +1,34 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Property, PropertyFilters } from "@/lib/types";
-import { availableFilters, filterProperties, FILTER_KEYS, hasActiveFilters } from "@/lib/filters";
+import {
+  activeFacets,
+  availableFilters,
+  type FacetKey,
+  filterLabel,
+  filterProperties,
+  FILTER_KEYS,
+  nearestAlternatives,
+  resultsSummary,
+} from "@/lib/filters";
+import { analyticsQuery } from "@/lib/search";
+import { filtersParam, track } from "@/lib/analytics";
+import { whatsappHref } from "@/lib/whatsapp";
 import { EASE_LUXE, DURATION } from "@/components/motion";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClass } from "@/components/ui/Button";
+import { CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Filters } from "./Filters";
 import { PropertyCard } from "./PropertyCard";
 
+const DEBOUNCE_MS = 300;
+
 /**
- * /properties: filters live in the URL (SPEC 3) and the grid re-flows with
- * Framer `layout`. Reads useSearchParams, so the page renders it inside
- * <Suspense> with <PropertyGrid> (all listings) as the fallback.
+ * /properties: filters and the search text live in the URL (SPEC 3) and the
+ * grid re-flows with Framer `layout`. Reads useSearchParams, so the page
+ * renders it inside <Suspense> with <PropertyBrowserFallback> (all listings).
  */
 export function PropertyBrowser({ properties }: { properties: Property[] }) {
   const params = useSearchParams();
@@ -25,38 +40,125 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
   );
   const on = availableFilters(properties);
   const results = filterProperties(properties, filters);
+  const active = activeFacets(filters, on);
 
-  const setFilter = useCallback(
+  const replace = useCallback(
+    (next: URLSearchParams) => {
+      const qs = next.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router],
+  );
+
+  const setParam = useCallback(
     (key: keyof PropertyFilters, value: string) => {
       const next = new URLSearchParams(params.toString());
       if (value) next.set(key, value);
       else next.delete(key);
-      const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      replace(next);
     },
-    [params, pathname, router],
+    [params, replace],
   );
-  const clear = useCallback(() => router.replace(pathname, { scroll: false }), [pathname, router]);
+
+  // Search text: typed into local state, written to the URL after a pause.
+  // `sentQ` is the last value this component wrote, so a URL change from
+  // elsewhere (quick search, back button) replaces the text but our own
+  // debounced write doesn't overwrite what the user typed meanwhile.
+  const urlQ = params.get("q") ?? "";
+  const [text, setText] = useState(urlQ);
+  const [seenQ, setSeenQ] = useState(urlQ);
+  const [sentQ, setSentQ] = useState(urlQ);
+  if (urlQ !== seenQ) {
+    setSeenQ(urlQ);
+    if (urlQ !== sentQ) setText(urlQ);
+  }
+
+  useEffect(() => {
+    const q = text.trim();
+    if (q === urlQ.trim()) return;
+    const timer = setTimeout(() => {
+      setSentQ(q);
+      setParam("q", q);
+      if (q) track("search_submit", { q: analyticsQuery(q), filters: filtersParam(filters), placement: "properties" });
+    }, DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+    // `filters` is only read for the analytics event.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text, urlQ, setParam]);
+
+  const setFilter = useCallback(
+    (key: keyof PropertyFilters, value: string) => {
+      setParam(key, value);
+      track("filter_change", { filter: key, value: value || "any" });
+    },
+    [setParam],
+  );
+
+  const remove = (key: FacetKey) => {
+    if (key === "q") {
+      setText("");
+      setSentQ("");
+    }
+    setFilter(key, "");
+  };
+
+  const clearAll = () => {
+    setText("");
+    setSentQ("");
+    const next = new URLSearchParams();
+    if (filters.sort) next.set("sort", filters.sort);
+    replace(next);
+    track("filter_change", { filter: "all", value: "cleared" });
+  };
 
   return (
     <>
-      <Filters properties={properties} values={filters} available={on} onChange={setFilter} />
-      <div className="container-site mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
-        <p aria-live="polite" className="text-[11px] font-medium tracking-tagline text-taupe uppercase">
-          {results.length === 1 ? "1 residence" : `${results.length} residences`}
-        </p>
-        {hasActiveFilters(filters, on) && (
-          <button
-            type="button"
-            onClick={clear}
-            className="rounded-sm border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-linen"
-          >
-            Clear filters
-          </button>
+      <Filters properties={properties} values={filters} text={text} onText={setText} available={on} onChange={setFilter} />
+
+      <div className="container-site mt-10 md:mt-14">
+        {active.length > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <span className="sr-only">Active filters:</span>
+            <ul className="contents">
+              {active.map(({ key, value }) => (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => remove(key)}
+                    aria-label={`Remove filter: ${filterLabel(key, value)}`}
+                    className="inline-flex items-center gap-2 rounded-sm bg-sage-tint py-2 pr-2.5 pl-3.5 text-sm text-olive transition-colors duration-500 ease-std hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
+                  >
+                    {filterLabel(key, value)}
+                    <CloseIcon className="h-3.5 w-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={clearAll}
+              className="ml-2 rounded-sm border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-linen"
+            >
+              Clear all
+            </button>
+          </div>
         )}
+        <p aria-live="polite" aria-atomic="true" className="text-[11px] font-medium tracking-tagline text-taupe uppercase">
+          {resultsSummary(results.length, filters)}
+        </p>
       </div>
+
       <div className="container-site mt-8">
-        {results.length > 0 ? <AnimatedGrid items={results} /> : <NoResults onClear={clear} />}
+        {results.length > 0 ? (
+          <AnimatedGrid items={results} />
+        ) : (
+          <NoResults
+            alternatives={nearestAlternatives(properties, filters, on)}
+            summary={active.map((a) => filterLabel(a.key, a.value)).join(", ")}
+            onRemove={remove}
+            onClear={clearAll}
+          />
+        )}
       </div>
     </>
   );
@@ -95,11 +197,16 @@ export function PropertyBrowserFallback({ properties }: { properties: Property[]
   const items = filterProperties(properties, {});
   return (
     <>
-      <Filters properties={properties} values={{}} available={availableFilters(properties)} onChange={() => {}} />
-      <div className="container-site mt-12 md:mt-16">
-        <p className="text-[11px] font-medium tracking-tagline text-taupe uppercase">
-          {items.length === 1 ? "1 residence" : `${items.length} residences`}
-        </p>
+      <Filters
+        properties={properties}
+        values={{}}
+        text=""
+        onText={() => {}}
+        available={availableFilters(properties)}
+        onChange={() => {}}
+      />
+      <div className="container-site mt-10 md:mt-14">
+        <p className="text-[11px] font-medium tracking-tagline text-taupe uppercase">{resultsSummary(items.length, {})}</p>
       </div>
       <div className="container-site mt-8">
         <PropertyGrid items={items} />
@@ -121,20 +228,61 @@ export function PropertyGrid({ items }: { items: Property[] }) {
   );
 }
 
-function NoResults({ onClear }: { onClear: () => void }) {
+function NoResults({
+  alternatives,
+  summary,
+  onRemove,
+  onClear,
+}: {
+  alternatives: { key: FacetKey; value: string; count: number }[];
+  summary: string;
+  onRemove: (key: FacetKey) => void;
+  onClear: () => void;
+}) {
+  const message = summary
+    ? `Hello Dhaarvi Realty, I'm looking for: ${summary}. Could you share options?`
+    : "Hello Dhaarvi Realty, I'd like to know more.";
   return (
-    <div className="rounded-sm border border-dashed border-espresso/20 px-8 py-20 text-center">
+    <div className="rounded-sm border border-dashed border-espresso/20 px-6 py-16 text-center md:px-8 md:py-20">
       <p className="font-display text-3xl text-olive">No residences match.</p>
-      <p className="mt-3 text-taupe">Try fewer filters, or tell us what you&apos;re looking for and we&apos;ll share options first.</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <button
-          type="button"
-          onClick={onClear}
-          className="group inline-flex items-center justify-center gap-3 rounded-sm px-6 py-4 text-xs font-semibold tracking-[0.18em] text-olive uppercase ring-1 ring-olive transition-colors duration-500 ease-std hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
+      <p className="mx-auto mt-3 max-w-xl text-taupe">
+        Try one of these, or tell us what you&apos;re looking for and we&apos;ll share options that fit.
+      </p>
+
+      {alternatives.length > 0 && (
+        <ul className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-3">
+          {alternatives.map((a) => (
+            <li key={a.key}>
+              <button
+                type="button"
+                onClick={() => onRemove(a.key)}
+                className="rounded-sm bg-white px-5 py-3 text-sm text-espresso ring-1 ring-espresso/10 transition-colors duration-500 ease-std hover:ring-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
+              >
+                Without {filterLabel(a.key, a.value)}:{" "}
+                <span className="font-medium text-olive">{a.count === 1 ? "1 residence" : `${a.count} residences`}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <a
+          href={whatsappHref(message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-area="no-results"
+          className={buttonClass("primary")}
         >
-          Clear filters
+          <WhatsAppIcon className="h-4 w-4" />
+          WhatsApp us
+        </a>
+        <ButtonLink href="/contact" variant="outline">
+          Enquire
+        </ButtonLink>
+        <button type="button" onClick={onClear} className={buttonClass("text", "self-center")}>
+          Clear all
         </button>
-        <ButtonLink href="/contact">Enquire</ButtonLink>
       </div>
     </div>
   );

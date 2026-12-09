@@ -1,7 +1,12 @@
 import type { Property, PropertyFilters } from "./types";
 import { BUDGET_BANDS, PROPERTY_TYPES } from "./format";
+import { searchProperties } from "./search";
+import { areaBySlug } from "@/content/areas";
+import { developerBySlug } from "@/content/developers";
 
-export const FILTER_KEYS = ["type", "area", "developer", "budget", "beds", "possession", "sort"] as const satisfies readonly (keyof PropertyFilters)[];
+export const FILTER_KEYS = ["q", "type", "area", "developer", "budget", "beds", "possession", "sort"] as const satisfies readonly (keyof PropertyFilters)[];
+/** Filters that narrow the list (everything but sort). */
+export type FacetKey = Exclude<keyof PropertyFilters, "sort">;
 
 const CRORE = 10_000_000;
 
@@ -14,10 +19,18 @@ const BUDGET_RANGES: Record<string, [number, number]> = {
   "10-plus": [10 * CRORE, Infinity],
 };
 
+/** "" = Recommended: best search match first, otherwise the site's own order. */
+export const SORT_DEFAULT_LABEL = "Recommended";
 export const SORT_OPTIONS = [
+  { value: "possession", label: "Possession soonest" },
+  { value: "name", label: "Name A–Z" },
+];
+const PRICE_SORT_OPTIONS = [
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
 ];
+/** Sort choices; price sorts appear once any listing has a price. */
+export const sortOptions = (on: AvailableFilters) => (on.budget ? [...SORT_OPTIONS, ...PRICE_SORT_OPTIONS] : SORT_OPTIONS);
 
 /** A value counts as real data only if it is set and isn't a [PLACEHOLDER]. */
 export const isReal = (v?: string) => !!v && !v.includes("[PLACEHOLDER]");
@@ -36,7 +49,8 @@ export function availableFilters(list: Property[]) {
     budget: list.some(hasPrice),
     beds: list.some((p) => p.bhk.length > 0),
     possession: list.some((p) => isReal(p.possession)),
-    sort: list.some(hasPrice),
+    q: true,
+    sort: true,
   };
 }
 export type AvailableFilters = ReturnType<typeof availableFilters>;
@@ -54,16 +68,23 @@ function inBudget(p: Property, band: string) {
 }
 
 const priceKey = (p: Property) => p.priceMin ?? p.priceMax;
+const possessionYear = (p: Property) => Number(p.possession?.match(/\d{4}/)?.[0] ?? Infinity);
 
 /**
  * Applies URL filters. Params for filters that aren't available (no data yet)
  * are ignored, so a budget sent from the homepage search bar can't empty the grid.
+ * `q` runs the text search (lib/search.ts); with the default sort its ranking wins.
  */
 export function filterProperties(list: Property[], f: PropertyFilters): Property[] {
   const on = availableFilters(list);
   const type = typeFromParam(f.type);
+  const q = f.q?.trim();
+  const rank = new Map<string, number>();
+  if (q) searchProperties(q).forEach((r, i) => rank.set(r.property.slug, i));
+
   const result = list.filter(
     (p) =>
+      (!q || rank.has(p.slug)) &&
       (!f.type || (!!type && (p.type === type || !!p.alsoTypes?.includes(type)))) &&
       (!f.area || p.area === f.area) &&
       (!f.developer || p.developer === f.developer) &&
@@ -73,7 +94,9 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
   );
 
   const byOrder = (a: Property, b: Property) => a.order - b.order;
-  if (on.sort && (f.sort === "price-asc" || f.sort === "price-desc")) {
+  if (f.sort === "possession") return result.sort((a, b) => possessionYear(a) - possessionYear(b) || byOrder(a, b));
+  if (f.sort === "name") return result.sort((a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, "")));
+  if (on.budget && (f.sort === "price-asc" || f.sort === "price-desc")) {
     const dir = f.sort === "price-asc" ? 1 : -1;
     return result.sort((a, b) => {
       const pa = priceKey(a);
@@ -84,14 +107,34 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
       return (pa - pb) * dir;
     });
   }
+  if (q) return result.sort((a, b) => rank.get(a.slug)! - rank.get(b.slug)!);
   return result.sort(byOrder);
+}
+
+/**
+ * How many results each option of one filter would give, keeping every other
+ * filter (and the text query) as it is. Drives the counts in the dropdowns.
+ */
+export function facetCounts(list: Property[], f: PropertyFilters, key: FacetKey, values: string[]): Record<string, number> {
+  return Object.fromEntries(values.map((v) => [v, filterProperties(list, { ...f, [key]: v, sort: undefined }).length]));
+}
+
+/** Adds counts to options and drops the ones that would give nothing, except the current value. */
+export function withCounts<O extends { value: string; label: string }>(
+  list: Property[],
+  f: PropertyFilters,
+  key: FacetKey,
+  options: O[],
+): (O & { count: number })[] {
+  const counts = facetCounts(list, f, key, options.map((o) => o.value));
+  return options.map((o) => ({ ...o, count: counts[o.value] })).filter((o) => o.count > 0 || o.value === f[key]);
 }
 
 /** Distinct option lists drawn from the data itself. */
 export function filterOptions(list: Property[]) {
   const types = PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type || p.alsoTypes?.includes(t.type)));
   const beds = [...new Set(list.flatMap((p) => p.bhk))].sort((a, b) => a - b);
-  const possession = [...new Set(list.map((p) => p.possession).filter(isReal))].sort();
+  const possession = [...new Set(list.map((p) => p.possession).filter((v): v is string => isReal(v)))].sort();
   return {
     types: types.map(({ value, label }) => ({ value, label })),
     budget: BUDGET_BANDS.map(({ value, label }) => ({ value, label })),
@@ -102,5 +145,62 @@ export function filterOptions(list: Property[]) {
 
 /** True when any filter that has data is set. */
 export function hasActiveFilters(f: PropertyFilters, on: AvailableFilters) {
-  return FILTER_KEYS.some((k) => k !== "sort" && f[k] && on[k]);
+  return activeFacets(f, on).length > 0;
+}
+
+/** Readable label for one active filter, used on chips: "Kokapet", "3 BHK", "“kphb”". */
+export function filterLabel(key: FacetKey, value: string): string {
+  switch (key) {
+    case "q":
+      return `“${value}”`;
+    case "type":
+      return PROPERTY_TYPES.find((t) => t.value === value)?.label ?? value;
+    case "area":
+      return areaBySlug(value)?.name ?? value;
+    case "developer":
+      return developerBySlug(value)?.name ?? value;
+    case "beds":
+      return `${value} BHK`;
+    case "possession":
+      return `Possession ${value}`;
+    case "budget":
+      return BUDGET_BANDS.find((b) => b.value === value)?.label ?? value;
+  }
+}
+
+/** Active filters that narrow the list, in display order. */
+export function activeFacets(f: PropertyFilters, on: AvailableFilters): { key: FacetKey; value: string }[] {
+  return FILTER_KEYS.filter((k): k is FacetKey => k !== "sort" && !!f[k]?.trim() && on[k]).map((key) => ({ key, value: f[key]!.trim() }));
+}
+
+/** "4 residences in Rajendra Nagar", "2 villas by Vaishnaoi Group", "1 residence matching “kphb”". */
+export function resultsSummary(n: number, f: PropertyFilters): string {
+  const type = PROPERTY_TYPES.find((t) => t.value === f.type);
+  const noun = type ? type.label.toLowerCase() : "residence";
+  let text = `${n} ${noun}${n === 1 ? "" : "s"}`;
+  if (f.beds) text += ` with ${f.beds} BHK`;
+  if (f.developer) text += ` by ${filterLabel("developer", f.developer)}`;
+  if (f.area) text += ` in ${filterLabel("area", f.area)}`;
+  if (f.possession) text += `, possession ${f.possession}`;
+  if (f.budget) text += `, ${filterLabel("budget", f.budget)}`;
+  if (f.q?.trim()) text += ` matching ${filterLabel("q", f.q.trim())}`;
+  return text;
+}
+
+/**
+ * When nothing matches: what dropping one filter would give, most results first.
+ * Powers the "nearest alternatives" in the empty state.
+ */
+export function nearestAlternatives(list: Property[], f: PropertyFilters, on: AvailableFilters, limit = 3) {
+  return activeFacets(f, on)
+    .map(({ key, value }) => ({ key, value, count: filterProperties(list, { ...f, [key]: undefined }).length }))
+    .filter((a) => a.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
+
+/** /properties?… from the non-empty values. */
+export function propertiesHref(f: PropertyFilters): string {
+  const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v?.trim()) as [string, string][]).toString();
+  return qs ? `/properties?${qs}` : "/properties";
 }
