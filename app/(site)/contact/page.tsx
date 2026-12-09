@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { settings } from "@/content/settings";
 import { founder } from "@/content/home";
-import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { mailHref, whatsappHref } from "@/lib/whatsapp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
 import { ArrowIcon } from "@/components/ui/Button";
 import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
-import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { MailIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -58,14 +58,29 @@ export default function ContactPage() {
         crumbs={[{ name: "Contact", href: "/contact" }]}
         eyebrow="Contact"
         title={["Talk", "to us."]}
-        intro={`Call, WhatsApp or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
+        intro={`WhatsApp us or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
         size="md"
         className="pb-24! md:pb-32!"
         aside={
           <div data-track-area="contact-hero">
             <ul className="grid gap-3">
-              <DirectCard href={telHref()} icon={<PhoneIcon className="h-5 w-5" />} label="Call" value={settings.phone} />
-              <DirectCard href={whatsappHref()} icon={<WhatsAppIcon className="h-5 w-5" />} label="WhatsApp" value="Chat with us" external />
+              <li>
+                {/* One large WhatsApp card: the number as text (to read or copy), opening the chat. */}
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-28 items-center gap-5 rounded-sm bg-olive-deep/50 px-6 py-6 ring-1 ring-champagne/30 transition-colors duration-500 ease-std hover:bg-olive-deep hover:ring-champagne focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none md:px-7"
+                >
+                  <WhatsAppIcon className="h-10 w-10" />
+                  <span className="min-w-0">
+                    <span className="block text-[11px] font-medium tracking-tagline text-champagne uppercase">WhatsApp</span>
+                    <span className="mt-1.5 block font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight whitespace-nowrap text-linen">{settings.phone}</span>
+                    <span className="mt-1 block text-sm text-sand">Chat with us</span>
+                  </span>
+                  <ArrowIcon className="ml-auto shrink-0 text-champagne" />
+                </a>
+              </li>
               {settings.email && <DirectCard href={mailHref()} icon={<MailIcon className="h-5 w-5" />} label="Email" value={settings.email} />}
             </ul>
             {founder?.photo && (
