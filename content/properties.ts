@@ -4,8 +4,10 @@ import type { ImageRef, Property, PropertyType } from "@/lib/types";
 // records; nothing here is estimated. Leave a field out when it isn't known
 // and the site hides it (no price = "Price on request").
 //
-// Photos: `images` holds real project photos only; while it's empty the site
-// shows the branded project card. To add photos see docs/CONTENT.md.
+// Images: `images` holds the developer's own renders (`render()`, labelled
+// "Artist's impression") or real photos (`img()`); every file's source is in
+// content/credits.ts. Never a stock photo. While it's empty the site shows the
+// branded project card. To add images see docs/CONTENT.md.
 
 type Entry = Omit<Property, "floorPlans" | "amenities" | "featured" | "rera"> &
   Partial<Pick<Property, "floorPlans" | "amenities" | "featured" | "rera">>;
@@ -14,6 +16,9 @@ const project = (p: Entry): Property => ({ featured: false, rera: [], floorPlans
 
 /** Project photo in public/projects/<slug>/ (see docs/CONTENT.md). */
 export const img = (path: string, alt: string): ImageRef => ({ src: `/projects/${path}`, alt });
+
+/** A developer's render in public/projects/<slug>/: shown with an "Artist's impression" label. */
+export const render = (path: string, alt: string): ImageRef => ({ ...img(path, alt), render: true });
 
 export const properties: Property[] = [
   project({
@@ -33,6 +38,13 @@ export const properties: Property[] = [
       { number: "P02400006711", label: "Villas" },
     ],
     featured: true,
+    images: [
+      render("the-prestige-city/1.webp", "Towers and clubhouses beside the lake at The Prestige City"),
+      render("the-prestige-city/2.webp", "Aerial view of The Prestige City's towers and villa rows"),
+      render("the-prestige-city/3.webp", "The Prestige City from above, beside the lake"),
+      render("the-prestige-city/4.webp", "Clubhouse in front of the towers at The Prestige City"),
+      render("the-prestige-city/5.webp", "Tree-lined walk between the towers at The Prestige City"),
+    ],
     order: 1,
     overview: "A lakefront township by Prestige Group in Budvel, Rajendra Nagar, with 2–4 BHK apartments and villas. Under construction, with possession in 2028.",
   }),
@@ -49,6 +61,8 @@ export const properties: Property[] = [
     possession: "2030",
     status: "Under construction",
     rera: [{ number: "P02400009416" }],
+    // Official images are only 820px wide: good for cards, too small for the property page.
+    cardImage: render("prestige-spring-heights/card.webp", "Prestige Spring Heights towers beside a landscaped boulevard"),
     order: 2,
     overview: "3 and 4 BHK apartments by Prestige Group at Manasa Hills, Budvel, from 1,571 to 3,233 sq.ft. Under construction, with possession in 2030.",
   }),
@@ -64,6 +78,13 @@ export const properties: Property[] = [
     areaSqft: { min: 1169, max: 3013 },
     possession: "2031",
     status: "Under construction",
+    images: [
+      render("prestige-golden-grove/1.webp", "Prestige Golden Grove towers at dusk"),
+      render("prestige-golden-grove/2.webp", "Clubhouse, pools and courts from above at Prestige Golden Grove"),
+      render("prestige-golden-grove/3.webp", "Pool deck with sunken seating at Prestige Golden Grove"),
+      render("prestige-golden-grove/4.webp", "Clubhouse and pool at dusk, Prestige Golden Grove"),
+      render("prestige-golden-grove/5.webp", "Clubhouse entrance beneath the skywalk at Prestige Golden Grove"),
+    ],
     order: 3,
     overview: "2, 3 and 4 BHK apartments by Prestige Group in Velimela, near ORR Exit 2, from 1,169 to 3,013 sq.ft. Under construction, with possession in 2031.",
   }),
@@ -124,6 +145,11 @@ export const properties: Property[] = [
     possession: "2031",
     status: "New launch",
     rera: [{ number: "P02400010642" }],
+    images: [
+      render("sonthalia-ecorise-by-sreenivasa/1.webp", "Sonthalia Ecorise towers at sunset beside the road"),
+      render("sonthalia-ecorise-by-sreenivasa/2.webp", "Clubhouse at Sonthalia Ecorise"),
+      render("sonthalia-ecorise-by-sreenivasa/3.webp", "Shared workspace from above, Sonthalia Ecorise"),
+    ],
     order: 7,
     overview: "3 and 4 BHK apartments by Sreenivasa Constructions in Gaganpahad, Rajendra Nagar, from 2,250 to 4,695 sq.ft. A new launch, with possession in 2031.",
   }),
@@ -140,6 +166,13 @@ export const properties: Property[] = [
     status: "New launch",
     rera: [{ number: "P02400011156" }],
     featured: true,
+    images: [
+      render("brigade-barcelona/1.webp", "Brigade Barcelona's tower rising above greenery"),
+      render("brigade-barcelona/2.webp", "Landscaped garden paths and fire-pit pavilion at Brigade Barcelona"),
+      render("brigade-barcelona/3.webp", "Rooftop pool at sunset, Brigade Barcelona"),
+      render("brigade-barcelona/4.webp", "Deep planted balcony at Brigade Barcelona"),
+      render("brigade-barcelona/5.webp", "Brick and stone façade under a banyan tree at Brigade Barcelona"),
+    ],
     order: 8,
     overview: "3, 3.5 and 4 BHK apartments by Brigade Group in Neopolis, Kokapet. A new launch, with possession in 2031.",
   }),
@@ -155,6 +188,11 @@ export const properties: Property[] = [
     status: "Under construction",
     rera: [{ number: "P02400008419" }],
     featured: true,
+    images: [
+      render("vaishnaoi-southwoods/1.webp", "Aerial view of the villa community at Vaishnaoi Southwoods"),
+      render("vaishnaoi-southwoods/2.webp", "Clubhouse at dusk, Vaishnaoi Southwoods"),
+      render("vaishnaoi-southwoods/3.webp", "Central park between villa streets at Vaishnaoi Southwoods"),
+    ],
     order: 9,
     overview: "4 and 5 BHK villas by Vaishnaoi Group on the Shamshabad–Mamidipally Road. Under construction.",
   }),
@@ -171,6 +209,13 @@ export const properties: Property[] = [
     possession: "2030",
     status: "Under construction",
     rera: [{ number: "P02400009380" }],
+    images: [
+      render("vaishnaoi-garuda/1.webp", "Vaishnaoi Garuda's towers across a lawn"),
+      render("vaishnaoi-garuda/2.webp", "Football pitch and basketball court from above, Vaishnaoi Garuda"),
+      render("vaishnaoi-garuda/3.webp", "Shaded social seating beneath the towers at Vaishnaoi Garuda"),
+      render("vaishnaoi-garuda/4.webp", "Community plaza at Vaishnaoi Garuda"),
+      render("vaishnaoi-garuda/5.webp", "Clubhouse frontage on the road, Vaishnaoi Garuda"),
+    ],
     order: 10,
     overview: "2 and 3 BHK apartments by Vaishnaoi Group in Mamidipally, from 1,303 to 2,113 sq.ft. Under construction, with possession in 2030.",
   }),
@@ -188,6 +233,9 @@ export const typesOf = (p: Property): PropertyType[] => [p.type, ...(p.alsoTypes
 
 /** First real photo, or undefined (then the branded project card is shown). */
 export const coverOf = (p: Property): ImageRef | undefined => p.images?.[0];
+
+/** What a listing card shows: the cover, else the card-only image. */
+export const cardCoverOf = (p: Property): ImageRef | undefined => coverOf(p) ?? p.cardImage;
 
 /** Same type or same area, up to 3, never the property itself. Same-area matches first. */
 export function similarProperties(p: Property, limit = 3): Property[] {

@@ -94,6 +94,10 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
   );
 
   const byOrder = (a: Property, b: Property) => a.order - b.order;
+  // Recommended: featured first, then projects with real images, then branded cards, then `order`.
+  const hasImage = (p: Property) => (p.images?.length || p.cardImage ? 1 : 0);
+  const recommended = (a: Property, b: Property) =>
+    Number(b.featured) - Number(a.featured) || hasImage(b) - hasImage(a) || byOrder(a, b);
   if (f.sort === "possession") return result.sort((a, b) => possessionYear(a) - possessionYear(b) || byOrder(a, b));
   if (f.sort === "name") return result.sort((a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, "")));
   if (on.budget && (f.sort === "price-asc" || f.sort === "price-desc")) {
@@ -108,7 +112,7 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
     });
   }
   if (q) return result.sort((a, b) => rank.get(a.slug)! - rank.get(b.slug)!);
-  return result.sort(byOrder);
+  return result.sort(recommended);
 }
 
 /**

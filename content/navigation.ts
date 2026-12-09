@@ -33,6 +33,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
 export const legalNav: NavLink[] = [
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
+  { label: "Image credits", href: "/credits" },
 ];
 
 /** Routes that open on an olive hero, where the header starts transparent. */

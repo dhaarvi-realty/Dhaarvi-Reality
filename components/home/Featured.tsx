@@ -41,6 +41,9 @@ function Row({ property, index }: { property: Property; index: number }) {
               zoom
               place="top"
               align={flip ? "end" : "start"}
+              // The info card covers the photo's lower edge on mobile and one
+              // lower corner on desktop, so the label sits clear of it.
+              labelClass={`top-3 right-3 lg:top-auto lg:bottom-3 ${flip ? "" : "lg:right-auto lg:left-3"}`}
             />
           </Unmask>
         </Link>

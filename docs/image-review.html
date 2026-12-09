@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image review: Project imagery (not deployed)</title>
+<style>
+ body{font:15px/1.55 Inter,system-ui,sans-serif;background:#FAF7F2;color:#2F2A26;margin:0}
+ main{max-width:1240px;margin:0 auto;padding:48px 32px 96px}
+ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:#3E4A42;margin:0}
+ h1{font-size:44px} h2{font-size:32px;margin:56px 0 16px;border-top:1px solid #0001;padding-top:32px} h3{font-size:26px;margin-bottom:6px}
+ a{color:#9A5B3F;word-break:break-all}
+ .meta{color:#6B5950;font-size:13px;margin:0 0 14px}
+ .proj{margin:32px 0}.proj.skip p{background:#fff;padding:14px 16px;border-left:3px solid #C9A86A;margin:8px 0}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+ figure{margin:0;background:#fff;padding:10px;border-radius:2px}
+ figure img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#eee}
+ figcaption{font-size:12.5px;color:#4a403a;margin-top:8px}
+ .tag{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border-radius:2px;margin:2px 2px 0 0;vertical-align:middle}
+ .ok{background:#E3E8DF;color:#3E4A42}.no{background:#F1DCD3;color:#7A3B22}.warn{background:#F4EAD3;color:#6B4E14}
+ table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px} td,th{border:1px solid #0001;padding:10px;text-align:left;vertical-align:top}
+ .logo .swatches{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sw{height:110px;display:grid;place-items:center;padding:14px}
+ .sw img{max-height:80px;max-width:100%;width:auto;aspect-ratio:auto;object-fit:contain;background:none}.linen{background:#FAF7F2}.olive{background:#3E4A42}
+ .na{font-size:11px;color:#6B5950}.skip figcaption{font-size:13.5px}
+ .note{background:#fff;border-left:3px solid #3E4A42;padding:14px 18px}
+ ul{padding-left:20px}
+</style></head><body><main>
+<p class="meta">docs/image-review.html · generated 9 December 2026 · not deployed (docs/ isn't served) · open from the repo so the ../public paths resolve</p>
+<h1>Project imagery: review before merge</h1>
+<div class="note">
+<p><b>Status:</b> approved 9 December 2026 with changes (logo sizing, recommended sort, Spring Heights card image, area renders, larger label).</p>
+<ul>
+<li>6 of 10 projects have full images (26 files), plus a card-only image for Prestige Spring Heights. 3 Godrej projects keep the branded card for now.</li>
+<li>4 of 5 developer logos, sized by visual weight (ink box, padding ignored). Area tiles: 3 Commons photos; Rajendra Nagar and Kollur use captioned project renders.</li><li>Prestige Spring Heights: 820px official image on listing cards only.</li><li>Godrej: waiting for the client's official brochures in incoming/godrej/ (follow-up commit).</li>
+<li>Every project image is a developer render, labelled “Artist's impression” on cards, featured rows, gallery and lightbox. Nothing was edited, recoloured, upscaled or AI-generated; only resized and converted to WebP.</li>
+<li>Basis for project images and logos is the developer's own publication. It is not a licence: the client should confirm permission with each developer (as with logos).</li>
+<li>Hero unchanged (Unsplash atmosphere photo); no clearly better licensed Hyderabad image, and a developer render isn't used as the brand hero.</li>
+</ul></div>
+
+<h2>How the official domains were verified</h2>
+<table><tr><th>Developer</th><th>Domain</th><th>Evidence</th><th>Result</th></tr>
+<tr><td>Prestige Group</td><td>prestigeconstructions.com</td><td>Site links to linkedin.com/company/prestige-group-bangalore; that LinkedIn page lists “Website: www.prestigeconstructions.com”. Images served from the site's CloudFront CDNs (d1t2fddy6amcvs / dsc1bri60i31v), loaded by the official project page.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Godrej Properties</td><td>godrejproperties.com</td><td>Not used. The site returns 403 Access Denied (Akamai bot protection) to automated access, and getting past that would mean circumventing the block. Godrej's LinkedIn is a showcase page with no website field, so the domain wasn't confirmed this way either.</td><td><span class="tag no">Skipped</span></td></tr><tr><td>Brigade Group</td><td>brigadegroup.com</td><td>Site links to linkedin.com/company/BrigadeGroup; that LinkedIn page lists “Website: www.brigadegroup.com”. The brochure PDF is linked from the official project page and served from Brigade's CloudFront (d1di04ifehjy6m), the same CDN as the site's own images.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Vaishnaoi Group</td><td>vaishnaoigroup.com</td><td>Site links to linkedin.com/company/vaishnaoi-group; that LinkedIn page lists “Website: www.vaishnaoigroup.com”. Lookalike domains (e.g. vaishnaoisouthwoods.net.in) were ignored.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Sreenivasa Constructions</td><td>sreenivasa.in</td><td>Site links to linkedin.com/company/sreenivasa-constructions; that LinkedIn page lists “Website: https://sreenivasa.in”. srisreenivasa.com is a different company (Sri Sreenivasa Infra) and was not used.</td><td><span class="tag ok">Verified</span></td></tr>
+</table>
+<p class="meta">Excluded even though they appeared on official pages: images hosted by a third-party chat widget (PropFlo, amazonaws.com) on the Vaishnaoi pages, and the Garuda page's “location” photos (airport, metro, Cyber Towers, ORR), which aren't the project and aren't clearly the developer's own.</p>
+
+<h2>Projects</h2>
+<p class="meta">Tiers: cover ≥1600px wide (featured rows, property hero, share image); gallery ≥1200px. Target 200–400 KB; two dense Barcelona garden/balcony renders stay at 437–472 KB at 1600px rather than drop below q74.</p>
+<section class="proj"><h3>The Prestige City <span class="tag ok">5 images</span></h3>
+    <p class="meta">Owner: <b>Prestige Estates Projects Ltd (Prestige Group)</b> · Basis: <b>Developer official site</b> · Page: <a href="https://www.prestigeconstructions.com/residential-projects/hyderabad/the-prestige-city-rajendra-nagar/apartment" target="_blank" rel="noopener">https://www.prestigeconstructions.com/residential-projects/hyderabad/the-prestige-city-rajendra-nagar/apartment</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/the-prestige-city/1.webp" target="_blank"><img src="../public/projects/the-prestige-city/1.webp" alt="Towers and clubhouses beside the lake at The Prestige City"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/the-prestige-city/1.webp<br>
+        Source 1920×1080 → 1920×1080, 242 KB, q80
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Towers and clubhouses beside the lake at The Prestige City”</i><br>
+        File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/12312fee-74b6-479d-8d27-f207bae04c97.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/12312fee-74b6-479d-8d27-f207bae04c97.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/the-prestige-city/2.webp" target="_blank"><img src="../public/projects/the-prestige-city/2.webp" alt="Aerial view of The Prestige City's towers and villa rows"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/the-prestige-city/2.webp<br>
+        Source 1920×1080 → 1920×1080, 298 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Aerial view of The Prestige City's towers and villa rows”</i><br>
+        File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/78827d55-0f20-43dd-aa46-e5ecdf64fad3.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/78827d55-0f20-43dd-aa46-e5ecdf64fad3.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/the-prestige-city/3.webp" target="_blank"><img src="../public/projects/the-prestige-city/3.webp" alt="The Prestige City from above, beside the lake"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/the-prestige-city/3.webp<br>
+        Source 1920×1080 → 1920×1080, 368 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“The Prestige City from above, beside the lake”</i><br>
+        File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/724cc809-2ba4-44ed-a5e7-3e54bba99bc5.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/724cc809-2ba4-44ed-a5e7-3e54bba99bc5.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/the-prestige-city/4.webp" target="_blank"><img src="../public/projects/the-prestige-city/4.webp" alt="Clubhouse in front of the towers at The Prestige City"></a>
+      <figcaption>
+        <b>Gallery 4</b> · /projects/the-prestige-city/4.webp<br>
+        Source 1920×1080 → 1920×1080, 372 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Clubhouse in front of the towers at The Prestige City”</i><br>
+        File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/e2331e3d-0789-49da-9041-191dd98279e2.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/e2331e3d-0789-49da-9041-191dd98279e2.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/the-prestige-city/5.webp" target="_blank"><img src="../public/projects/the-prestige-city/5.webp" alt="Tree-lined walk between the towers at The Prestige City"></a>
+      <figcaption>
+        <b>Gallery 5</b> · /projects/the-prestige-city/5.webp<br>
+        Source 1920×1080 → 1920×1080, 325 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Tree-lined walk between the towers at The Prestige City”</i><br>
+        File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/67d6d77e-ccf8-4009-90a4-c9cb914b2517.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/67d6d77e-ccf8-4009-90a4-c9cb914b2517.webp</a>
+      </figcaption>
+    </figure></div></section><section class="proj"><h3>Prestige Spring Heights <span class="tag warn">Card image only</span></h3>
+    <p class="meta">Official gallery images are only 820×450px, so this one is used on listing cards only (cardImage, ~400px wide). The property page and featured rows keep the branded card. Owner: <b>Prestige Estates Projects Ltd</b> · Basis: <b>Developer official site</b> · Page: <a href="https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-spring-heights" target="_blank" rel="noopener">https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-spring-heights</a></p>
+    <div class="grid"><figure><img src="../public/projects/prestige-spring-heights/card.webp" alt=""><figcaption><b>Card</b> · /projects/prestige-spring-heights/card.webp · 820×450, 57 KB<br><i>“Prestige Spring Heights towers beside a landscaped boulevard”</i><br>File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/8f4e34b0-4725-4f2f-bd63-1fd918e40275.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/8f4e34b0….webp</a></figcaption></figure></div></section><section class="proj"><h3>Prestige Golden Grove <span class="tag ok">5 images</span></h3>
+    <p class="meta">Owner: <b>Prestige Estates Projects Ltd (Prestige Group)</b> · Basis: <b>Developer official site</b> · Page: <a href="https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-golden-grove" target="_blank" rel="noopener">https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-golden-grove</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/prestige-golden-grove/1.webp" target="_blank"><img src="../public/projects/prestige-golden-grove/1.webp" alt="Prestige Golden Grove towers at dusk"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/prestige-golden-grove/1.webp<br>
+        Source 1920×1080 → 1920×1080, 214 KB, q80
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Prestige Golden Grove towers at dusk”</i><br>
+        File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/e6dfa5eb-0c62-4321-a041-40ae59c49ea0.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/e6dfa5eb-0c62-4321-a041-40ae59c49ea0.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/prestige-golden-grove/2.webp" target="_blank"><img src="../public/projects/prestige-golden-grove/2.webp" alt="Clubhouse, pools and courts from above at Prestige Golden Grove"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/prestige-golden-grove/2.webp<br>
+        Source 1920×1080 → 1920×1080, 382 KB, q77
+        <span class="tag ok">≥1200 ✓</span>
+        
+        <span class="tag warn">developer signage on building</span>
+        <br><i>“Clubhouse, pools and courts from above at Prestige Golden Grove”</i><br>
+        File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/7bb38a34-2dac-4bb1-aec4-772500e4fa8b.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/7bb38a34-2dac-4bb1-aec4-772500e4fa8b.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/prestige-golden-grove/3.webp" target="_blank"><img src="../public/projects/prestige-golden-grove/3.webp" alt="Pool deck with sunken seating at Prestige Golden Grove"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/prestige-golden-grove/3.webp<br>
+        Source 1920×1081 → 1920×1081, 336 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Pool deck with sunken seating at Prestige Golden Grove”</i><br>
+        File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/2ad32fae-fadf-458a-aea2-647749bc214e.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/2ad32fae-fadf-458a-aea2-647749bc214e.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/prestige-golden-grove/4.webp" target="_blank"><img src="../public/projects/prestige-golden-grove/4.webp" alt="Clubhouse and pool at dusk, Prestige Golden Grove"></a>
+      <figcaption>
+        <b>Gallery 4</b> · /projects/prestige-golden-grove/4.webp<br>
+        Source 1920×1080 → 1920×1080, 304 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        <span class="tag warn">developer signage on building</span>
+        <br><i>“Clubhouse and pool at dusk, Prestige Golden Grove”</i><br>
+        File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/6e6c1aaf-9102-4b5a-bf64-cd9116e6e7f7.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/6e6c1aaf-9102-4b5a-bf64-cd9116e6e7f7.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/prestige-golden-grove/5.webp" target="_blank"><img src="../public/projects/prestige-golden-grove/5.webp" alt="Clubhouse entrance beneath the skywalk at Prestige Golden Grove"></a>
+      <figcaption>
+        <b>Gallery 5</b> · /projects/prestige-golden-grove/5.webp<br>
+        Source 1920×1072 → 1920×1072, 254 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        <span class="tag warn">developer signage on building</span>
+        <br><i>“Clubhouse entrance beneath the skywalk at Prestige Golden Grove”</i><br>
+        File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/099a821c-69c7-4277-9f59-4409e2e2f072.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/099a821c-69c7-4277-9f59-4409e2e2f072.webp</a>
+      </figcaption>
+    </figure></div></section><section class="proj skip"><h3>Godrej Regal Pavilion <span class="tag no">No images</span></h3><p>godrejproperties.com refuses automated access (403). Not collected. Keeps the branded card; ask the client for the official brochure or images.</p></section><section class="proj skip"><h3>Godrej Epoque <span class="tag no">No images</span></h3><p>As above (Godrej site blocked). Keeps the branded card.</p></section><section class="proj skip"><h3>Godrej Brooklyn Avenue <span class="tag no">No images</span></h3><p>As above (Godrej site blocked). Keeps the branded card.</p></section><section class="proj"><h3>Sonthalia Ecorise by Sreenivasa <span class="tag ok">3 images</span></h3>
+    <p class="meta">Owner: <b>Sreenivasa Constructions</b> · Basis: <b>Developer official site</b> · Page: <a href="https://sreenivasa.in/residential-apartment/rajendra-nagar/ecorise/" target="_blank" rel="noopener">https://sreenivasa.in/residential-apartment/rajendra-nagar/ecorise/</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/sonthalia-ecorise-by-sreenivasa/1.webp" target="_blank"><img src="../public/projects/sonthalia-ecorise-by-sreenivasa/1.webp" alt="Sonthalia Ecorise towers at sunset beside the road"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/sonthalia-ecorise-by-sreenivasa/1.webp<br>
+        Source 2000×1000 → 2000×1000, 203 KB, q80
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Sonthalia Ecorise towers at sunset beside the road”</i><br>
+        File: <a href="https://sreenivasa.in/wp-content/uploads/2026/03/ecorise-elevation-Godrays.webp" target="_blank" rel="noopener">sreenivasa.in/…/ecorise-elevation-Godrays.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/sonthalia-ecorise-by-sreenivasa/2.webp" target="_blank"><img src="../public/projects/sonthalia-ecorise-by-sreenivasa/2.webp" alt="Clubhouse at Sonthalia Ecorise"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/sonthalia-ecorise-by-sreenivasa/2.webp<br>
+        Source 1500×844 → 1500×844, 154 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Clubhouse at Sonthalia Ecorise”</i><br>
+        File: <a href="https://sreenivasa.in/wp-content/uploads/2026/04/clubhouse.webp" target="_blank" rel="noopener">sreenivasa.in/…/clubhouse.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/sonthalia-ecorise-by-sreenivasa/3.webp" target="_blank"><img src="../public/projects/sonthalia-ecorise-by-sreenivasa/3.webp" alt="Shared workspace from above, Sonthalia Ecorise"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/sonthalia-ecorise-by-sreenivasa/3.webp<br>
+        Source 1500×844 → 1500×844, 176 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Shared workspace from above, Sonthalia Ecorise”</i><br>
+        File: <a href="https://sreenivasa.in/wp-content/uploads/2026/04/sreenivasa-ecorise-02.webp" target="_blank" rel="noopener">sreenivasa.in/…/sreenivasa-ecorise-02.webp</a>
+      </figcaption>
+    </figure></div></section><section class="proj"><h3>Brigade Barcelona <span class="tag ok">5 images</span></h3>
+    <p class="meta">Owner: <b>Brigade Enterprises Ltd (Brigade Group)</b> · Basis: <b>Developer brochure</b> · Page: <a href="https://www.brigadegroup.com/residential/projects/hyderabad/brigade-barcelona" target="_blank" rel="noopener">https://www.brigadegroup.com/residential/projects/hyderabad/brigade-barcelona</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/brigade-barcelona/1.webp" target="_blank"><img src="../public/projects/brigade-barcelona/1.webp" alt="Brigade Barcelona's tower rising above greenery"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/brigade-barcelona/1.webp<br>
+        Source 2716×2104 → 1800×1394, 374 KB, q74
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Brigade Barcelona's tower rising above greenery”</i><br>
+        File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.2)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/brigade-barcelona/2.webp" target="_blank"><img src="../public/projects/brigade-barcelona/2.webp" alt="Landscaped garden paths and fire-pit pavilion at Brigade Barcelona"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/brigade-barcelona/2.webp<br>
+        Source 3011×1693 → 1600×900, 437 KB, q74
+        <span class="tag ok">≥1200 ✓</span>
+        <span class="tag warn">over 400 KB</span>
+        
+        <br><i>“Landscaped garden paths and fire-pit pavilion at Brigade Barcelona”</i><br>
+        File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.8)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/brigade-barcelona/3.webp" target="_blank"><img src="../public/projects/brigade-barcelona/3.webp" alt="Rooftop pool at sunset, Brigade Barcelona"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/brigade-barcelona/3.webp<br>
+        Source 2652×2329 → 2400×2108, 360 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Rooftop pool at sunset, Brigade Barcelona”</i><br>
+        File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.12)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/brigade-barcelona/4.webp" target="_blank"><img src="../public/projects/brigade-barcelona/4.webp" alt="Deep planted balcony at Brigade Barcelona"></a>
+      <figcaption>
+        <b>Gallery 4</b> · /projects/brigade-barcelona/4.webp<br>
+        Source 2083×2621 → 1600×2013, 472 KB, q74
+        <span class="tag ok">≥1200 ✓</span>
+        <span class="tag warn">over 400 KB</span>
+        
+        <br><i>“Deep planted balcony at Brigade Barcelona”</i><br>
+        File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.13)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/brigade-barcelona/5.webp" target="_blank"><img src="../public/projects/brigade-barcelona/5.webp" alt="Brick and stone façade under a banyan tree at Brigade Barcelona"></a>
+      <figcaption>
+        <b>Gallery 5</b> · /projects/brigade-barcelona/5.webp<br>
+        Source 1284×1718 → 1284×1718, 299 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Brick and stone façade under a banyan tree at Brigade Barcelona”</i><br>
+        File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.5)</a>
+      </figcaption>
+    </figure></div></section><section class="proj"><h3>Vaishnaoi Southwoods <span class="tag ok">3 images</span></h3>
+    <p class="meta">Owner: <b>Vaishnaoi Group</b> · Basis: <b>Developer official site</b> · Page: <a href="https://www.vaishnaoigroup.com/southwoods" target="_blank" rel="noopener">https://www.vaishnaoigroup.com/southwoods</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/vaishnaoi-southwoods/1.webp" target="_blank"><img src="../public/projects/vaishnaoi-southwoods/1.webp" alt="Aerial view of the villa community at Vaishnaoi Southwoods"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/vaishnaoi-southwoods/1.webp<br>
+        Source 1920×1080 → 1920×1080, 280 KB, q80
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Aerial view of the villa community at Vaishnaoi Southwoods”</i><br>
+        File: <a href="https://www.vaishnaoigroup.com/southwoods/assets/img/info-floor-plans-bg.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/info-floor-plans-bg.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-southwoods/2.webp" target="_blank"><img src="../public/projects/vaishnaoi-southwoods/2.webp" alt="Clubhouse at dusk, Vaishnaoi Southwoods"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/vaishnaoi-southwoods/2.webp<br>
+        Source 1920×1080 → 1920×1080, 189 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        <span class="tag warn">developer signage on building</span>
+        <br><i>“Clubhouse at dusk, Vaishnaoi Southwoods”</i><br>
+        File: <a href="https://www.vaishnaoigroup.com/southwoods/assets/img/info-aminities-bg.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/info-aminities-bg.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-southwoods/3.webp" target="_blank"><img src="../public/projects/vaishnaoi-southwoods/3.webp" alt="Central park between villa streets at Vaishnaoi Southwoods"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/vaishnaoi-southwoods/3.webp<br>
+        Source 1920×800 → 1920×800, 276 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Central park between villa streets at Vaishnaoi Southwoods”</i><br>
+        File: <a href="https://www.vaishnaoigroup.com/southwoods/assets/img/info-testmonial-bg.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/info-testmonial-bg.webp</a>
+      </figcaption>
+    </figure></div></section><section class="proj"><h3>Vaishnaoi Garuda <span class="tag ok">5 images</span></h3>
+    <p class="meta">Owner: <b>Vaishnaoi Group</b> · Basis: <b>Developer official site</b> · Page: <a href="https://www.vaishnaoigroup.com/garuda" target="_blank" rel="noopener">https://www.vaishnaoigroup.com/garuda</a> · All labelled “Artist's impression”.</p>
+    <div class="grid">
+    <figure>
+      <a href="../public/projects/vaishnaoi-garuda/1.webp" target="_blank"><img src="../public/projects/vaishnaoi-garuda/1.webp" alt="Vaishnaoi Garuda's towers across a lawn"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/vaishnaoi-garuda/1.webp<br>
+        Source 1920×1080 → 1800×1013, 385 KB, q77
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <br><i>“Vaishnaoi Garuda's towers across a lawn”</i><br>
+        File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/1920x1080-banner-01.jpg" target="_blank" rel="noopener">vaishnaoigroup.com/…/1920x1080-banner-01.jpg</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-garuda/2.webp" target="_blank"><img src="../public/projects/vaishnaoi-garuda/2.webp" alt="Football pitch and basketball court from above, Vaishnaoi Garuda"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/vaishnaoi-garuda/2.webp<br>
+        Source 2560×1440 → 2000×1125, 374 KB, q74
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Football pitch and basketball court from above, Vaishnaoi Garuda”</i><br>
+        File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/05.-PLAY-COURTS.webp" target="_blank" rel="noopener">vaishnaoigroup.com/…/05.-PLAY-COURTS.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-garuda/3.webp" target="_blank"><img src="../public/projects/vaishnaoi-garuda/3.webp" alt="Shaded social seating beneath the towers at Vaishnaoi Garuda"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/vaishnaoi-garuda/3.webp<br>
+        Source 2560×1440 → 2400×1350, 369 KB, q77
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Shaded social seating beneath the towers at Vaishnaoi Garuda”</i><br>
+        File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/07.-SOCIAL-SEATING-CO-WORKING-SPACE.webp" target="_blank" rel="noopener">vaishnaoigroup.com/…/07.-SOCIAL-SEATING-CO-WORKING-SPACE.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-garuda/4.webp" target="_blank"><img src="../public/projects/vaishnaoi-garuda/4.webp" alt="Community plaza at Vaishnaoi Garuda"></a>
+      <figcaption>
+        <b>Gallery 4</b> · /projects/vaishnaoi-garuda/4.webp<br>
+        Source 2560×1440 → 2400×1350, 392 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <br><i>“Community plaza at Vaishnaoi Garuda”</i><br>
+        File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/08.-COMMUNITY-HUB-WITH-SKATE-PLAZA.webp" target="_blank" rel="noopener">vaishnaoigroup.com/…/08.-COMMUNITY-HUB-WITH-SKATE-PLAZA.webp</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/vaishnaoi-garuda/5.webp" target="_blank"><img src="../public/projects/vaishnaoi-garuda/5.webp" alt="Clubhouse frontage on the road, Vaishnaoi Garuda"></a>
+      <figcaption>
+        <b>Gallery 5</b> · /projects/vaishnaoi-garuda/5.webp<br>
+        Source 1400×788 → 1400×788, 209 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        <span class="tag warn">developer signage on building</span>
+        <br><i>“Clubhouse frontage on the road, Vaishnaoi Garuda”</i><br>
+        File: <a href="https://www.vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/Clubhouse_hires_01.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/Clubhouse_hires_01.webp</a>
+      </figcaption>
+    </figure></div></section>
+
+<h2>Partner logos</h2>
+<p class="meta">Shown tinted taupe by default, original on hover. Left swatch: linen (rest/hover cell), right: olive.</p>
+<div class="grid">
+  <figure class="logo">
+    <div class="swatches"><div class="sw linen"><img src="../public/partners/prestige-group.svg" alt="Prestige Group logo"></div><div class="sw olive"><img src="../public/partners/prestige-group.svg" alt=""></div></div>
+    <figcaption><b>Prestige Group</b> · /partners/prestige-group.svg<br>SVG, untouched (viewBox 48×59)<br>File: <a href="https://d1t2fddy6amcvs.cloudfront.net/images/logo.svg" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/logo.svg</a> · Page: <a href="https://www.prestigeconstructions.com/" target="_blank" rel="noopener">https://www.prestigeconstructions.com/</a> · Basis: Developer official site</figcaption>
+  </figure>
+  <figure class="logo">
+    <div class="swatches"><div class="sw linen"><img src="../public/partners/brigade-group.svg" alt="Brigade Group logo"></div><div class="sw olive"><img src="../public/partners/brigade-group.svg" alt=""></div></div>
+    <figcaption><b>Brigade Group</b> · /partners/brigade-group.svg<br>SVG, untouched (viewBox 89×102)<br>File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/8f/24/8f248f87-e2ef-46f8-952b-ff2a3b2fdf9e/89x102_-_full_logo.svg" target="_blank" rel="noopener">d1di04ifehjy6m.cloudfront.net/…/89x102_-_full_logo.svg</a> · Page: <a href="https://www.brigadegroup.com/" target="_blank" rel="noopener">https://www.brigadegroup.com/</a> · Basis: Developer official site</figcaption>
+  </figure>
+  <figure class="logo">
+    <div class="swatches"><div class="sw linen"><span class="na">white on linen (not used)</span></div><div class="sw olive"><img src="../public/partners/vaishnaoi-group.png" alt=""></div></div>
+    <figcaption><b>Vaishnaoi Group</b> · /partners/vaishnaoi-group.png<br>PNG 968×320, transparent, white artwork. Only full-size transparent file on the site (the coloured one is 246px on a white box). Cell turns olive on hover (logoOn: &quot;dark&quot;).<br>File: <a href="https://assets.vaishnaoigroup.com/home/logo.png" target="_blank" rel="noopener">assets.vaishnaoigroup.com/…/logo.png</a> · Page: <a href="https://www.vaishnaoigroup.com/" target="_blank" rel="noopener">https://www.vaishnaoigroup.com/</a> · Basis: Developer official site</figcaption>
+  </figure>
+  <figure class="logo">
+    <div class="swatches"><div class="sw linen"><img src="../public/partners/sreenivasa-constructions.webp" alt="Sreenivasa Constructions logo"></div><div class="sw olive"><img src="../public/partners/sreenivasa-constructions.webp" alt=""></div></div>
+    <figcaption><b>Sreenivasa Constructions</b> · /partners/sreenivasa-constructions.webp<br>WebP 2560×1152, transparent, untouched (no SVG published)<br>File: <a href="https://sreenivasa.in/wp-content/uploads/2026/03/sreenivasa-constructions-logo-scaled.webp" target="_blank" rel="noopener">sreenivasa.in/…/sreenivasa-constructions-logo-scaled.webp</a> · Page: <a href="https://sreenivasa.in/" target="_blank" rel="noopener">https://sreenivasa.in/</a> · Basis: Developer official site</figcaption>
+  </figure><figure class="logo skip"><figcaption><b>Godrej Properties</b>: not collected (site blocks automated access). Stays a text wordmark.</figcaption></figure></div>
+
+<h2>Area tiles</h2>
+<p class="meta">Wikimedia Commons, commercial-use licences, attribution on /credits (footer link “Image credits”). No “Artist's impression” label (real photos).</p>
+<div class="grid">
+  <figure>
+    <a href="../public/areas/kokapet.webp" target="_blank"><img src="../public/areas/kokapet.webp" alt="Kokapet Financial District skyline, seen from Neopolis"></a>
+    <figcaption><b>kokapet</b> · /areas/kokapet.webp · 2048×921 → 2048×921, 264 KB<br>
+    <i>“Kokapet Financial District skyline, seen from Neopolis”</i><br>
+    “Kokapet Financial District Skyline – View from Neopolis.jpg” by <b>Mohammad Anees Qamar</b>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kokapet_Financial_District_Skyline_%E2%80%93_View_from_Neopolis.jpg" target="_blank" rel="noopener">Wikimedia Commons page</a><br>Owner: Mohammad Anees Qamar · Basis: CC BY 4.0 (attribution on /credits)</figcaption>
+  </figure>
+  <figure>
+    <a href="../public/areas/mamidipally.webp" target="_blank"><img src="../public/areas/mamidipally.webp" alt="Rajiv Gandhi International Airport, Shamshabad, near Mamidipally"></a>
+    <figcaption><b>mamidipally</b> · /areas/mamidipally.webp · 6000×4000 → 2400×1600, 209 KB<br>
+    <i>“Rajiv Gandhi International Airport, Shamshabad, near Mamidipally”</i><br>
+    “RGIA 26112021 2.jpg” by <b>Nikhil B</b>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:RGIA_26112021_2.jpg" target="_blank" rel="noopener">Wikimedia Commons page</a><br>Owner: Nikhil B · Basis: CC BY 3.0 (attribution on /credits)</figcaption>
+  </figure>
+  <figure>
+    <a href="../public/areas/kukatpally.webp" target="_blank"><img src="../public/areas/kukatpally.webp" alt="Residential towers at Malaysian Township, Kukatpally"></a>
+    <figcaption><b>kukatpally</b> · /areas/kukatpally.webp · 2592×1944 → 2400×1800, 210 KB<br>
+    <i>“Residential towers at Malaysian Township, Kukatpally”</i><br>
+    “Malysian township at Kukatpally.jpg” by <b>abhinaba</b>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Malysian_township_at_Kukatpally.jpg" target="_blank" rel="noopener">Wikimedia Commons page</a><br>Owner: abhinaba · Basis: CC BY 2.0 (attribution on /credits)</figcaption>
+  </figure>
+  <figure><img src="../public/projects/the-prestige-city/3.webp" alt=""><figcaption><b>rajendra-nagar</b> · reuses /projects/the-prestige-city/3.webp (no new file)<br>Caption on tile: “The Prestige City, Rajendra Nagar · Artist's impression”. No honest Commons photo of the area was good enough.</figcaption></figure>
+  <figure><img src="../public/projects/prestige-golden-grove/1.webp" alt=""><figcaption><b>kollur</b> · reuses /projects/prestige-golden-grove/1.webp (no new file)<br>Caption on tile: “Prestige Golden Grove, Kollur · Artist's impression”. No honest Commons photo of Kollur exists.</figcaption></figure></div>
+</main></body></html>

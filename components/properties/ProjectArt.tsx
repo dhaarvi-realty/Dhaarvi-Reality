@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Property } from "@/lib/types";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
-import { coverOf } from "@/content/properties";
+import { cardCoverOf, coverOf } from "@/content/properties";
 import { Photo } from "@/components/home/Photo";
 
 /**
@@ -97,6 +97,8 @@ export function ProjectCover({
   preload = false,
   place,
   align,
+  labelClass,
+  card = false,
 }: {
   property: Property;
   sizes: string;
@@ -104,10 +106,14 @@ export function ProjectCover({
   preload?: boolean;
   place?: "top" | "bottom";
   align?: "start" | "end";
+  /** Where a render's "Artist's impression" label sits (see Photo). */
+  labelClass?: string;
+  /** On a listing card: falls back to the card-only image (`cardImage`). */
+  card?: boolean;
 }) {
-  const cover = coverOf(p);
+  const cover = card ? cardCoverOf(p) : coverOf(p);
   return cover ? (
-    <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} />
+    <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} labelClass={labelClass} />
   ) : (
     <ProjectArt property={p} zoom={zoom} place={place} align={align} />
   );
