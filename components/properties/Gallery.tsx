@@ -52,6 +52,9 @@ export function Gallery({ images, title }: { images: ImageRef[]; title: string }
           </div>
         )}
       </div>
+      {images.some((img) => img.imageKind === "representational") && (
+        <p className="mt-3 text-xs text-taupe md:text-sm">Some images are representational, as published by the developer.</p>
+      )}
       <Lightbox images={images} index={index} onIndex={setIndex} onClose={() => setIndex(null)} title={title} />
     </>
   );

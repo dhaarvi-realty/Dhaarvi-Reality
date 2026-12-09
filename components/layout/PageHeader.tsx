@@ -27,7 +27,17 @@ export function PageHeader({
     <section className={`relative isolate overflow-hidden bg-olive pt-36 pb-20 text-linen md:pt-48 md:pb-28 ${className}`}>
       <div aria-hidden className="pointer-events-none absolute inset-3 z-20 border border-champagne/50 md:inset-7" />
       <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[30%] -z-10 w-[70vw] max-w-[640px] opacity-[0.06]">
-        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} className="h-auto w-full" />
+        {/* Decorative, but the largest image in the header, so the browser picks it
+            as LCP: load it eagerly (Next warns about a lazy LCP image). */}
+        <Image
+          src="/brand/emblem-light.png"
+          alt=""
+          width={566}
+          height={426}
+          sizes="(min-width: 915px) 640px, 70vw"
+          loading="eager"
+          className="h-auto w-full"
+        />
       </div>
       <div className="container-site">
         <FadeUp instant>

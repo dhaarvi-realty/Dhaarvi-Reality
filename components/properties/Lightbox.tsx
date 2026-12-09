@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ImageRef } from "@/lib/types";
 import { DURATION, EASE_LUXE, startSmoothScroll, stopSmoothScroll } from "@/components/motion";
 import { CloseIcon } from "@/components/ui/icons";
-import { ImpressionLabel } from "@/components/home/Photo";
+import { ImageKindLabel } from "@/components/home/Photo";
 
 /**
  * Full-screen photo viewer on olive. Esc closes, arrow keys move, Tab is
@@ -124,7 +124,7 @@ export function Lightbox({
 
           <div className="container-site flex items-center justify-between gap-4 py-5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-              {images[index].render && <ImpressionLabel tone="dark" />}
+              {images[index].imageKind && <ImageKindLabel kind={images[index].imageKind} tone="dark" />}
               <p className="max-w-[60ch] text-sm text-sand">{images[index].alt}</p>
             </div>
             {count > 1 && (

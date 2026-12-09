@@ -10,8 +10,8 @@ import type { Developer } from "@/lib/types";
 // See docs/CONTENT.md.
 export const developers: Developer[] = [
   { slug: "prestige-group", name: "Prestige Group", logo: { src: "/partners/prestige-group.svg", width: 48, height: 59 } },
-  // Godrej's website refuses automated access, so its logo wasn't collected: wordmark until the client supplies the file.
-  { slug: "godrej-properties", name: "Godrej Properties" },
+  // Official SVG saved from godrejproperties.com by the site owner (the site refuses automated access); unaltered.
+  { slug: "godrej-properties", name: "Godrej Properties", logo: { src: "/partners/godrej-properties.svg", width: 213, height: 44 } },
   { slug: "brigade-group", name: "Brigade Group", logo: { src: "/partners/brigade-group.svg", width: 89, height: 102, ink: { x: 1.68, y: 5.04, width: 84.68, height: 88.07 } } },
   // The only full-size transparent logo on vaishnaoigroup.com is white (for dark backgrounds).
   { slug: "vaishnaoi-group", name: "Vaishnaoi Group", logo: { src: "/partners/vaishnaoi-group.png", width: 968, height: 320 }, logoOn: "dark" },

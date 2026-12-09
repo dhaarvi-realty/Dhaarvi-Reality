@@ -18,7 +18,9 @@ const project = (p: Entry): Property => ({ featured: false, rera: [], floorPlans
 export const img = (path: string, alt: string): ImageRef => ({ src: `/projects/${path}`, alt });
 
 /** A developer's render in public/projects/<slug>/: shown with an "Artist's impression" label. */
-export const render = (path: string, alt: string): ImageRef => ({ ...img(path, alt), render: true });
+export const render = (path: string, alt: string): ImageRef => ({ ...img(path, alt), imageKind: "render" });
+/** Marked by the developer as AI-generated / for representational purposes. Prefer a render when one exists. */
+export const representational = (path: string, alt: string): ImageRef => ({ ...img(path, alt), imageKind: "representational" });
 
 export const properties: Property[] = [
   project({
@@ -118,7 +120,15 @@ export const properties: Property[] = [
     status: "New launch",
     // RERA from the official Godrej brochure (Epoque_Flipchart, page 1), supplied by the client.
     rera: [{ number: "P02400011291" }],
-    // Brochure images not used: its only disclaimer says images are AI generated, without marking which.
+    // From the official brochure, which marks its images "AI generated image used for
+    // representational purposes only" (page 1): shown as "Representational image".
+    images: [
+      representational("godrej-epoque/1.webp", "Rooftop terrace with dining tables at sunset"),
+      representational("godrej-epoque/2.webp", "Glass-fronted clubhouse beside the residential towers at dusk"),
+      representational("godrej-epoque/3.webp", "Arrival driveway at the tower entrance, lit at dusk"),
+      representational("godrej-epoque/4.webp", "Children's play area with the towers behind"),
+      representational("godrej-epoque/5.webp", "Clubhouse lobby with a curved staircase beside the pool"),
+    ],
     order: 5,
     overview: "3, 3.5 and 4 BHK apartments by Godrej Properties in Neopolis, Kokapet. A new launch.",
   }),

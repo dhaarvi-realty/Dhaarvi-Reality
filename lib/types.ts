@@ -1,12 +1,19 @@
 // Data model (SPEC section 5). Shared by content/*.ts now and Sanity in Phase 5.
 
+export type ImageKind = "render" | "representational";
+
 export type ImageRef = {
   src: string;
   alt: string;
   /** True for free-licence atmosphere photos in public/sample/ (see content/credits.ts). Never used for a project. */
   sample?: boolean;
-  /** A developer's render (not a photo): shown with an "Artist's impression" label. */
-  render?: boolean;
+  /**
+   * What a developer image is (not a photo), shown as a label on the image:
+   * "render" = "Artist's impression"; "representational" = an image the
+   * developer marks as AI-generated / for representational purposes
+   * ("Representational image"). Omit for photos.
+   */
+  imageKind?: ImageKind;
 };
 
 export type PropertyType = "Apartment" | "Villa" | "Plot" | "Commercial";
