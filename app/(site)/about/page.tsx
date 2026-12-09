@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { NextStep } from "@/components/layout/NextStep";
 import { IntroFounder, Stats } from "@/components/home/IntroFounder";
@@ -15,11 +16,7 @@ import { developerBySlug } from "@/content/developers";
 import { placeLine } from "@/lib/format";
 import { areaBySlug } from "@/content/areas";
 
-export const metadata: Metadata = {
-  title: "About",
-  alternates: { canonical: "/about" },
-  description: "Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.about);
 
 /** The hero render: The Prestige City from above, beside the lake (a developer render). */
 const project = propertyBySlug("the-prestige-city");

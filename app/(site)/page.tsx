@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { IntroLoader } from "@/components/home/IntroLoader";
 import { Hero } from "@/components/home/Hero";
 import { hero } from "@/content/home";
@@ -17,7 +18,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { realEstateAgent } from "@/lib/schema";
 import { getTestimonials } from "@/lib/testimonials";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMetadata(PAGES.home);
 
 // Homepage: SPEC section 4, sections 1–12 (the footer comes from the root layout).
 export default async function HomePage() {

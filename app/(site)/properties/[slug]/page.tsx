@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { NOT_FOUND, projectMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { properties, propertyBySlug, similarProperties } from "@/content/properties";
 import { areaBySlug } from "@/content/areas";
@@ -11,7 +12,7 @@ import { residence } from "@/lib/schema";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
-import { PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { PinIcon, WhatsAppMark } from "@/components/ui/icons";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { NextStep } from "@/components/layout/NextStep";
 import { formatSqft } from "@/lib/format";
@@ -31,28 +32,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = propertyBySlug(slug);
-  if (!p) return { title: "Property not found" };
-  return {
-    title: p.seo?.title ?? `${p.name}, ${placeLine(p.locality, areaBySlug(p.area)?.name)}`,
-    description: p.seo?.description ?? metaDescription(p),
-    alternates: { canonical: `/properties/${p.slug}` },
-  };
-}
-
-/** "3, 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar, Hyderabad. Possession 2030. TS RERA P024…. Price on request." */
-function metaDescription(p: NonNullable<ReturnType<typeof propertyBySlug>>) {
-  const developer = developerBySlug(p.developer)?.name;
-  const place = placeLine(p.locality, areaBySlug(p.area)?.name);
-  return [
-    `${p.name}: ${/apartment|villa/i.test(p.configuration) ? p.configuration : `${p.configuration} ${p.type === "Villa" ? "villas" : "apartments"}`}${
-      developer ? ` by ${developer}` : ""
-    } in ${place}, Hyderabad.`,
-    p.possession && `Possession ${p.possession}.`,
-    p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`,
-    "Price on request from Dhaarvi Realty.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  if (!p) return { title: NOT_FOUND.title, description: NOT_FOUND.description };
+  return projectMetadata(p);
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -177,7 +158,7 @@ async function PropertyDetail({ params }: Props) {
                 Enquire
               </ButtonLink>
               <a href={propertyWhatsApp(p)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline")}>
-                <WhatsAppIcon className="h-4 w-4" />
+                <WhatsAppMark />
                 WhatsApp
               </a>
             </FadeUp>
@@ -312,7 +293,7 @@ async function PropertyDetail({ params }: Props) {
               Enquire about this home
             </ButtonLink>
             <a href={propertyWhatsApp(p)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline")}>
-              <WhatsAppIcon className="h-4 w-4" />
+              <WhatsAppMark />
               WhatsApp
             </a>
           </>

@@ -28,6 +28,20 @@ export function WhatsAppIcon({ className = "h-6 w-6" }: IconProps) {
   );
 }
 
+/**
+ * The WhatsApp glyph on a small olive circle, for light, clay or champagne
+ * surfaces where the green alone is under 3:1 (white 1.98, linen 1.86,
+ * sand 1.60, champagne 1.35, clay 2.93). On olive it is 4.68:1. Same 16px
+ * footprint in a button row: the 24px circle uses -my-1 so buttons don't grow.
+ */
+export function WhatsAppMark() {
+  return (
+    <span aria-hidden className="-my-1 inline-grid size-6 shrink-0 place-items-center rounded-full bg-olive">
+      <WhatsAppIcon className="h-3.5 w-3.5" />
+    </span>
+  );
+}
+
 export function PhoneIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className={className} {...stroke}>

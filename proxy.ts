@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GATED_HOSTS, GATE_HEADER, LAUNCH_PATH, PREVIEW_COOKIE, PREVIEW_PARAM, launchTime, previewToken } from "@/lib/launch";
 import { properties } from "@/content/properties";
+import { robotsHeaderFor } from "@/lib/seo";
 
 const PROPERTY_SLUGS = new Set(properties.map((p) => p.slug));
 const PROPERTY_PATH = /^\/properties\/([^/]+)\/?$/;
@@ -31,13 +32,26 @@ const PREVIEW_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 let warned = false;
 
 /**
+ * Duplicate-site guard: every host except dhaarvirealty.in (the *.vercel.app
+ * deployment URLs, www, localhost) answers with X-Robots-Tag noindex,
+ * nofollow, whatever NEXT_PUBLIC_ALLOW_INDEXING says. Covers page requests
+ * (the matcher below); static files aren't pages and carry no tag.
+ */
+export async function proxy(request: NextRequest) {
+  const res = await route(request);
+  const robots = robotsHeaderFor(request.headers.get("host"));
+  if (robots) res.headers.set("X-Robots-Tag", robots);
+  return res;
+}
+
+/**
  * Launch gate (see lib/launch.ts). On dhaarvirealty.in and www only, before
  * LAUNCH_AT, every page request is rewritten to /launching (the URL stays
  * the same). Proxy runs before Vercel's CDN cache, so a cached full page is
  * never served early; gated responses are also marked no-store.
  * ?preview=<LAUNCH_PREVIEW_KEY> sets an httpOnly cookie that skips the gate.
  */
-export async function proxy(request: NextRequest) {
+async function route(request: NextRequest): Promise<NextResponse> {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
   const { pathname } = request.nextUrl;
   if (!GATED_HOSTS.has(host)) return pageResponse(request);

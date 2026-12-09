@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Suspense } from "react";
 import { coverOf, properties } from "@/content/properties";
@@ -10,11 +11,7 @@ import { NextStep } from "@/components/layout/NextStep";
 import { ButtonLink } from "@/components/ui/Button";
 import { PropertyBrowser, PropertyBrowserFallback } from "@/components/properties/PropertyBrowser";
 
-export const metadata: Metadata = {
-  title: "Properties",
-  alternates: { canonical: "/properties" },
-  description: "Apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, Hyderabad.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.properties);
 
 /** Up to 5 project covers for the hero strip: featured first, then by order. */
 const thumbs = [...properties]

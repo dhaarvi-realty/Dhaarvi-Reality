@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { settings } from "@/content/settings";
 import { founder } from "@/content/home";
@@ -10,11 +11,7 @@ import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { MailIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  alternates: { canonical: "/contact" },
-  description: "Contact Dhaarvi Realty in Hyderabad: call or WhatsApp +91 91603 04234, or send an enquiry about a project.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.contact);
 
 /** A direct-contact card: a large tap target with an icon, the channel and its value. */
 function DirectCard({ href, icon, label, value, external }: { href?: string; icon: React.ReactNode; label: string; value: string; external?: boolean }) {

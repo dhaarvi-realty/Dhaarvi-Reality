@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { FadeUp } from "@/components/motion";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { areaCredits, atmosphereCredits, logoCredits, projectCredits, type Credit } from "@/content/credits";
 import { developers } from "@/content/developers";
 
-export const metadata: Metadata = {
-  title: "Image credits",
-  description: "Where the images on dhaarvirealty.in come from: developers' own renders, licensed area photographs and atmosphere photos.",
-  alternates: { canonical: "/credits" },
-};
+export const metadata: Metadata = pageMetadata(PAGES.credits);
 
 /** Date this list last changed: update it with content/credits.ts. */
 const CREDITS_UPDATED = "10 December 2026";

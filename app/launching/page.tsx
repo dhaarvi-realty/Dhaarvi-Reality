@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { launchingMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { settings } from "@/content/settings";
 import { formatLaunch, launchTime } from "@/lib/launch";
@@ -6,13 +7,10 @@ import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Logo } from "@/components/layout/Logo";
 import { buttonClass } from "@/components/ui/Button";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { PhoneIcon, WhatsAppMark } from "@/components/ui/icons";
 import { Countdown } from "./Countdown";
 
-export const metadata: Metadata = {
-  title: "Launching soon",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = launchingMetadata;
 
 const TAGLINE = "BUILDING TRUST • CREATING LANDMARKS";
 
@@ -76,7 +74,7 @@ export default function LaunchingPage() {
             className={buttonClass("outlineOnDark")}
             data-track-area="launching"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppMark />
             WhatsApp
           </a>
         </FadeUp>
