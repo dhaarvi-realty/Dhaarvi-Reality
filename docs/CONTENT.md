@@ -21,20 +21,24 @@ One `project({ ... })` entry per project. Optional fields and what happens when 
 
 `featured: true` puts a project on the homepage (first four by `order`).
 
-### Adding real photos (one line per project)
+### Adding project images
 
-1. Put the files in `public/projects/<slug>/`, e.g. `public/projects/the-prestige-city/1.webp` (WebP, about 2400px wide, under 400 KB).
-2. Add one line to that project's entry:
+1. **Source**: only the developer's own website or a brochure PDF hosted there (check the domain is the one listed on the developer's LinkedIn page), or our own shoot. If a developer's site can't be fetched (Godrej), the client downloads the official brochure in their browser into `incoming/<developer>/` (gitignored); check its text names the developer's domain and the project's RERA number. Use only images on pages marked as an artist's impression; skip anything marked "AI generated" or "stock image", and skip a whole brochure if it says images are AI generated without saying which. Never property portals, broker or lookalike microsites, Google Images, social reposts or anything watermarked. **Never a stock photo under a project's name.** Don't edit, recolour or crop renders beyond a clean crop of a brochure page.
+2. **Size**: the cover (first image: featured rows, the property gallery's lead and the share image) at least **1600px** wide; other images at least **1200px**. Up to 4 more after the cover: exterior or aerial first, then amenities and interiors. No baked-in text, logos or watermarks.
+3. **Files**: WebP in `public/projects/<slug>/1.webp`, `2.webp`, …, at most 2400px wide, quality about 80, aiming for 200–400 KB.
+4. **Content**: add the list to the project's entry. `render()` marks a developer render and adds the "Artist's impression" label on cards, featured rows, the gallery and the lightbox; `img()` is for real photographs.
 
 ```ts
-images: [img("the-prestige-city/1.webp", "Lake-facing towers at The Prestige City"), img("the-prestige-city/2.webp", "Clubhouse pool")],
+images: [render("the-prestige-city/1.webp", "Towers beside the lake at The Prestige City"), render("the-prestige-city/2.webp", "Aerial view of the towers")],
 ```
 
-The first image becomes the cover on cards, featured rows, the gallery and the share image. Only use real project photos from the developer (with permission) or our own shoot. **Never a stock photo under a project's name.**
+5. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis).
+
+**Card-only image.** If the developer's only official images are too small for a cover (under 1600px) but at least 800px wide, set `cardImage: render("<slug>/card.webp", "…")` instead of `images`. It shows on listing cards only (they render ~400px wide); the property page and featured rows keep the branded card. Example: Prestige Spring Heights.
 
 ## Areas: `content/areas.ts`
 
-`aliases` are other names people search for (localities, landmarks, short forms). They feed every search box: typing "KPHB" finds Kukatpally, "Airport" finds Mamidipally – RGIA Road. Add any name buyers actually use. Listing counts are computed. Add `image` only with a real photo of that area; without one the tile is typographic.
+`aliases` are other names people search for (localities, landmarks, short forms). They feed every search box: typing "KPHB" finds Kukatpally, "Airport" finds Mamidipally – RGIA Road. Add any name buyers actually use. Listing counts are computed. Add `image` only with a real photo of that area or its nearest landmark (alt text says exactly what and where it is), from Unsplash, Pexels or Wikimedia Commons under a licence that allows commercial use; add it to `areaCredits` in `content/credits.ts` (it's credited on `/credits`). Where no honest area photo exists, the tile may use a render of a project we represent there, with `imageCaption: "<Project>, <Area> · Artist’s impression"` (Rajendra Nagar and Kollur do this). Without an image the tile is typographic.
 
 Search also matches project names, developers, the project's `locality`, type ("villa", "flat") and BHK ("3 bhk"). The rules live in `lib/search.ts`, with tests in `lib/search.test.ts` (`npm test`).
 
@@ -44,7 +48,7 @@ Without a logo, the homepage partner strip sets each developer's name as a Cormo
 
 To show an official logo (only with the developer's written permission, and only their own file, never redrawn or recoloured by us):
 
-1. Save it as `public/partners/<slug>.svg` (preferred) or `.png`, e.g. `public/partners/prestige-group.svg`. **Transparent background**, trimmed to the mark with no extra padding.
+1. Save it as `public/partners/<slug>.svg` (preferred) or `.png`/`.webp`, e.g. `public/partners/prestige-group.svg`. **Transparent background**, trimmed to the mark with no extra padding.
 2. Add to that developer's entry its intrinsic size (the PNG's pixel size, or the SVG's `viewBox` width and height):
 
 ```ts
@@ -53,7 +57,7 @@ To show an official logo (only with the developer's written permission, and only
 
 All logos are sized to the same optical weight (wide wordmarks and square marks look equally prominent), so the numbers only set the shape.
 
-By default a logo appears in a muted taupe silhouette and comes to full colour on hover or keyboard focus. If a developer's brand rules don't allow that, add `logoMode: "original"` to keep it in full colour at all times.
+By default a logo appears in a muted taupe silhouette and comes to full colour on hover or keyboard focus. If a developer's brand rules don't allow that, add `logoMode: "original"` to keep it in full colour at all times. If the only official file is drawn for dark backgrounds (e.g. a white logo), add `logoOn: "dark"`: its cell turns olive on hover so the original shows on the background it was made for. Record each logo in `logoCredits` in `content/credits.ts`.
 
 ## Business details: `content/settings.ts`
 
@@ -77,4 +81,4 @@ The section appears once there are at least 3.
 
 ## Photos that are not projects
 
-`content/credits.ts` lists the four Unsplash atmosphere photos (hero, type cards, enquiry card). They show no Dhaarvi project and must never be used for one.
+`content/credits.ts` records every image the site ships: project renders, partner logos, the four Unsplash atmosphere photos (hero, type cards, enquiry card) and the area photos. The atmosphere photos show no Dhaarvi project and must never be used for one. `/credits` (linked in the footer) shows the credit lines the licences ask for.

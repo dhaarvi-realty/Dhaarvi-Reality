@@ -3,7 +3,9 @@ import type { ImageRef } from "@/lib/types";
 
 /**
  * Fills its (positioned, sized) parent. `zoom` adds the slow card hover zoom;
- * the parent link needs the `group` class.
+ * the parent link needs the `group` class. A developer render
+ * (`image.render`) gets a small "Artist's impression" label; `labelClass`
+ * places it (default bottom-right) clear of whatever overlaps the photo.
  */
 export function Photo({
   image,
@@ -12,6 +14,7 @@ export function Photo({
   zoom = false,
   preload = false,
   position = "center",
+  labelClass = "right-3 bottom-3",
 }: {
   image: ImageRef;
   sizes: string;
@@ -19,22 +22,41 @@ export function Photo({
   zoom?: boolean;
   preload?: boolean;
   position?: string;
+  labelClass?: string;
 }) {
   return (
-    <Image
-      src={image.src}
-      alt={image.alt}
-      fill
-      sizes={sizes}
-      preload={preload}
-      fetchPriority={preload ? "high" : undefined}
-      data-sample={image.sample ? "true" : undefined}
-      style={{ objectPosition: position }}
-      className={`object-cover ${
-        zoom
-          ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          : ""
-      } ${className}`}
-    />
+    <>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        preload={preload}
+        fetchPriority={preload ? "high" : undefined}
+        data-sample={image.sample ? "true" : undefined}
+        style={{ objectPosition: position }}
+        className={`object-cover ${
+          zoom
+            ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            : ""
+        } ${className}`}
+      />
+      {image.render && <ImpressionLabel className={`absolute ${labelClass}`} />}
+    </>
+  );
+}
+
+/**
+ * Subtle but readable. "photo": linen on olive/80, above 4.5:1 over any
+ * image. "dark": for olive surfaces (the lightbox), a champagne hairline.
+ */
+export function ImpressionLabel({ className = "", tone = "photo" }: { className?: string; tone?: "photo" | "dark" }) {
+  const surface = tone === "dark" ? "bg-olive-deep ring-1 ring-champagne/40" : "bg-olive/80";
+  return (
+    <span
+      className={`pointer-events-none rounded-sm px-2 py-1 text-[10px] leading-none font-medium tracking-[0.16em] whitespace-nowrap text-linen uppercase md:text-[11px] ${surface} ${className}`}
+    >
+      Artist&rsquo;s impression
+    </span>
   );
 }

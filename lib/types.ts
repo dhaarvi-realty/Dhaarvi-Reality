@@ -5,6 +5,8 @@ export type ImageRef = {
   alt: string;
   /** True for free-licence atmosphere photos in public/sample/ (see content/credits.ts). Never used for a project. */
   sample?: boolean;
+  /** A developer's render (not a photo): shown with an "Artist's impression" label. */
+  render?: boolean;
 };
 
 export type PropertyType = "Apartment" | "Villa" | "Plot" | "Commercial";
@@ -15,11 +17,17 @@ export type Rera = { number: string; label?: string };
 
 /** An official developer logo in public/partners/ (see docs/CONTENT.md). */
 export type DeveloperLogo = {
-  /** e.g. "/partners/prestige-group.svg" */
+  /** e.g. "/partners/prestige-group.svg" (SVG, or PNG/WebP with a transparent background) */
   src: string;
   /** Intrinsic size of the file, in px (or the SVG viewBox). Sets the aspect ratio. */
   width: number;
   height: number;
+  /**
+   * The visible artwork inside the file, in the same units (transparent
+   * padding excluded). Sizing uses this box; padding overflows invisibly.
+   * Omit when the artwork fills the file.
+   */
+  ink?: { x: number; y: number; width: number; height: number };
 };
 
 export type Developer = {
@@ -32,6 +40,11 @@ export type Developer = {
    * "original": always full colour (for marks that must not be recoloured).
    */
   logoMode?: "tinted" | "original";
+  /**
+   * "dark": the official file is drawn for dark backgrounds (e.g. a white
+   * logo), so its partner cell turns olive on hover to reveal it. Default "light".
+   */
+  logoOn?: "light" | "dark";
   story?: string;
 };
 
@@ -41,8 +54,10 @@ export type Area = {
   city: string;
   /** Other names people search for: localities and landmarks in or near this area. */
   aliases: string[];
-  /** A real photo of the area. Without one the tile is typographic. */
+  /** A real photo of the area, or a project render. Without one the tile is typographic. */
   image?: ImageRef;
+  /** Shown on the tile when the image needs saying what it is, e.g. "The Prestige City, Rajendra Nagar · Artist's impression". */
+  imageCaption?: string;
 };
 
 export type Property = {
@@ -80,6 +95,13 @@ export type Property = {
    * Never put a stock photo here. See docs/CONTENT.md.
    */
   images?: ImageRef[];
+  /**
+   * Listing cards only, when the developer's only official images are too
+   * small for a cover (cards render ~400px wide, so >= 800px is enough). The
+   * property page and featured rows keep the branded card. Ignored when
+   * `images` is set.
+   */
+  cardImage?: ImageRef;
   floorPlans: ImageRef[];
   brochure?: string;
   overview: string;

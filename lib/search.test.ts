@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { possessionYear } from "./format";
 import { analyticsQuery, compact, normalize, parseQuery, searchProperties, suggest } from "./search";
 
 const slugs = (q: string) => searchProperties(q).map((r) => r.property.slug);
@@ -47,6 +48,7 @@ describe("searchProperties", () => {
     expect(three).not.toContain("vaishnaoi-southwoods"); // 4, 5 BHK
     expect(slugs("3.5 bhk").sort()).toEqual(["brigade-barcelona", "godrej-epoque"]);
     expect(slugs("5bhk")).toEqual(["vaishnaoi-southwoods"]);
+    expect(slugs("2 bhk")).toContain("godrej-regal-pavilion"); // 2, 3, 4 BHK (official page)
   });
 
   it("returns nothing for unknown words", () => {
@@ -108,5 +110,14 @@ describe("analyticsQuery", () => {
     expect(analyticsQuery("me@example.com")).toBeUndefined();
     expect(analyticsQuery(" Kokapet ")).toBe("kokapet");
     expect(analyticsQuery("3 bhk")).toBe("3 bhk");
+  });
+});
+
+describe("possessionYear", () => {
+  it("keeps only the year where only the year fits", () => {
+    expect(possessionYear("July 2030")).toBe("2030");
+    expect(possessionYear("2031")).toBe("2031");
+    expect(possessionYear("Ready to move")).toBe("Ready to move");
+    expect(possessionYear(undefined)).toBeUndefined();
   });
 });

@@ -14,8 +14,10 @@ import { SectionHeading } from "./SectionHeading";
  *   A A A A A A B B B C C C
  *   A A A A A A D D D D D D
  *   E E E E E E E E E E E E
- * Tiles are typographic until real area photography exists: olive tiles carry
- * the emblem watermark, white tiles a hairline frame.
+ * A tile with `image` shows it under a bottom-weighted olive gradient (plus
+ * `imageCaption` top-left when the image is a project render). Without one it
+ * is typographic: olive tiles carry the emblem watermark, white tiles a
+ * hairline frame.
  */
 const TILES = [
   { cls: "col-span-2 row-span-2 lg:col-span-6 lg:row-span-2", sizes: "(min-width: 1024px) 50vw, 100vw", big: true, dark: true },
@@ -46,7 +48,14 @@ function Tile({ area, index }: { area: Area; index: number }) {
           {area.image ? (
             <>
               <Photo image={area.image} sizes={t.sizes} zoom />
-              <div className="absolute inset-0 bg-olive/55 transition-colors duration-700 ease-luxe group-hover:bg-olive/65" />
+              {/* Darkest behind the text (bottom), lighter above so the photo still reads. */}
+              <div className="absolute inset-0 bg-linear-to-t from-olive/90 via-olive/70 to-olive/30" />
+              <div className="absolute inset-0 bg-olive/0 transition-colors duration-700 ease-luxe group-hover:bg-olive/15 motion-reduce:transition-none" />
+              {area.imageCaption && (
+                <p className="absolute top-5 left-5 max-w-[calc(100%-5.5rem)] rounded-sm bg-olive/80 px-2 py-1 text-[10px] leading-snug font-medium tracking-[0.12em] text-linen uppercase md:top-7 md:left-7 md:max-w-[calc(100%-7rem)] md:text-[11px]">
+                  {area.imageCaption}
+                </p>
+              )}
             </>
           ) : dark ? (
             <div

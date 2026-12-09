@@ -7,20 +7,24 @@ import { Stagger } from "@/components/motion";
 import { Eyebrow } from "./SectionHeading";
 
 /**
- * Optical sizing: logos get the same visual weight rather than the same
- * height, so a long wordmark isn't tiny next to a square mark. Each logo is
- * sized to a common area, then held between a minimum and maximum height and a
- * maximum width. Returns the desktop height in px; mobile uses 80% of it.
+ * Optical sizing by visual weight: the artwork's ink box (padding excluded)
+ * gets height = BASE × aspect^-0.33, so compact marks (Prestige, Brigade) sit
+ * at ~50px and wide wordmarks shrink to ~30–35px but grow wider, and all
+ * read as equally prominent. Held to a maximum width; mobile uses 78%.
+ * Returns the desktop ink height in px.
  */
-const LOGO_AREA = 4400; // px², e.g. 132 × 33
-const LOGO_MIN_H = 22;
-const LOGO_MAX_H = 46;
-const LOGO_MAX_W = 150;
+const LOGO_BASE = 50;
+const LOGO_MAX_H = 52;
+const LOGO_MAX_W = 130;
+export const LOGO_MOBILE = 0.78;
 
-export function logoHeight({ width, height }: DeveloperLogo): number {
-  const aspect = width / height;
-  const h = Math.sqrt(LOGO_AREA / aspect);
-  return Math.round(Math.min(LOGO_MAX_H, LOGO_MAX_W / aspect, Math.max(LOGO_MIN_H, h)));
+const inkOf = (l: DeveloperLogo) => l.ink ?? { x: 0, y: 0, width: l.width, height: l.height };
+
+export function logoHeight(logo: DeveloperLogo): number {
+  const ink = inkOf(logo);
+  const aspect = ink.width / ink.height;
+  const h = LOGO_BASE * Math.pow(aspect, -0.33);
+  return Math.round(Math.min(LOGO_MAX_H, LOGO_MAX_W / aspect, h));
 }
 
 /**
@@ -54,11 +58,15 @@ export function Partners() {
 
 function PartnerCell({ developer: d, count }: { developer: Developer; count: number }) {
   const projects = count === 1 ? "1 project" : `${count} projects`;
+  // A logo drawn for dark backgrounds is revealed on olive, not on white.
+  const onDark = !!d.logo && d.logoOn === "dark";
   return (
     <Link
       href={`/properties?developer=${d.slug}`}
       aria-label={`${d.name}: ${projects}`}
-      className="group flex h-full min-h-28 flex-col items-center justify-center gap-3 bg-linen px-4 py-5 text-center transition-colors duration-500 ease-std hover:bg-white focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay motion-reduce:transition-none"
+      className={`group flex h-full min-h-28 flex-col items-center justify-center gap-3 bg-linen px-4 py-5 text-center transition-colors duration-500 ease-std focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay motion-reduce:transition-none ${
+        onDark ? "hover:bg-olive focus-visible:bg-olive" : "hover:bg-white"
+      }`}
     >
       {/* Two lines tall for every partner, so the counts line up across the row. */}
       <span className="flex min-h-13 items-center justify-center">
@@ -70,7 +78,12 @@ function PartnerCell({ developer: d, count }: { developer: Developer; count: num
           </span>
         )}
       </span>
-      <span aria-hidden className="text-[10px] font-medium tracking-[0.2em] text-taupe uppercase">
+      <span
+        aria-hidden
+        className={`text-[10px] font-medium tracking-[0.2em] text-taupe uppercase transition-colors duration-500 ease-std motion-reduce:transition-none ${
+          onDark ? "group-hover:text-champagne group-focus-visible:text-champagne" : ""
+        }`}
+      >
         {projects}
       </span>
     </Link>
@@ -83,16 +96,27 @@ function PartnerCell({ developer: d, count }: { developer: Developer; count: num
  * instant with reduced motion. Needs a transparent background (SVG or PNG).
  */
 function PartnerLogo({ logo, mode }: { logo: DeveloperLogo; mode: "tinted" | "original" }) {
-  const style = {
-    "--logo-h": `${logoHeight(logo)}px`,
-    aspectRatio: `${logo.width} / ${logo.height}`,
+  const ink = inkOf(logo);
+  const h = logoHeight(logo);
+  // The outer box is the ink box; the file is placed inside it at the same
+  // scale, its transparent padding overflowing (invisible, not clipped).
+  const k = (n: number) => `calc(var(--h) * ${(n / ink.height).toFixed(4)})`;
+  const box = {
+    "--h-d": `${h}px`,
+    "--h-m": `${Math.round(h * LOGO_MOBILE)}px`,
+    height: "var(--h)",
+    width: k(ink.width),
   } as CSSProperties;
-  const size = "relative block h-[calc(var(--logo-h)*0.8)] max-w-full md:h-(--logo-h)";
+  // Raster files go through Next's optimizer (the file on disk stays untouched):
+  // logos show at most ~130px wide, so the 384px variant covers 2x screens.
+  const src = /\.svg$/i.test(logo.src) ? logo.src : `/_next/image?url=${encodeURIComponent(logo.src)}&w=384&q=75`;
+  const file: CSSProperties = { left: k(-ink.x), top: k(-ink.y), width: k(logo.width), height: k(logo.height) };
   return (
-    <span className={size} style={style}>
+    <span className="relative block shrink-0 [--h:var(--h-m)] md:[--h:var(--h-d)]" style={box}>
+     <span className="absolute block" style={file}>
       {/* eslint-disable-next-line @next/next/no-img-element -- SVG/PNG logo at its own ratio; next/image adds nothing here */}
       <img
-        src={logo.src}
+        src={src}
         alt=""
         width={logo.width}
         height={logo.height}
@@ -109,8 +133,8 @@ function PartnerLogo({ logo, mode }: { logo: DeveloperLogo; mode: "tinted" | "or
           aria-hidden
           className="absolute inset-0 bg-taupe transition-opacity duration-500 ease-luxe group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
           style={{
-            maskImage: `url("${logo.src}")`,
-            WebkitMaskImage: `url("${logo.src}")`,
+            maskImage: `url("${src}")`,
+            WebkitMaskImage: `url("${src}")`,
             maskSize: "contain",
             WebkitMaskSize: "contain",
             maskRepeat: "no-repeat",
@@ -120,6 +144,7 @@ function PartnerLogo({ logo, mode }: { logo: DeveloperLogo; mode: "tinted" | "or
           }}
         />
       )}
+     </span>
     </span>
   );
 }

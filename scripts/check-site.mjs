@@ -54,7 +54,7 @@ function extract(html) {
     const url = href.replace(/&amp;/g, "&");
     if (url.startsWith("/") && !url.startsWith("//")) pages.add(url.split("#")[0] || "/");
   }
-  for (const [, src] of html.matchAll(/\s(?:src|href)="(\/(?:brand|sample|projects|images)\/[^"?#]+)"/g)) assets.add(src);
+  for (const [, src] of html.matchAll(/\s(?:src|href)="(\/(?:brand|sample|projects|areas|partners|images)\/[^"?#]+)"/g)) assets.add(src);
   return { pages, assets };
 }
 

@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { Property } from "@/lib/types";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
-import { formatPrice, formatSqft, placeLine } from "@/lib/format";
+import { formatPrice, formatSqft, placeLine, possessionYear } from "@/lib/format";
 import { ArrowIcon } from "@/components/ui/Button";
-import { coverOf } from "@/content/properties";
+import { cardCoverOf } from "@/content/properties";
 import { ProjectCover } from "./ProjectArt";
 
 /** Configuration · sq.ft, skipping what isn't known. */
@@ -21,14 +21,14 @@ function specs(p: Property): string {
 export function PropertyCard({ property: p, sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" }: { property: Property; sizes?: string }) {
   const developer = developerBySlug(p.developer);
   const area = areaBySlug(p.area);
-  const photo = !!coverOf(p);
+  const photo = !!cardCoverOf(p);
   return (
     <Link
       href={`/properties/${p.slug}`}
       className="group flex h-full flex-col rounded-sm bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-linen"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-sm">
-        <ProjectCover property={p} sizes={sizes} zoom />
+        <ProjectCover property={p} sizes={sizes} zoom card />
         <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3 md:inset-x-5 md:top-5">
           <span className="shrink-0 rounded-sm bg-linen px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">{p.type}</span>
           {p.status && !photo && (
@@ -57,7 +57,7 @@ export function PropertyCard({ property: p, sizes = "(min-width: 1024px) 33vw, (
             {/* Without a photo there's no price strip, so the price leads here. */}
             {!photo && <p className="font-display text-xl leading-tight text-olive">{formatPrice(p.priceMin, p.priceMax)}</p>}
             {p.possession ? (
-              <p className={`text-taupe ${photo ? "text-sm" : "mt-1 text-xs"}`}>Possession {p.possession}</p>
+              <p className={`text-taupe ${photo ? "text-sm" : "mt-1 text-xs"}`}>Possession {possessionYear(p.possession)}</p>
             ) : (
               photo && p.status && <p className="text-sm text-taupe">{p.status}</p>
             )}

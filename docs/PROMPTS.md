@@ -12,7 +12,8 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | 3 Pages + Properties | Done, pushed (5aec5e7) |
 | 4 Enquiries | Done, pushed (fc24184; launch gate b9c97f9) |
 | Launch readiness | Done, merged (PR #4, 6e2e471) (real projects, branded project cards, no placeholders, legal drafts, sitemap/robots/OG/JSON-LD, Lighthouse) |
-| Search & partners | In review: PR "Search & partners" (lib/search + tests, homepage search with suggestions, /properties search/chips/sorts, quick search, logo-ready partner strip, GA4 search events) |
+| Search & partners | Done, merged (PR #5, c979007) (lib/search + tests, homepage search with suggestions, /properties search/chips/sorts, quick search, logo-ready partner strip, GA4 search events) |
+| Project imagery | In review: PR #6 "Project imagery" (developer renders for 7 projects incl. Godrej Brooklyn Avenue from the official brochure, a card-only image for Prestige Spring Heights, "Artist's impression" labels, 4 official partner logos sized by visual weight, area tiles from Commons photos or captioned project renders, recommended sort, Regal Pavilion data fix, content/credits.ts + /credits, docs/image-review.html). Left: Godrej Epoque (brochure images not marked, disclaimer says AI generated) and Regal Pavilion (no brochure) keep the branded card; Godrej logo |
 | 5 CMS | Not started |
 | 6 Launch checks | Partly done in Launch readiness. Left: client review of legal pages, NEXT_PUBLIC_ALLOW_INDEXING=true + redeploy at launch, apex/www domain fix, go-live checklist |
 
