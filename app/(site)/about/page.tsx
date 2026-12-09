@@ -10,13 +10,17 @@ import { Eyebrow } from "@/components/home/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { settings } from "@/content/settings";
 import { clientFacts } from "@/content/home";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { founderPerson } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata(PAGES.about);
 
 /** About: founder story, partner developers, values, process, then a CTA band. Reuses the homepage sections without their numbers. */
 export default function AboutPage() {
+  const person = founderPerson();
   return (
     <>
+      {person && <JsonLd data={person} />}
       <PageHeader
         eyebrow="About Dhaarvi"
         title={["Building trust,", "creating landmarks."]}

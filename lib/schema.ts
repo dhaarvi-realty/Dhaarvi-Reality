@@ -1,6 +1,7 @@
-import type { Graph, RealEstateAgent, WithContext } from "schema-dts";
+import type { Graph, Person, RealEstateAgent, WithContext } from "schema-dts";
 import type { Property } from "./types";
 import { settings } from "@/content/settings";
+import { founder } from "@/content/home";
 import { areas, areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 import { SITE_URL } from "./site";
@@ -9,8 +10,8 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const telephone = settings.phone.replace(/\s/g, "");
 
 /**
- * Home only: the business. Name, logo, url, telephone and the five areas we
- * cover. No address, ratings or reviews; sameAs only once socials are set in
+ * Home only: the business. Name, logo, url, telephone, the five areas we
+ * cover and the founder (name, title, About link). No address, ratings or reviews; sameAs only once socials are set in
  * content/settings.ts. Typed with schema-dts so only real schema.org
  * properties compile; lib/seo.test.ts parses it as JSON-LD.
  */
@@ -28,6 +29,27 @@ export function realEstateAgent(): WithContext<RealEstateAgent> {
     ...(settings.email ? { email: settings.email } : {}),
     areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, ${a.city}` })),
     ...(settings.socials.length ? { sameAs: settings.socials.map((s) => s.url) } : {}),
+    ...(founder ? { founder: { "@type": "Person", name: founder.name, jobTitle: founder.role, url: ABOUT_URL } } : {}),
+  };
+}
+
+const ABOUT_URL = `${SITE_URL}/about`;
+
+/**
+ * /about: the founder. Name, title, the About page, his portrait and the
+ * business he works for; nothing else (no claims). Null without a founder.
+ */
+export function founderPerson(): WithContext<Person> | null {
+  if (!founder) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${ABOUT_URL}#founder`,
+    name: founder.name,
+    jobTitle: founder.role,
+    url: ABOUT_URL,
+    ...(founder.photo ? { image: `${SITE_URL}${founder.photo.src}` } : {}),
+    worksFor: { "@type": "RealEstateAgent", "@id": ORG_ID, name: "Dhaarvi Realty", url: SITE_URL },
   };
 }
 

@@ -3,7 +3,7 @@ import type { Property } from "./types";
 import { SITE_URL } from "./site";
 import { placeLine } from "./format";
 import { settings } from "@/content/settings";
-import { hero } from "@/content/home";
+import { clientFacts, hero } from "@/content/home";
 import { areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 
@@ -58,8 +58,7 @@ export const PAGES = {
   about: {
     path: "/about",
     title: "About",
-    description:
-      "Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects.",
+    description: `About Dhaarvi Realty, Hyderabad: ${clientFacts.yearsExperience} years and ${clientFacts.clientDeals} client deals as a sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa homes.`,
     priority: 0.6,
     changeFrequency: "monthly",
   },

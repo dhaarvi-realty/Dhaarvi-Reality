@@ -10,7 +10,7 @@ import sitemap from "@/app/sitemap";
 import { robotsRules } from "@/app/robots";
 import { jsonLdText } from "@/components/seo/JsonLd";
 import { SITE_URL } from "./site";
-import { realEstateAgent, residence } from "./schema";
+import { founderPerson, realEstateAgent, residence } from "./schema";
 import {
   LAUNCHING,
   NOT_FOUND,
@@ -161,6 +161,10 @@ describe("titles and descriptions", () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
+  it("About: Dhaarvi Realty, Hyderabad, 5+ years and 80+ client deals", () => {
+    expect(PAGES.about.description).toMatch(/Dhaarvi Realty.*Hyderabad.*5\+ years.*80\+ client deals/);
+  });
+
   it("Home: brand, Hyderabad and what we do", () => {
     expect(PAGES.home.title).toMatch(/^Dhaarvi Realty .*apartments and villas.*Hyderabad/i);
   });
@@ -201,6 +205,25 @@ describe("JSON-LD", () => {
     const served = (agent[S("areaServed")] as { [k: string]: { "@value": string }[] }[]).map((a) => a[S("name")][0]["@value"]);
     expect(served).toEqual(areas.map((a) => `${a.name}, ${a.city}`));
     expect(served).toHaveLength(5);
+  });
+
+  it("Home names the founder: name, title and the About page only", async () => {
+    const [agent] = await parse(realEstateAgent());
+    const [person] = agent[S("founder")] as Node[];
+    expect(person["@type"]).toEqual([S("Person")]);
+    expect(person[S("name")]).toEqual([{ "@value": "Sureddy Santosh Reddy" }]);
+    expect(person[S("jobTitle")]).toEqual([{ "@value": "Founder & Director" }]);
+    expect(person[S("url")]).toEqual([{ "@value": "https://dhaarvirealty.in/about" }]);
+    expect(Object.keys(person).sort()).toEqual(["@type", S("jobTitle"), S("name"), S("url")].sort());
+  });
+
+  it("/about Person parses with worksFor the organization and the portrait", async () => {
+    const [person] = await parse(founderPerson()!);
+    expect(person["@type"]).toEqual([S("Person")]);
+    expect(person[S("image")]).toEqual([{ "@value": "https://dhaarvirealty.in/brand/founder.webp" }]);
+    const [org] = person[S("worksFor")] as Node[];
+    expect(org["@id"]).toBe("https://dhaarvirealty.in/#organization");
+    expect(Object.keys(person).sort()).toEqual(["@id", "@type", S("image"), S("jobTitle"), S("name"), S("url"), S("worksFor")].sort());
   });
 
   it.each(properties.map((p) => [p.slug, p] as const))("%s: Residence and BreadcrumbList parse", async (_, p) => {

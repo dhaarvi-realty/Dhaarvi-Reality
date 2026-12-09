@@ -54,14 +54,15 @@ const FOUNDER_SHORT_NAME = "Santosh";
 export const showFounderOnHome = true;
 
 /**
- * CLIENT REVIEW: founder story draft, built only from facts the client gave
- * (5+ years, 80+ client deals, the five developers, the five areas, one point
- * of contact). Confirm the wording before launch.
+ * CLIENT REVIEW: founder story (wording supplied 10 Dec 2026), from the
+ * client's facts only: 5+ years, 80+ client deals, the five developers, the
+ * five areas. Remove this marker once the client approves the story and the
+ * portrait (version b or c, docs/founder-photo-review.html).
  */
-const founderStory = (name: string) => [
-  `${name} leads Dhaarvi Realty, a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals.`,
-  "We work with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions, across Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.",
-  "Every buyer has one point of contact, from the first call to the keys.",
+const founderStory = (shortName: string) => [
+  `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
+  `His work centres on the neighbourhoods where Hyderabad is growing fastest: Kokapet, Kollur, Rajendra Nagar, Mamidipally and Kukatpally. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with one person to call.`,
+  `For ${shortName}, every deal rests on the same thing: honest advice, so that clients come back and refer their families and friends.`,
 ];
 
 /** Portrait: public/brand/founder.webp (640 × 800, the client's photo in the espresso/linen duotone; docs/founder-photo-review.html). */
@@ -73,7 +74,7 @@ export const founder: (TeamMember & { story: string[]; shortName: string }) | nu
         role: FOUNDER_TITLE,
         photo: { src: "/brand/founder.webp", alt: `${FOUNDER_NAME}, ${FOUNDER_TITLE}, Dhaarvi Realty` },
         bio: "",
-        story: founderStory(FOUNDER_NAME),
+        story: founderStory(FOUNDER_SHORT_NAME),
       }
     : null;
 
