@@ -213,10 +213,10 @@ html[data-intro] [data-hero] .enter-line {
 /* ---------- Hero slideshow (components/home/Hero.tsx) ----------
    The active slide fades in (1.0s, ease-in-out) over the one before it,
    which stays opaque underneath, so there is never a dip to olive. Every
-   slide zooms 1 → 1.08 over 5.5s (its 4.5s turn + the next slide's 1.0s
+   slide zooms 1 → 1.08 over 5s (its 4s turn + the next slide's 1.0s
    fade): the outgoing slide keeps zooming while the next one, already
    zooming, fades in over it, so the motion never stops. The first slide
-   zooms from first paint. The progress segment's fill (4.5s) is the slide
+   zooms from first paint. The progress segment's fill (4s) is the slide
    timer; [data-paused] holds it and the zoom. Reduced motion: no zoom, no
    timer, 0.2s swap. */
 .hero-slide {
@@ -238,10 +238,10 @@ html[data-intro] [data-hero] .enter-line {
 .hero-slide[data-state="start"] .hero-kb,
 .hero-slide[data-state="on"] .hero-kb,
 .hero-slide[data-state="prev"] .hero-kb {
-  animation: hero-zoom 5.5s linear both;
+  animation: hero-zoom 5s linear both;
 }
 .hero-fill.is-running {
-  animation: hero-progress 4.5s linear both;
+  animation: hero-progress 4s linear both;
 }
 .hero-show[data-paused] .hero-kb,
 .hero-show[data-paused] .hero-fill {

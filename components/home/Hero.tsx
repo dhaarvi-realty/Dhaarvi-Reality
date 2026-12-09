@@ -11,8 +11,8 @@ import { KIND_LABEL } from "./Photo";
 import { Eyebrow } from "./SectionHeading";
 
 const TAGLINE = "BUILDING TRUST • CREATING LANDMARKS";
-/** Seconds each slide shows; the crossfade (1.0s) and Ken Burns zoom (5.5s) are in globals.css (.hero-show). */
-const SLIDE_SECONDS = 4.5;
+/** Seconds each slide shows; the crossfade (1.0s) and Ken Burns zoom (5s) are in globals.css (.hero-show). */
+const SLIDE_SECONDS = 4;
 /**
  * Layout: on landscape desktops (lg+) the slides fill the right 70% of the
  * hero, so the buildings sit clear of the copy on the left. Elsewhere
