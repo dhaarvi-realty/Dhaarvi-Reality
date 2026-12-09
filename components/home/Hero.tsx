@@ -11,8 +11,8 @@ import { KIND_LABEL } from "./Photo";
 import { Eyebrow } from "./SectionHeading";
 
 const TAGLINE = "BUILDING TRUST • CREATING LANDMARKS";
-/** Seconds each slide shows; the crossfade (1.2s) and Ken Burns zoom are in globals.css (.hero-show). */
-const SLIDE_SECONDS = 6;
+/** Seconds each slide shows; the crossfade (1.0s) and Ken Burns zoom (5.5s) are in globals.css (.hero-show). */
+const SLIDE_SECONDS = 4.5;
 /**
  * Layout: on landscape desktops (lg+) the slides fill the right 70% of the
  * hero, so the buildings sit clear of the copy on the left. Elsewhere
@@ -56,11 +56,19 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
   const count = slides.length;
 
   const [active, setActive] = useState(0);
+  // goTo can run from an image's decode promise, after later renders: read the live index.
+  const activeRef = useRef(0);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
   const [prev, setPrev] = useState<number | null>(null);
   /** Turns taken so far: restarts the active progress line. */
   const [turn, setTurn] = useState(0);
-  /** Highest slide index whose image may load (the next one is fetched ahead). */
-  const [reach, setReach] = useState(0);
+  /** Slides whose image may load: the first, then each next one fetched ahead. */
+  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const mount = (...indexes: number[]) =>
+    setMounted((m) => (indexes.every((i) => m.has(i)) ? m : new Set([...m, ...indexes])));
+  /** Slides whose image has loaded and decoded: only these are ever shown. */
   const loaded = useRef<Set<number>>(new Set());
   const waiting = useRef<number | null>(null);
 
@@ -71,31 +79,23 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
   const autoplay = !reduce && count > 1;
   const paused = !autoplay || userPaused || hovered || focused || hidden;
 
+  /** Show a slide now if its image is ready; otherwise fetch it and show it once decoded (never a blank fade). */
   const goTo = (index: number) => {
+    const current = activeRef.current;
     const next = (index + count) % count;
-    if (next === active) return;
+    if (next === current) return;
+    if (!loaded.current.has(next)) {
+      waiting.current = next;
+      mount(next);
+      return;
+    }
     waiting.current = null;
-    setPrev(active);
+    activeRef.current = next;
+    setPrev(current);
     setActive(next);
-    setReach((r) => Math.max(r, next, Math.min(next + 1, count - 1)));
+    mount((next + 1) % count); // fetch the one after while this one shows
     setTurn((t) => t + 1);
   };
-
-  // Fetch slide 2 only after the page has loaded (slide 1 is the LCP image).
-  useEffect(() => {
-    if (count < 2) return;
-    let idle = 0;
-    const start = () => {
-      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-      idle = ric(() => setReach((r) => Math.max(r, 1))) as number;
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      (window.cancelIdleCallback ?? window.clearTimeout)(idle);
-    };
-  }, [count]);
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.visibilityState === "hidden");
@@ -103,21 +103,19 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  /** The active progress line finished: move on once the next image is there. */
-  const advance = () => {
-    const next = (active + 1) % count;
-    if (loaded.current.has(next)) goTo(next);
-    else {
-      waiting.current = next;
-      setReach((r) => Math.max(r, next));
-    }
-  };
-  const onImageLoad = (i: number) => {
-    loaded.current.add(i);
-    if (waiting.current === i) {
-      waiting.current = null;
-      goTo(i);
-    }
+  /** The active progress segment finished: move on (goTo waits for the image if needed). */
+  const advance = () => goTo(activeRef.current + 1);
+  const onImageLoad = (i: number, img: HTMLImageElement) => {
+    // Decoded before it can be shown, so the crossfade never reveals a blank frame.
+    img
+      .decode()
+      .catch(() => {})
+      .then(() => {
+        loaded.current.add(i);
+        // Slide 1 is the LCP image: the next slide is fetched only once it has loaded.
+        if (i === 0 && count > 1) mount(1);
+        if (waiting.current === i) goTo(i);
+      });
   };
 
   const controls = useRef<HTMLDivElement>(null);
@@ -151,7 +149,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
       <div className="absolute inset-x-0 top-0 -z-20 h-[62svh] min-h-[22rem] overflow-hidden landscape:lg:bottom-0 landscape:lg:left-[30%] landscape:lg:h-auto">
         <motion.div className="absolute inset-0" style={{ y: imageY }}>
           {slides.map((s, i) => {
-            if (i > reach && i !== active) return null;
+            if (!mounted.has(i) && i !== active) return null;
             // "start": the first slide on load is the LCP image, so it paints at once (no fade).
             const state = i === active ? (turn === 0 ? "start" : "on") : i === prev ? "prev" : "off";
             return (
@@ -173,7 +171,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                     preload={i === 0}
                     fetchPriority={i === 0 ? "high" : "low"}
                     loading={i === 0 ? undefined : "eager"}
-                    onLoad={() => onImageLoad(i)}
+                    onLoad={(e) => onImageLoad(i, e.currentTarget)}
                     style={{ "--fp": s.focus.portrait, "--fl": s.focus.landscape } as CSSProperties}
                     className="object-cover [object-position:var(--fp)] landscape:[object-position:var(--fl)]"
                   />
@@ -277,8 +275,14 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                     aria-label={`Show slide ${i + 1} of ${count}: ${s.name}`}
                     aria-current={i === active ? "true" : undefined}
                     onClick={() => goTo(i)}
-                    className="group flex h-8 flex-1 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none md:w-12 md:flex-none"
+                    className={`group flex h-8 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none ${
+                      reduce ? "w-6 justify-center" : "flex-1 md:w-12 md:flex-none"
+                    }`}
                   >
+                    {reduce ? (
+                      // Reduced motion: no timer, so plain dots.
+                      <span className={`block size-2 rounded-full ${i === active ? "bg-champagne" : "bg-champagne/40 group-hover:bg-champagne/70"}`} />
+                    ) : (
                     <span className="relative block h-0.5 w-full overflow-hidden bg-champagne/30 group-hover:bg-champagne/60">
                       <span
                         key={i === active ? turn : undefined}
@@ -289,6 +293,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                         onAnimationEnd={i === active ? advance : undefined}
                       />
                     </span>
+                    )}
                   </button>
                 ))}
               </div>

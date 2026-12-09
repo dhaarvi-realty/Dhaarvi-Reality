@@ -145,7 +145,7 @@ export function MobileMenu({
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-sm text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
               >
-                <WhatsAppIcon className="h-4 w-4 text-champagne" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Chat on WhatsApp
               </a>
             </div>
