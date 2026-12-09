@@ -13,11 +13,25 @@ export type PropertyStatus = "Under construction" | "New launch" | "Available" |
 /** A RERA registration. `label` tells several apart, e.g. "Apartments" and "Villas". */
 export type Rera = { number: string; label?: string };
 
+/** An official developer logo in public/partners/ (see docs/CONTENT.md). */
+export type DeveloperLogo = {
+  /** e.g. "/partners/prestige-group.svg" */
+  src: string;
+  /** Intrinsic size of the file, in px (or the SVG viewBox). Sets the aspect ratio. */
+  width: number;
+  height: number;
+};
+
 export type Developer = {
   slug: string;
   name: string;
   /** Only with the developer's permission. Until then the name is set as a text wordmark. */
-  logo?: ImageRef;
+  logo?: DeveloperLogo;
+  /**
+   * "tinted" (default): shown in a muted taupe until hover/focus, then full colour.
+   * "original": always full colour (for marks that must not be recoloured).
+   */
+  logoMode?: "tinted" | "original";
   story?: string;
 };
 
@@ -96,6 +110,8 @@ export type Stat = { value: string; label: string };
 
 /** /properties filters, as they appear in the URL (SPEC 3). All values are strings. */
 export type PropertyFilters = {
+  /** Free text: project, developer, area, locality, type or BHK (lib/search.ts). */
+  q?: string;
   type?: string;
   area?: string;
   developer?: string;
