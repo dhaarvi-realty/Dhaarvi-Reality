@@ -147,7 +147,6 @@ const unsplash = (file: string, id: string, photographer: string, usedFor: strin
 });
 
 export const atmosphereCredits: Credit[] = [
-  unsplash("/sample/hero-tower.webp", "3fvIzn3I9jY", "Simone Hutsch", "Hero"),
   unsplash("/sample/type-apartments.webp", "4KRJEfaqY-A", "Eduardo Alvarado", "Apartments card"),
   unsplash("/sample/type-villas.webp", "ylyn5r4vxcA", "Alejandra Cifre González", "Villas card"),
   unsplash("/sample/enquiry-interior.webp", "CCQi3pV95k0", "Clay Banks", "Enquiry card"),

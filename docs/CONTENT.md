@@ -73,10 +73,13 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 
 ## Homepage and About copy: `content/home.ts`
 
-- `founder`: set name, role, portrait (`photo`) and story to show the founder spread. Until then the factual `story` is shown.
-- `stats`: real numbers only. The block hides while empty.
+- `clientFacts`: the client's own figures (5+ years of experience, 80+ successful client deals). They feed the stats row, the hero stat line, the About intro and the story. Never add "best" or "No.1" claims.
+- `FOUNDER_NAME` / `FOUNDER_TITLE` / `FOUNDER_SHORT_NAME`: exactly as the client wants them shown. With both name and title set, About shows the founder block (portrait `public/brand/founder.webp`, name, title, founder story marked CLIENT REVIEW) and Contact shows a round portrait with "Talk to <short name> directly". Clear the name to hide all of it.
+- `showFounderOnHome`: the quiet "Founded by … · Founder & Director" link under the Home story. Set `false` to hide it.
+- `story`: the brand-led company story on Home. Facts only.
+- `stats`: real numbers only. Years and deals come from `clientFacts`; projects and developers are counted from `content/properties.ts`. The block hides while empty.
 - `whyDhaarvi.quote`: a real line from the founder.
-- `heroFocus`: where the homepage hero crops each project cover (CSS object-position), `portrait` for phones and upright tablets and `landscape` for desktops. Add one when a new cover enters the hero and the building drifts out of frame; omitted means centre. The hero's slides, area leads and stat line ("10 projects · 5 developers · 5 Hyderabad locations") are computed from the data in `lib/hero.ts`, so they need no editing.
+- `heroFocus`: where the homepage hero crops each project cover (CSS object-position), `portrait` for phones and upright tablets and `landscape` for desktops. Add one when a new cover enters the hero and the building drifts out of frame; omitted means centre. The hero's slides and stat line ("5+ years · 80+ client deals · 10 projects · 5 developers") are computed from the data in `lib/hero.ts`, so they need no editing.
 
 ## Testimonials: `content/testimonials.ts`
 

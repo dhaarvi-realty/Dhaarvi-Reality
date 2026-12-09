@@ -1,14 +1,14 @@
 import { areas } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
-import { heroFocus } from "@/content/home";
+import { clientFacts, developerCount, heroFocus, projectCount } from "@/content/home";
 import { imageSizes } from "@/content/image-sizes";
 import { coverOf, properties } from "@/content/properties";
 import type { ImageRef, Property } from "@/lib/types";
 
 // Data for the homepage hero, computed from content/*.ts so it never needs
-// editing by hand: the slides, the area leads and the stat line.
+// editing by hand: the slides and the stat line.
 
-/** A hero slide or arch image: a project's cover plus what the caption says. */
+/** A hero slide: a project's cover plus what the caption says. */
 export type HeroSlide = {
   slug: string;
   name: string;
@@ -43,7 +43,7 @@ function slideOf(p: Property): HeroSlide | undefined {
   };
 }
 
-/** Variant A: projects with a real cover at least HERO_MIN_WIDTH wide, featured first, then by order. */
+/** Hero slides: projects with a real cover at least HERO_MIN_WIDTH wide, featured first, then by order. */
 export const heroSlides: HeroSlide[] = [...properties]
   .sort(byFeaturedThenOrder)
   .filter((p) => (imageSizes[coverOf(p)?.src ?? ""]?.[0] ?? 0) >= HERO_MIN_WIDTH)
@@ -51,21 +51,12 @@ export const heroSlides: HeroSlide[] = [...properties]
   .filter((s): s is HeroSlide => !!s)
   .slice(0, HERO_MAX_SLIDES);
 
-/** Variant B: each area with its project count and lead project (featured first, then order, with a cover). */
-export const heroAreas = areas
-  .map((a) => {
-    const inArea = properties.filter((p) => p.area === a.slug);
-    const lead = [...inArea].sort(byFeaturedThenOrder).map(slideOf).find(Boolean);
-    return { slug: a.slug, name: a.name, count: inArea.length, lead };
-  })
-  .filter((a): a is { slug: string; name: string; count: number; lead: HeroSlide } => a.count > 0 && !!a.lead);
-
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** "10 projects · 5 developers · 5 Hyderabad locations", counted from the data. */
-export const heroStat = [
-  plural(properties.length, "project"),
-  plural(new Set(properties.map((p) => p.developer)).size, "developer"),
-  plural(new Set(properties.map((p) => p.area)).size, "Hyderabad location"),
-].join(" · ");
-
+/** "5+ years · 80+ client deals · 10 projects · 5 developers": client facts plus counts from the data. One item per entry so lines only break between items. */
+export const heroStat: string[] = [
+  `${clientFacts.yearsExperience} years`,
+  `${clientFacts.clientDeals} client deals`,
+  plural(projectCount, "project"),
+  plural(developerCount, "developer"),
+];

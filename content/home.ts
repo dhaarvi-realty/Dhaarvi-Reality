@@ -1,24 +1,25 @@
-import type { ImageRef, Stat, TeamMember } from "@/lib/types";
+import type { Stat, TeamMember } from "@/lib/types";
 import { atmosphere } from "./credits";
+import { properties } from "./properties";
 
 // Homepage and About copy. Facts only from what the client has confirmed:
-// Hyderabad, the five developers and the five areas. Anything not yet supplied
-// (founder, stats, quotes) is left empty and its block hides itself.
+// Hyderabad, the five developers and the five areas, plus `clientFacts`
+// below. Anything not yet supplied (founder, quotes) is left empty and its
+// block hides itself.
 //
 // CLIENT REVIEW: the Why Dhaarvi reasons and Process steps describe the
 // service in plain words. They make no claims or numbers, but the client
 // should confirm they match how Dhaarvi works before launch.
 
-export const hero: { intro: string; image: ImageRef } = {
+export const hero: { intro: string } = {
   intro: "Homes by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa across Hyderabad, with one point of contact from the first call to the keys.",
-  image: atmosphere("hero-tower.webp", "Slender residential tower against a pale evening sky"),
 };
 
 /**
  * Hero focal points per project cover (CSS object-position), so the building
  * stays in frame. `portrait`: phones and tablets held upright, where a tall
  * crop shows under half of a 16:9 image's width. `landscape`: laptops and
- * desktops, where the image fills the right 70% of the hero. Checked in docs/hero-review.html. Omitted = centre.
+ * desktops, where the image fills the right 70% of the hero. Checked in docs/hero-review.html (Visual QA). Omitted = centre.
  */
 export const heroFocus: Record<string, { portrait?: string; landscape?: string }> = {
   "the-prestige-city": { portrait: "50% 50%", landscape: "45% 30%" },
@@ -29,17 +30,66 @@ export const heroFocus: Record<string, { portrait?: string; landscape?: string }
   "sonthalia-ecorise-by-sreenivasa": { portrait: "50% 50%", landscape: "60% 50%" },
 };
 
-/** Founder block (name, portrait, own story). Null until the client supplies it; About then shows `story` only. */
-export const founder: (TeamMember & { story: string[] }) | null = null;
 
-/** Short factual story used while there's no founder block. */
+/**
+ * Numbers supplied by the client (10 Dec 2026). Shown as given; don't round
+ * up or turn them into claims ("best", "No.1", "leading"). Update here only.
+ */
+export const clientFacts = { yearsExperience: "5+", clientDeals: "80+" } as const;
+
+/** Projects on the site and developers behind them, counted from content/properties.ts. */
+export const projectCount = properties.length;
+export const developerCount = new Set(properties.map((p) => p.developer)).size;
+
+/**
+ * Founder, exactly as the client wants the name and title shown. The founder
+ * block (About), the founder line on Home and the Contact portrait appear
+ * once both are filled in. `FOUNDER_SHORT_NAME` is used in "Talk to … directly".
+ */
+const FOUNDER_NAME = "Sureddy Santosh Reddy";
+const FOUNDER_TITLE = "Founder & Director";
+const FOUNDER_SHORT_NAME = "Santosh";
+
+/** Home "Our story" ends with a quiet "Founded by … · Founder & Director" link to /about. Set false to hide it. */
+export const showFounderOnHome = true;
+
+/**
+ * CLIENT REVIEW: founder story draft, built only from facts the client gave
+ * (5+ years, 80+ client deals, the five developers, the five areas, one point
+ * of contact). Confirm the wording before launch.
+ */
+const founderStory = (name: string) => [
+  `${name} leads Dhaarvi Realty, a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals.`,
+  "We work with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions, across Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.",
+  "Every buyer has one point of contact, from the first call to the keys.",
+];
+
+/** Portrait: public/brand/founder.webp (640 × 800, the client's photo in the espresso/linen duotone; docs/founder-photo-review.html). */
+export const founder: (TeamMember & { story: string[]; shortName: string }) | null =
+  FOUNDER_NAME && FOUNDER_TITLE
+    ? {
+        name: FOUNDER_NAME,
+        shortName: FOUNDER_SHORT_NAME,
+        role: FOUNDER_TITLE,
+        photo: { src: "/brand/founder.webp", alt: `${FOUNDER_NAME}, ${FOUNDER_TITLE}, Dhaarvi Realty` },
+        bio: "",
+        story: founderStory(FOUNDER_NAME),
+      }
+    : null;
+
+/** Brand-led company story: Home "Our story" (and About while there's no founder block). */
 export const story: string[] = [
-  "Dhaarvi Realty is a Hyderabad real-estate sales partner working with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.",
+  `Dhaarvi Realty is a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals, working with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
   "We help buyers compare projects in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, and stay with them from the first call to the keys.",
 ];
 
-/** Real numbers only (SPEC 4.5). The stats block hides while this is empty. */
-export const stats: Stat[] = [];
+/** Real numbers only (SPEC 4.5): the client's facts plus counts from the data. Shown on Home and About ("Our story"). */
+export const stats: Stat[] = [
+  { value: clientFacts.yearsExperience, label: "Years of experience" },
+  { value: clientFacts.clientDeals, label: "Successful client deals" },
+  { value: String(projectCount), label: "Projects represented" },
+  { value: String(developerCount), label: "Developer partners" },
+];
 
 export const homeTypes = {
   apartments: atmosphere("type-apartments.webp", "Modern apartment building with timber balconies"),

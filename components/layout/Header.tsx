@@ -28,23 +28,6 @@ export function isHeroRoute(pathname: string) {
 }
 
 /**
- * Dev-only hero comparison (?hero=b on localhost): the linen hero needs the
- * solid header from the top. Production builds drop the body of the effect.
- */
-function useDevLinenHero() {
-  const [linen, setLinen] = useState(false);
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "development") return;
-    const check = () => setLinen(!!document.querySelector("[data-hero-linen]"));
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, []);
-  return linen;
-}
-
-/**
  * Fixed header. Over an olive hero it starts transparent with logo-light;
  * after 40px of scroll (or on pages without a hero) it turns linen with blur
  * and logo-gold.
@@ -52,8 +35,7 @@ function useDevLinenHero() {
 export function Header() {
   const pathname = usePathname();
   const scrolled = useScrolled(40);
-  const linenHero = useDevLinenHero();
-  const solid = !isHeroRoute(pathname) || scrolled || linenHero;
+  const solid = !isHeroRoute(pathname) || scrolled;
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => {

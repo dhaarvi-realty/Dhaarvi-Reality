@@ -5,9 +5,8 @@
  * Fails if dev-only content reached the production build: scans every file
  * in .next/ (source maps included) except the dev server's output (.next/dev)
  * and caches. Dev-only content:
- * - sample testimonials (content/testimonials.sample.ts, loaded by lib/testimonials.ts);
- * - the hero comparison switch and its two variants (?hero=a / ?hero=b,
- *   components/home/hero/), loaded by app/(site)/page.tsx in dev only.
+ * - sample testimonials (content/testimonials.sample.ts, loaded by lib/testimonials.ts).
+ * Add a marker string here for any future dev-only preview or sample.
  *
  * Usage: node scripts/check-content.mjs
  */
@@ -20,10 +19,6 @@ const SKIP = new Set([join(ROOT, "dev"), join(ROOT, "cache")]);
 const FORBIDDEN = [
   "Sample testimonial",
   "Sample Buyer",
-  // Hero variants (HeroShowcase.tsx, HeroArch.tsx): remove once one is chosen.
-  "data-hero-variant",
-  "Choose a slide",
-  "hero-arch-caption",
 ];
 const TEXT = /\.(js|mjs|cjs|json|html|rsc|txt|map|css|body|meta|segment)$/i;
 

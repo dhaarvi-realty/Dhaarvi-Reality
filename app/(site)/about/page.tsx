@@ -8,6 +8,7 @@ import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { settings } from "@/content/settings";
+import { clientFacts } from "@/content/home";
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,9 +23,9 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About Dhaarvi"
         title={["Building trust,", "creating landmarks."]}
-        intro="Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects."
+        intro={`Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects, with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals.`}
       />
-      <IntroFounder numbered={false} aboutLink={false} />
+      <IntroFounder numbered={false} aboutLink={false} founderBlock />
       <Partners />
       <WhyDhaarvi numbered={false} />
       <Process numbered={false} />
