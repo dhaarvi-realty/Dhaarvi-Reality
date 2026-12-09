@@ -197,6 +197,7 @@ export function EnquiryForm({
       onSubmit={onSubmit}
       onFocusCapture={() => void loadValidator()}
       aria-label="Enquiry"
+      data-enquiry-form
       aria-busy={busy}
       data-track-area="enquiry-form"
       data-property={about?.name}

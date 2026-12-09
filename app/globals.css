@@ -38,6 +38,7 @@
   --color-gold-rich: var(--gold-rich);
   --color-gold-light: var(--gold-light);
   --color-champagne: var(--champagne);
+  --color-whatsapp: var(--whatsapp);
 
   /* Tagline */
   --color-tagline-light: var(--tagline-on-light);
@@ -209,12 +210,15 @@ html[data-intro] [data-hero] .enter-line {
   }
 }
 
-/* ---------- Hero slideshow (HeroShowcase) ----------
-   The active slide fades in (1.2s, ease-luxe) over the one before it, which
-   stays opaque underneath so there is no dip to olive mid-crossfade. Both
-   keep their slow zoom (1 → 1.08 over the slide's 6s + 1.2s fade). The
-   progress line's fill animation is the slide timer; [data-paused] holds it
-   and the zoom. Reduced motion: no zoom, no timer, 0.2s swap. */
+/* ---------- Hero slideshow (components/home/Hero.tsx) ----------
+   The active slide fades in (1.0s, ease-in-out) over the one before it,
+   which stays opaque underneath, so there is never a dip to olive. Every
+   slide zooms 1 → 1.08 over 5s (its 4s turn + the next slide's 1.0s
+   fade): the outgoing slide keeps zooming while the next one, already
+   zooming, fades in over it, so the motion never stops. The first slide
+   zooms from first paint. The progress segment's fill (4s) is the slide
+   timer; [data-paused] holds it and the zoom. Reduced motion: no zoom, no
+   timer, 0.2s swap. */
 .hero-slide {
   opacity: 0;
   z-index: 0;
@@ -229,15 +233,15 @@ html[data-intro] [data-hero] .enter-line {
   z-index: 2;
 }
 .hero-slide[data-state="on"] {
-  animation: hero-fade 1.2s var(--ease-luxe) both;
+  animation: hero-fade 1s ease-in-out both;
 }
 .hero-slide[data-state="start"] .hero-kb,
 .hero-slide[data-state="on"] .hero-kb,
 .hero-slide[data-state="prev"] .hero-kb {
-  animation: hero-zoom 7.2s linear both;
+  animation: hero-zoom 5s linear both;
 }
 .hero-fill.is-running {
-  animation: hero-progress 6s linear both;
+  animation: hero-progress 4s linear both;
 }
 .hero-show[data-paused] .hero-kb,
 .hero-show[data-paused] .hero-fill {
