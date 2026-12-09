@@ -80,6 +80,7 @@ export const properties: Property[] = [
     areaSqft: { min: 1169, max: 3013 },
     possession: "2031",
     status: "Under construction",
+    featured: true,
     images: [
       render("prestige-golden-grove/1.webp", "Prestige Golden Grove towers at dusk"),
       render("prestige-golden-grove/2.webp", "Clubhouse, pools and courts from above at Prestige Golden Grove"),
@@ -104,7 +105,6 @@ export const properties: Property[] = [
     possession: "July 2030",
     status: "Under construction",
     rera: [{ number: "P02400009910" }],
-    featured: true,
     order: 4,
     overview: "2, 3 and 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar. Under construction, with possession in July 2030.",
   }),
@@ -122,12 +122,12 @@ export const properties: Property[] = [
     rera: [{ number: "P02400011291" }],
     // From the official brochure, which marks its images "AI generated image used for
     // representational purposes only" (page 1): shown as "Representational image".
+    // Cover: the only image showing the building (clubhouse with the tower behind).
+    // No dining or people-led scenes (rooftop terrace, staircase) are used.
     images: [
-      representational("godrej-epoque/1.webp", "Rooftop terrace with dining tables at sunset"),
-      representational("godrej-epoque/2.webp", "Glass-fronted clubhouse beside the residential towers at dusk"),
+      representational("godrej-epoque/2.webp", "Glass-fronted clubhouse beside the Godrej Epoque tower at dusk"),
       representational("godrej-epoque/3.webp", "Arrival driveway at the tower entrance, lit at dusk"),
       representational("godrej-epoque/4.webp", "Children's play area with the towers behind"),
-      representational("godrej-epoque/5.webp", "Clubhouse lobby with a curved staircase beside the pool"),
     ],
     order: 5,
     overview: "3, 3.5 and 4 BHK apartments by Godrej Properties in Neopolis, Kokapet. A new launch.",
@@ -244,8 +244,12 @@ export const properties: Property[] = [
   }),
 ];
 
+/**
+ * Homepage Featured rows: `featured` projects that have a real cover image
+ * (a project on the branded card or a card-only image is skipped automatically).
+ */
 export const featuredProperties = properties
-  .filter((p) => p.featured)
+  .filter((p) => p.featured && !!p.images?.[0])
   .sort((a, b) => a.order - b.order)
   .slice(0, 4);
 

@@ -115,8 +115,8 @@ export const projectCredits: Credit[] = [
   dev("/projects/godrej-brooklyn-avenue/4.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(18)),
   dev("/projects/godrej-brooklyn-avenue/5.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(28)),
 
-  ...[26, 16, 14, 25, 17].map((page, i) =>
-    dev(`/projects/godrej-epoque/${i + 1}.webp`, GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure — marked AI-generated/representational by the developer", GEP(page)),
+  ...([[2, 16], [3, 14], [4, 25]] as const).map(([file, page]) =>
+    dev(`/projects/godrej-epoque/${file}.webp`, GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure — marked AI-generated/representational by the developer", GEP(page)),
   ),
 ];
 

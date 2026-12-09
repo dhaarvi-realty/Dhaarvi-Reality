@@ -15,8 +15,9 @@ export function Photo({
   className = "",
   zoom = false,
   preload = false,
-  position = "center",
+  position,
   labelClass = "right-3 bottom-3",
+  label = true,
 }: {
   image: ImageRef;
   sizes: string;
@@ -25,6 +26,8 @@ export function Photo({
   preload?: boolean;
   position?: string;
   labelClass?: string;
+  /** False when the parent shows the image kind itself (listing cards). */
+  label?: boolean;
 }) {
   return (
     <>
@@ -36,14 +39,14 @@ export function Photo({
         preload={preload}
         fetchPriority={preload ? "high" : undefined}
         data-sample={image.sample ? "true" : undefined}
-        style={{ objectPosition: position }}
+        style={{ objectPosition: position ?? image.position ?? "center" }}
         className={`object-cover ${
           zoom
             ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             : ""
         } ${className}`}
       />
-      {image.imageKind && <ImageKindLabel kind={image.imageKind} className={`absolute ${labelClass}`} />}
+      {label && image.imageKind && <ImageKindLabel kind={image.imageKind} className={`absolute ${labelClass}`} />}
     </>
   );
 }
@@ -52,7 +55,7 @@ export function Photo({
  * Subtle but readable. "photo": linen on olive/80, above 4.5:1 over any
  * image. "dark": for olive surfaces (the lightbox), a champagne hairline.
  */
-const KIND_LABEL: Record<ImageKind, ReactNode> = {
+export const KIND_LABEL: Record<ImageKind, ReactNode> = {
   render: <>Artist&rsquo;s impression</>,
   representational: "Representational image",
 };

@@ -43,7 +43,8 @@ function Row({ property, index }: { property: Property; index: number }) {
               align={flip ? "end" : "start"}
               // The info card covers the photo's lower edge on mobile and one
               // lower corner on desktop, so the label sits clear of it.
-              labelClass={`top-3 right-3 lg:top-auto lg:bottom-3 ${flip ? "" : "lg:right-auto lg:left-3"}`}
+              // Top-left on mobile: these covers keep sky there, and top-right sat on tower tops.
+              labelClass={`top-3 left-3 lg:top-auto lg:bottom-3 ${flip ? "lg:left-auto lg:right-3" : ""}`}
             />
           </Unmask>
         </Link>
