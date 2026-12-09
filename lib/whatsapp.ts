@@ -16,5 +16,5 @@ export function telHref(): string | undefined {
 }
 
 export function mailHref(): string | undefined {
-  return settings.email.includes("@") ? `mailto:${settings.email}` : undefined;
+  return settings.email?.includes("@") ? `mailto:${settings.email}` : undefined;
 }

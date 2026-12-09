@@ -27,6 +27,7 @@ export function Photo({
       fill
       sizes={sizes}
       preload={preload}
+      fetchPriority={preload ? "high" : undefined}
       data-sample={image.sample ? "true" : undefined}
       style={{ objectPosition: position }}
       className={`object-cover ${

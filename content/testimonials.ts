@@ -1,12 +1,13 @@
 import type { Testimonial } from "@/lib/types";
 
-// PLACEHOLDER testimonials for layout review only. Real quotes need the
-// client's permission (SPEC 8). Never write invented quotes here.
-export const testimonials: Testimonial[] = Array.from({ length: 6 }, (_, i) => ({
-  name: `[PLACEHOLDER] Client ${i + 1}`,
-  place: "[PLACEHOLDER] City",
-  quote:
-    i % 2 === 0
-      ? "[PLACEHOLDER] Testimonial quote. A couple of sentences in the client's own words about how Dhaarvi helped."
-      : "[PLACEHOLDER] Short testimonial quote.",
-}));
+// Real buyers only, in their own words, with written consent (consent: true).
+// The homepage section stays hidden until there are at least
+// MIN_TESTIMONIALS entries. Never write or paraphrase a quote here.
+export const MIN_TESTIMONIALS = 3;
+
+export const testimonials: Testimonial[] = [];
+
+/** Real, consented quotes that will be shown. */
+export const publishedTestimonials = testimonials.filter((t) => t.consent === true);
+/** Whether the homepage section renders (also shifts the next section's number). */
+export const showTestimonials = publishedTestimonials.length >= MIN_TESTIMONIALS;

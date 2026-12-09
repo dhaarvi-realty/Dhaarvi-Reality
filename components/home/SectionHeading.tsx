@@ -3,7 +3,11 @@ import { FadeUp, LineReveal } from "@/components/motion";
 
 export type Tone = "linen" | "sand" | "olive";
 
-/** Oversized section number: visible but quiet on every surface. */
+/**
+ * Oversized section number: visible but quiet on every surface. Decorative,
+ * so it's drawn with CSS content (not a text node) and stays out of contrast
+ * checks and the accessibility tree.
+ */
 const numberTone: Record<Tone, string> = {
   linen: "text-sand",
   sand: "text-linen",
@@ -54,10 +58,9 @@ export function SectionHeading({
       {number && (
         <span
           aria-hidden
-          className={`pointer-events-none absolute top-0 -left-1 font-display text-[clamp(6.5rem,13vw,11rem)] leading-[0.8] font-normal select-none ${numberTone[tone]}`}
-        >
-          {number}
-        </span>
+          data-number={number}
+          className={`pointer-events-none absolute top-0 -left-1 font-display text-[clamp(6.5rem,13vw,11rem)] leading-[0.8] font-normal select-none ${numberTone[tone]} before:content-[attr(data-number)]`}
+        />
       )}
       <div className="relative">
         <FadeUp>

@@ -1,5 +1,6 @@
 import { enquiryImage } from "@/content/home";
 import { settings } from "@/content/settings";
+import { showTestimonials } from "@/content/testimonials";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -42,7 +43,7 @@ export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) 
     <section id="enquiry" aria-label="Enquire" className="relative scroll-mt-24 bg-linen pb-24 md:pb-36">
       <div aria-hidden className={`absolute inset-x-0 top-0 bg-olive ${home ? "h-[620px] md:h-[760px]" : "h-48 md:h-64"}`} />
       <div className={`container-site relative ${home ? "pt-24 md:pt-36" : ""}`}>
-        {home && <SectionHeading number="08" tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />}
+        {home && <SectionHeading number={showTestimonials ? "08" : "07"} tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />}
 
         <FadeUp className={`grid rounded-sm bg-white shadow-raised lg:grid-cols-12 ${home ? "mt-14 md:mt-20" : ""}`}>
           <div className="relative lg:col-span-5">
@@ -58,10 +59,12 @@ export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) 
                 <Contact href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                   Chat on WhatsApp
                 </Contact>
-                <Contact href={mailHref()} icon={<MailIcon />}>
-                  {settings.email}
-                </Contact>
-                <Contact icon={<PinIcon />}>{settings.address}</Contact>
+                {settings.email && (
+                  <Contact href={mailHref()} icon={<MailIcon />}>
+                    {settings.email}
+                  </Contact>
+                )}
+                {settings.address && <Contact icon={<PinIcon />}>{settings.address}</Contact>}
               </ul>
             </div>
           </div>

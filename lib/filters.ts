@@ -34,7 +34,7 @@ export function availableFilters(list: Property[]) {
     area: list.length > 0,
     developer: list.length > 0,
     budget: list.some(hasPrice),
-    beds: list.some((p) => p.bedrooms != null),
+    beds: list.some((p) => p.bhk.length > 0),
     possession: list.some((p) => isReal(p.possession)),
     sort: list.some(hasPrice),
   };
@@ -64,11 +64,11 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
   const type = typeFromParam(f.type);
   const result = list.filter(
     (p) =>
-      (!f.type || p.type === type) &&
+      (!f.type || (!!type && (p.type === type || !!p.alsoTypes?.includes(type)))) &&
       (!f.area || p.area === f.area) &&
       (!f.developer || p.developer === f.developer) &&
       (!f.budget || !on.budget || inBudget(p, f.budget)) &&
-      (!f.beds || !on.beds || String(p.bedrooms) === f.beds) &&
+      (!f.beds || !on.beds || p.bhk.some((b) => String(b) === f.beds)) &&
       (!f.possession || !on.possession || p.possession === f.possession),
   );
 
@@ -89,9 +89,9 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
 
 /** Distinct option lists drawn from the data itself. */
 export function filterOptions(list: Property[]) {
-  const types = PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type));
-  const beds = [...new Set(list.map((p) => p.bedrooms).filter((b): b is number => b != null))].sort((a, b) => a - b);
-  const possession = [...new Set(list.map((p) => p.possession).filter(isReal))];
+  const types = PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type || p.alsoTypes?.includes(t.type)));
+  const beds = [...new Set(list.flatMap((p) => p.bhk))].sort((a, b) => a - b);
+  const possession = [...new Set(list.map((p) => p.possession).filter(isReal))].sort();
   return {
     types: types.map(({ value, label }) => ({ value, label })),
     budget: BUDGET_BANDS.map(({ value, label }) => ({ value, label })),

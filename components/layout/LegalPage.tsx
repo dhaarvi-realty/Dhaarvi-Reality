@@ -19,15 +19,16 @@ export function LegalPage({
     <article className="bg-linen py-24 md:py-36">
       <div className="container-site">
         <div className="max-w-[720px]">
-          <FadeUp>
+          <FadeUp instant>
             <Eyebrow>{eyebrow}</Eyebrow>
           </FadeUp>
           <LineReveal
+            instant
             as="h1"
             className="mt-6 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05] font-normal text-olive"
             lines={[title[0], <em key="accent" className="text-clay italic">{title[1]}</em>]}
           />
-          <FadeUp delay={0.2}>
+          <FadeUp instant delay={0.2}>
             <p className="mt-6 text-[11px] font-medium tracking-tagline text-taupe uppercase">Last updated {updated}</p>
           </FadeUp>
 

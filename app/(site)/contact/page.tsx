@@ -8,7 +8,8 @@ import { PinIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Dhaarvi Realty what you're looking for. Enquire online, on WhatsApp or by phone.",
+  alternates: { canonical: "/contact" },
+  description: "Contact Dhaarvi Realty in Hyderabad: call or WhatsApp +91 91603 04234, or send an enquiry about a project.",
 };
 
 /**
@@ -21,10 +22,12 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title={["Tell us what", "you're looking for."]}
-        intro="[PLACEHOLDER] One line on how quickly Dhaarvi replies and the best way to reach the team."
+        intro={`Call or WhatsApp ${settings.phone}, or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
       />
       <Enquiry variant="contact" />
 
+      {/* Office block: hidden until the client confirms the address. */}
+      {settings.address && (
       <section aria-label="Office" className="bg-sand py-24 md:py-32">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-4">
@@ -39,22 +42,22 @@ export default function ContactPage() {
                 </span>
                 {settings.address}
               </p>
-              <p className="mt-3 text-sm text-taupe">[PLACEHOLDER] Office hours</p>
             </FadeUp>
           </div>
           <FadeUp delay={0.15} className="lg:col-span-8">
-            <div className="grid aspect-[16/9] place-items-center rounded-sm bg-linen px-6 text-center">
-              <div>
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full text-clay ring-1 ring-clay/40">
-                  <PinIcon className="h-5 w-5" />
-                </span>
-                <p className="mt-4 font-display text-2xl text-olive">Map coming soon</p>
-                <p className="mt-2 text-sm text-taupe">The map appears once the office address is confirmed.</p>
-              </div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-sm bg-linen">
+              <iframe
+                title="Map showing the Dhaarvi Realty office"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(settings.address)}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full border-0"
+              />
             </div>
           </FadeUp>
         </div>
       </section>
+      )}
     </>
   );
 }

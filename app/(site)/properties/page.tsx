@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { properties } from "@/content/properties";
+import { areas } from "@/content/areas";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PropertyBrowser, PropertyBrowserFallback } from "@/components/properties/PropertyBrowser";
 
 export const metadata: Metadata = {
   title: "Properties",
-  description: "Apartments and villas from leading developers, curated by Dhaarvi Realty. Filter by type, area and developer.",
+  alternates: { canonical: "/properties" },
+  description: "Apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, Hyderabad.",
 };
 
 /**
@@ -20,10 +22,13 @@ export default function PropertiesPage() {
       <PageHeader
         eyebrow="Properties"
         title={["Browse", "residences."]}
-        intro="[PLACEHOLDER] One line introducing the residences Dhaarvi represents."
+        intro={`${properties.length} projects from Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa across ${areas.length} Hyderabad areas. Prices on request.`}
         className="pb-28 md:pb-40"
       />
-      <section aria-label="Listings" className="bg-linen pb-24 md:pb-36">
+      <section aria-labelledby="listings-heading" className="bg-linen pb-24 md:pb-36">
+        <h2 id="listings-heading" className="sr-only">
+          Listings
+        </h2>
         <Suspense fallback={<PropertyBrowserFallback properties={properties} />}>
           <PropertyBrowser properties={properties} />
         </Suspense>

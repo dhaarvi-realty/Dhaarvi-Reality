@@ -1,7 +1,7 @@
 import type { Property } from "@/lib/types";
 import { developerBySlug } from "@/content/developers";
 import { settings } from "@/content/settings";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatSqft } from "@/lib/format";
 import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -35,9 +35,12 @@ export function InfoCard({ property: p }: { property: Property }) {
 
       <dl className="mt-6 divide-y divide-espresso/10 border-y border-espresso/10">
         <Row label="Configuration" value={p.configuration} />
-        <Row label="Possession" value={p.possession} />
-        <Row label="Developer" value={developer?.name ?? "[PLACEHOLDER]"} />
-        <Row label="RERA" value={p.reraNumber ?? "[PLACEHOLDER]"} />
+        {p.areaSqft && <Row label="Size" value={formatSqft(p.areaSqft)!} />}
+        {p.possession && <Row label="Possession" value={p.possession} />}
+        {developer && <Row label="Developer" value={developer.name} />}
+        {p.rera.map((r) => (
+          <Row key={r.number} label={r.label ? `RERA · ${r.label}` : "TS RERA"} value={r.number} />
+        ))}
       </dl>
 
       <div className="mt-7 grid gap-3">

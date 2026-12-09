@@ -97,6 +97,7 @@ export function Footer() {
             <Link href="/" aria-label="Dhaarvi Realty, home" className={`inline-block ${focus}`}>
               <Logo tone="light" className="h-24 w-auto" />
             </Link>
+            {settings.socials.length > 0 && (
             <ul className="mt-8 flex gap-3" aria-label="Social media">
               {settings.socials.map(({ network, url }) => (
                 <li key={network}>
@@ -110,6 +111,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            )}
           </div>
 
           {footerNav.map((col) => (
@@ -136,10 +138,12 @@ export function Footer() {
               <ContactLine href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                 Chat on WhatsApp
               </ContactLine>
-              <ContactLine href={mailHref()} icon={<MailIcon />}>
-                {settings.email}
-              </ContactLine>
-              <ContactLine icon={<PinIcon />}>{settings.address}</ContactLine>
+              {settings.email && (
+                <ContactLine href={mailHref()} icon={<MailIcon />}>
+                  {settings.email}
+                </ContactLine>
+              )}
+              {settings.address && <ContactLine icon={<PinIcon />}>{settings.address}</ContactLine>}
             </ul>
           </div>
         </div>
@@ -150,8 +154,9 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-champagne/20 pt-6 pb-24 text-xs text-sand md:flex-row md:items-center md:justify-between md:pb-8">
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>
-              © <Year /> Dhaarvi Realty
+              © <Year /> Dhaarvi Realty, {settings.city}
             </span>
+            {settings.agentRera && <span>TS RERA agent reg. {settings.agentRera}</span>}
             {legalNav.map((link) => (
               <Link key={link.href} href={link.href} className={`hover:text-champagne ${focus}`}>
                 {link.label}

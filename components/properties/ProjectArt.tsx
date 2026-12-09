@@ -1,0 +1,114 @@
+import Image from "next/image";
+import type { Property } from "@/lib/types";
+import { developerBySlug } from "@/content/developers";
+import { areaBySlug } from "@/content/areas";
+import { coverOf } from "@/content/properties";
+import { Photo } from "@/components/home/Photo";
+
+/**
+ * Branded project card: stands in for a project photo until real photography
+ * arrives (never a stock photo under a real project's name). Olive field,
+ * champagne inset frame, faint emblem watermark, developer · area eyebrow
+ * and the project name in Cormorant. Fills its positioned parent and scales
+ * its type with the container, so one component serves cards, featured rows
+ * and the gallery. `zoom` adds the slow card-hover zoom to the watermark.
+ */
+export function ProjectArt({
+  property: p,
+  zoom = false,
+  place = "bottom",
+  align = "start",
+  priority = false,
+  className = "",
+}: {
+  property: Property;
+  zoom?: boolean;
+  /** Above the fold (property page): load the watermark straight away. */
+  priority?: boolean;
+  /** Where the text sits; "top" keeps it clear of a panel overlapping the bottom edge. */
+  place?: "top" | "bottom";
+  /** "end" right-aligns the text, keeping it clear of a panel overlapping the left side. */
+  align?: "start" | "end";
+  className?: string;
+}) {
+  const developer = developerBySlug(p.developer)?.name;
+  const area = areaBySlug(p.area)?.name;
+  const eyebrow = [developer, area].filter(Boolean).join(" · ");
+  // Last word in italic champagne, like the accent line of the big headings.
+  const words = p.name.split(" ");
+  const last = words.length > 1 ? words.pop() : undefined;
+
+  return (
+    <div
+      role="img"
+      aria-label={`${p.name}${eyebrow ? `, ${eyebrow}` : ""}`}
+      className={`@container absolute inset-0 isolate overflow-hidden bg-olive ${className}`}
+    >
+      {/* Emblem watermark, bottom right */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -bottom-[18%] -z-10 w-[78%] max-w-[566px] opacity-[0.07] ${align === "end" ? "-left-[12%]" : "-right-[12%]"} ${
+          zoom
+            ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            : ""
+        }`}
+      >
+        <Image
+          src="/brand/emblem-light.png"
+          alt=""
+          width={566}
+          height={426}
+          sizes="(min-width: 768px) 566px, 78vw"
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          className="h-auto w-full"
+        />
+      </div>
+      {/* Soft light from the top left so the field isn't flat */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,var(--olive-deep)_0%,transparent_60%)] opacity-60" />
+      {/* Champagne inset frame */}
+      <div aria-hidden className="pointer-events-none absolute inset-[clamp(0.625rem,3cqw,1.75rem)] border border-champagne/35" />
+
+      <div
+        aria-hidden
+        className={`absolute inset-x-[clamp(1.5rem,8cqw,4.5rem)] ${
+          place === "top" ? "top-[clamp(1.5rem,9cqw,4.5rem)]" : "bottom-[clamp(1.5rem,9cqw,4.5rem)]"
+        } ${align === "end" ? "flex flex-col items-end text-right" : ""}`}
+      >
+        {eyebrow && (
+          <p className="flex items-center gap-3 text-[clamp(10px,2.4cqw,11px)] font-medium tracking-tagline text-champagne uppercase">
+            <span className="h-px w-[clamp(1rem,5cqw,2rem)] shrink-0 bg-current" />
+            {eyebrow}
+          </p>
+        )}
+        <p className="mt-[clamp(0.5rem,2.5cqw,1.25rem)] max-w-[12ch] font-display text-[clamp(1.75rem,9cqw,4.75rem)] leading-[1.02] text-balance text-linen">
+          {words.join(" ")} {last && <em className="text-champagne italic">{last}</em>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** The project's cover: its first real photo, or the branded project card. Fills its positioned parent. */
+export function ProjectCover({
+  property: p,
+  sizes,
+  zoom = false,
+  preload = false,
+  place,
+  align,
+}: {
+  property: Property;
+  sizes: string;
+  zoom?: boolean;
+  preload?: boolean;
+  place?: "top" | "bottom";
+  align?: "start" | "end";
+}) {
+  const cover = coverOf(p);
+  return cover ? (
+    <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} />
+  ) : (
+    <ProjectArt property={p} zoom={zoom} place={place} align={align} />
+  );
+}

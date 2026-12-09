@@ -86,7 +86,7 @@ export function Turnstile({
   if (!TURNSTILE_SITE_KEY) return null;
   return (
     <>
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={render} />
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={render} />
       {/* Zero height unless Cloudflare needs the visitor to interact. */}
       <div ref={box} className={className} />
     </>

@@ -43,3 +43,10 @@ export const PROPERTY_TYPES: { value: string; label: string; type: PropertyType 
 export function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** "Budvel, Rajendra Nagar"; the locality is skipped when the area name already contains it. */
+export function placeLine(locality?: string, area?: string): string {
+  if (!locality) return area ?? "";
+  if (!area || area.toLowerCase().includes(locality.toLowerCase())) return area ?? locality;
+  return `${locality}, ${area}`;
+}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Testimonial } from "@/lib/types";
-import { testimonials } from "@/content/testimonials";
+import { publishedTestimonials, showTestimonials } from "@/content/testimonials";
 import { FadeUp } from "@/components/motion";
 import { SectionHeading } from "./SectionHeading";
 
@@ -17,7 +17,7 @@ function Card({ t }: { t: Testimonial }) {
       </div>
       <figcaption className="mt-8 border-t border-espresso/10 pt-5">
         <p className="text-sm font-medium text-espresso">{t.name}</p>
-        <p className="mt-1 text-[11px] tracking-tagline text-taupe uppercase">{t.place}</p>
+        <p className="mt-1 text-[11px] tracking-tagline text-taupe uppercase">{`${t.purchase} · ${t.year}`}</p>
       </figcaption>
     </figure>
   );
@@ -50,11 +50,13 @@ function Row({ items, reverse, paused }: { items: Testimonial[]; reverse?: boole
 /** Section 11: two marquees moving in opposite directions; pause on hover, focus or button. */
 export function Testimonials() {
   const [paused, setPaused] = useState(false);
-  if (testimonials.length === 0) return null;
+  // Hidden until enough real, consented quotes exist (see content/testimonials.ts).
+  if (!showTestimonials) return null;
+  const items = publishedTestimonials;
 
-  const half = Math.ceil(testimonials.length / 2);
-  const first = testimonials.slice(0, half);
-  const second = testimonials.length > 1 ? testimonials.slice(half) : testimonials;
+  const half = Math.ceil(items.length / 2);
+  const first = items.slice(0, half);
+  const second = items.slice(half);
 
   return (
     <section aria-label="Testimonials" className="overflow-hidden bg-sand py-24 md:py-36">

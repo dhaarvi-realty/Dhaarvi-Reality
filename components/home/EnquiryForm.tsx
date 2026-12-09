@@ -4,7 +4,12 @@ import { Suspense, useCallback, useId, useRef, useState, useTransition, type For
 import { sendEnquiry } from "@/app/actions/enquiry";
 import { areas } from "@/content/areas";
 import { track } from "@/lib/analytics";
-import { FIELD_ORDER, HONEYPOT_FIELD, PHONE_HINT, parseEnquiry, type EnquiryField, type EnquiryState, type FieldErrors } from "@/lib/enquiry";
+import { FIELD_ORDER, HONEYPOT_FIELD, PHONE_HINT, type EnquiryField, type EnquiryState, type FieldErrors } from "@/lib/enquiry-fields";
+
+import type * as EnquiryRules from "@/lib/enquiry";
+
+/** The zod validator loads on first focus or submit, keeping zod out of the page's initial JS. */
+const loadValidator = () => import("@/lib/enquiry").then((m) => m.parseEnquiry);
 import { PROPERTY_TYPES } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Select } from "@/components/ui/Select";
@@ -126,7 +131,11 @@ export function EnquiryForm({
     e.preventDefault();
     if (sending) return;
     const el = e.currentTarget;
-    const check = parseEnquiry(new FormData(el));
+    const data = new FormData(el);
+    void loadValidator().then((parseEnquiry) => validateAndSend(el, parseEnquiry(data)));
+  }
+
+  function validateAndSend(el: HTMLFormElement, check: ReturnType<typeof EnquiryRules.parseEnquiry>) {
     const found = check.ok ? {} : check.errors;
     setErrors(found);
     if (!check.ok) {
@@ -186,6 +195,7 @@ export function EnquiryForm({
       ref={form}
       noValidate
       onSubmit={onSubmit}
+      onFocusCapture={() => void loadValidator()}
       aria-label="Enquiry"
       aria-busy={busy}
       data-track-area="enquiry-form"

@@ -1,11 +1,13 @@
 import type { Developer } from "@/lib/types";
 
-// Partner developers. Names and logos only with the client's confirmation and
-// the developer's permission (SPEC 8). Placeholders until then.
-export const developers: Developer[] = Array.from({ length: 6 }, (_, i) => ({
-  slug: `developer-${i + 1}`,
-  name: `[PLACEHOLDER] Developer ${i + 1}`,
-  story: "[PLACEHOLDER]",
-}));
+// Developers Dhaarvi works with. Text wordmarks only: add `logo` once the
+// developer has given permission to use it.
+export const developers: Developer[] = [
+  { slug: "prestige-group", name: "Prestige Group" },
+  { slug: "godrej-properties", name: "Godrej Properties" },
+  { slug: "brigade-group", name: "Brigade Group" },
+  { slug: "vaishnaoi-group", name: "Vaishnaoi Group" },
+  { slug: "sreenivasa-constructions", name: "Sreenivasa Constructions" },
+];
 
 export const developerBySlug = (slug: string) => developers.find((d) => d.slug === slug);

@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { properties, propertyBySlug, similarProperties } from "@/content/properties";
 import { areaBySlug } from "@/content/areas";
+import { developerBySlug } from "@/content/developers";
+import { placeLine } from "@/lib/format";
+import { ProjectArt } from "@/components/properties/ProjectArt";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { residence } from "@/lib/schema";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,12 +29,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = propertyBySlug(slug);
   if (!p) return { title: "Property not found" };
-  const area = areaBySlug(p.area);
   return {
-    title: p.seo?.title ?? p.name,
-    description: p.seo?.description ?? `${p.type} in ${area?.name ?? "[PLACEHOLDER] Area"}. ${p.configuration}. Enquire with Dhaarvi Realty.`,
+    title: p.seo?.title ?? `${p.name}, ${placeLine(p.locality, areaBySlug(p.area)?.name)}`,
+    description: p.seo?.description ?? metaDescription(p),
     alternates: { canonical: `/properties/${p.slug}` },
   };
+}
+
+/** "3, 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar, Hyderabad. Possession 2030. TS RERA P024…. Price on request." */
+function metaDescription(p: NonNullable<ReturnType<typeof propertyBySlug>>) {
+  const developer = developerBySlug(p.developer)?.name;
+  const place = placeLine(p.locality, areaBySlug(p.area)?.name);
+  return [
+    `${p.name}: ${/apartment|villa/i.test(p.configuration) ? p.configuration : `${p.configuration} ${p.type === "Villa" ? "villas" : "apartments"}`}${
+      developer ? ` by ${developer}` : ""
+    } in ${place}, Hyderabad.`,
+    p.possession && `Possession ${p.possession}.`,
+    p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`,
+    "Price on request from Dhaarvi Realty.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -52,10 +72,13 @@ export default async function PropertyPage({ params }: Props) {
 
   const area = areaBySlug(p.area);
   const similar = similarProperties(p);
-  const gallery = p.gallery.length ? p.gallery : [p.coverImage];
+  const images = p.images ?? [];
+  const place = placeLine(p.locality, area?.name);
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.locality}, ${area?.city ?? "Hyderabad"}`)}`;
 
   return (
     <>
+      <JsonLd data={residence(p)} />
       <article className="bg-linen pt-8 pb-24 md:pt-12 md:pb-36">
         <div className="container-site">
           <nav aria-label="Breadcrumb">
@@ -79,18 +102,25 @@ export default async function PropertyPage({ params }: Props) {
           </nav>
 
           <div className="mt-10 md:mt-14">
-            <FadeUp>
-              <Eyebrow>{`${p.type} · ${area?.name ?? "[PLACEHOLDER] Area"}`}</Eyebrow>
+            <FadeUp instant>
+              <Eyebrow>{[p.type, area?.name].filter(Boolean).join(" · ")}</Eyebrow>
             </FadeUp>
             <LineReveal
+              instant
               as="h1"
               className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.02] font-normal text-olive"
-              lines={[p.name, <em key="accent" className="text-clay italic">{area?.city && !area.city.includes("[PLACEHOLDER]") ? area.city : area?.name ?? "[PLACEHOLDER]"}</em>]}
+              lines={[p.name, <em key="accent" className="text-clay italic">{place}</em>]}
             />
           </div>
 
           <div className="mt-10 md:mt-14">
-            <Gallery images={gallery} title={p.name} />
+            {images.length > 0 ? (
+              <Gallery images={images} title={p.name} />
+            ) : (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm sm:aspect-[3/2] lg:aspect-[21/9]">
+                <ProjectArt property={p} priority />
+              </div>
+            )}
           </div>
 
           <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-10">
@@ -105,8 +135,8 @@ export default async function PropertyPage({ params }: Props) {
                 <p className="max-w-[62ch] text-base leading-relaxed text-espresso md:text-[17px]">{p.overview}</p>
               </Block>
 
+              {p.amenities.length > 0 && (
               <Block title="Amenities">
-                {p.amenities.length ? (
                   <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {p.amenities.map((a) => (
                       <li key={a} className="flex items-center gap-3 text-base text-espresso">
@@ -115,10 +145,8 @@ export default async function PropertyPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <Empty>The amenities list will be added with the developer&apos;s details.</Empty>
-                )}
               </Block>
+              )}
 
               <Block title="Location">
                 {p.location ? (
@@ -132,14 +160,21 @@ export default async function PropertyPage({ params }: Props) {
                     />
                   </div>
                 ) : (
-                  <div className="grid aspect-[16/10] place-items-center rounded-sm bg-sand px-6 text-center">
-                    <div>
-                      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full text-clay ring-1 ring-clay/40">
+                  <div className="flex flex-wrap items-center justify-between gap-6 rounded-sm bg-sand px-6 py-7 md:px-8">
+                    <p className="flex items-start gap-3 text-base text-espresso">
+                      <span className="mt-0.5 shrink-0 text-clay">
                         <PinIcon className="h-5 w-5" />
                       </span>
-                      <p className="mt-4 font-display text-2xl text-olive">Map coming soon</p>
-                      <p className="mt-2 text-sm text-taupe">{area?.name ?? "[PLACEHOLDER] Area"}</p>
-                    </div>
+                      {`${place}, ${area?.city ?? "Hyderabad"}`}
+                    </p>
+                    <a
+                      href={mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                    >
+                      Search on Google Maps
+                    </a>
                   </div>
                 )}
               </Block>

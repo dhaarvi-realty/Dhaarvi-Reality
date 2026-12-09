@@ -1,21 +1,17 @@
 import { z } from "zod";
 import { areas } from "@/content/areas";
 import { PROPERTY_TYPES } from "@/lib/format";
+import { FIELD_ORDER, PHONE_ERROR, type EnquiryField, type FieldErrors } from "./enquiry-fields";
+
+export * from "./enquiry-fields";
 
 /**
  * Enquiry form rules, shared by the browser (instant feedback) and the server
  * action (the source of truth). Phone is the main contact; email is optional.
  */
 
-/** Name of the hidden honeypot input. Real visitors never see or fill it. */
-export const HONEYPOT_FIELD = "website_confirm";
-/** Field Turnstile adds to the form with its token. */
-export const TURNSTILE_FIELD = "cf-turnstile-response";
-
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
-export const PHONE_ERROR = "Enter a mobile number, with country code if outside India.";
-export const PHONE_HINT = "98765 43210 or +971 50 123 4567";
 
 /**
  * Accepts a 10-digit Indian mobile (optionally with +91 / 91 / 0 and spaces)
@@ -62,20 +58,6 @@ export const enquirySchema = z.object({
 });
 
 export type Enquiry = z.infer<typeof enquirySchema>;
-export type EnquiryField = "name" | "phone" | "email" | "message";
-export type FieldErrors = Partial<Record<EnquiryField, string>>;
-
-/** Order used to move focus to the first invalid field. */
-export const FIELD_ORDER: EnquiryField[] = ["name", "phone", "email", "message"];
-
-export type EnquiryState =
-  | { status: "idle" }
-  | { status: "invalid"; errors: FieldErrors }
-  /** Turnstile check failed. */
-  | { status: "unverified" }
-  /** Email could not be sent (or the server is not configured). */
-  | { status: "error" }
-  | { status: "sent"; firstName: string };
 
 /** Plain object from the submitted form (only the fields we know). */
 export function readEnquiry(form: FormData) {

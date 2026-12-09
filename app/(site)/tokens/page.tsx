@@ -107,7 +107,7 @@ export default function TokensPage() {
           </div>
           <div>
             <p className="font-mono text-xs text-taupe">font-display · H3 clamp(1.75rem, 3vw, 3rem)</p>
-            <p className="mt-2 font-display text-[clamp(1.75rem,3vw,3rem)] text-olive">[PLACEHOLDER] residence name</p>
+            <p className="mt-2 font-display text-[clamp(1.75rem,3vw,3rem)] text-olive">Residence name</p>
           </div>
           <div>
             <p className="font-mono text-xs text-taupe">font-body · Inter 300 / 400 / 500 / 600</p>
