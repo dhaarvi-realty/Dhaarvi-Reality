@@ -78,13 +78,33 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 
 ## Testimonials: `content/testimonials.ts`
 
-Real buyers only, with written consent:
+Real buyers only, in their own words, with **written** permission to publish. Never write, edit or paraphrase a quote.
+
+To add one, append an entry to `testimonials`:
 
 ```ts
-{ quote: "…", name: "A. Reddy", purchase: "3 BHK, Kokapet", year: 2026, consent: true }
+{
+  quote: "…exactly as the buyer wrote it…",
+  name: "A. Reddy",                 // as the buyer agreed to be named
+  purchase: "3 BHK, Kokapet",       // what they bought
+  year: 2026,                       // year of purchase
+  photo: img("testimonials/a-reddy.webp", "A. Reddy"), // optional, only with permission; file in public/testimonials/
+  consent: true,                    // only true once written permission is on file
+},
 ```
 
-The section appears once there are at least 3.
+Only entries with `consent: true` are shown; keep `consent: false` while permission is pending. The homepage section adapts to the number shown:
+
+| Entries | Layout |
+|---|---|
+| 0 | Section hidden |
+| 1–2 | Static cards, centred |
+| 3–5 | One marquee row |
+| 6+ | Two marquee rows, opposite directions |
+
+Marquees have a pause button and pause on hover or focus. With reduced motion they become a scrollable row.
+
+**Dev-only samples.** While `testimonials` has no published entries, `npm run dev` shows six clearly fake quotes from `content/testimonials.sample.ts`, with a "Sample testimonials — dev only" badge. Start it with `SAMPLE_TESTIMONIALS=2 npm run dev` to preview another count. Production builds never include them: the section stays hidden, and `npm run check` (`scripts/check-content.mjs`) fails if sample text reaches the build.
 
 ## Photos that are not projects
 

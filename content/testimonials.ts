@@ -1,13 +1,11 @@
 import type { Testimonial } from "@/lib/types";
 
-// Real buyers only, in their own words, with written consent (consent: true).
-// The homepage section stays hidden until there are at least
-// MIN_TESTIMONIALS entries. Never write or paraphrase a quote here.
-export const MIN_TESTIMONIALS = 3;
-
+// Real buyers only, in their own words, with written consent. Never write,
+// edit or paraphrase a quote here. Only entries with consent: true are shown;
+// keep consent: false while permission is pending. How to add one: docs/CONTENT.md.
+// With no published entries the homepage section is hidden (in `npm run dev`
+// clearly marked samples show instead: content/testimonials.sample.ts).
 export const testimonials: Testimonial[] = [];
 
 /** Real, consented quotes that will be shown. */
 export const publishedTestimonials = testimonials.filter((t) => t.consent === true);
-/** Whether the homepage section renders (also shifts the next section's number). */
-export const showTestimonials = publishedTestimonials.length >= MIN_TESTIMONIALS;

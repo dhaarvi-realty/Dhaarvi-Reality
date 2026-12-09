@@ -1,6 +1,5 @@
 import { enquiryImage } from "@/content/home";
 import { settings } from "@/content/settings";
-import { showTestimonials } from "@/content/testimonials";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -37,13 +36,13 @@ function Contact({ href, icon, children, external }: { href?: string; icon: Reac
  * `variant="contact"`: no heading (the page header has it), a shorter olive
  * block continuing the header, and the form pre-filled from ?property=<slug>.
  */
-export function Enquiry({ variant = "home" }: { variant?: "home" | "contact" }) {
+export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" | "contact"; /** Homepage section number (08 when Testimonials shows). */ number?: string }) {
   const home = variant === "home";
   return (
     <section id="enquiry" aria-label="Enquire" className="relative scroll-mt-24 bg-linen pb-24 md:pb-36">
       <div aria-hidden className={`absolute inset-x-0 top-0 bg-olive ${home ? "h-[620px] md:h-[760px]" : "h-48 md:h-64"}`} />
       <div className={`container-site relative ${home ? "pt-24 md:pt-36" : ""}`}>
-        {home && <SectionHeading number={showTestimonials ? "08" : "07"} tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />}
+        {home && <SectionHeading number={number} tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />}
 
         <FadeUp className={`grid rounded-sm bg-white shadow-raised lg:grid-cols-12 ${home ? "mt-14 md:mt-20" : ""}`}>
           <div className="relative lg:col-span-5">

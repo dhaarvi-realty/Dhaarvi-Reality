@@ -17,7 +17,7 @@ const PORT = Number(process.env.CHECK_PORT ?? 3123);
 const BASE = `http://localhost:${PORT}`;
 
 /** Strings that must never reach rendered output. */
-const FORBIDDEN = [/\[PLACEHOLDER\]/i, /\(sample photo\)/i, /placeholder-residence/i, /lorem ipsum/i];
+const FORBIDDEN = [/Sample testimonial/i, /Sample Buyer/i, /\[PLACEHOLDER\]/i, /\(sample photo\)/i, /placeholder-residence/i, /lorem ipsum/i];
 
 /** Old placeholder URLs that must be gone. */
 const MUST_404 = ["/properties/placeholder-residence-1", "/properties/placeholder-residence-4"];
