@@ -30,17 +30,18 @@ export function PageHeader({
         <Image src="/brand/emblem-light.png" alt="" width={566} height={426} className="h-auto w-full" />
       </div>
       <div className="container-site">
-        <FadeUp>
+        <FadeUp instant>
           <Eyebrow tone="olive">{eyebrow}</Eyebrow>
         </FadeUp>
         <LineReveal
+          instant
           as="h1"
           delay={0.1}
           className="mt-6 max-w-[16ch] font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[1] font-normal text-linen"
           lines={[title[0], <em key="accent" className="text-champagne italic">{title[1]}</em>]}
         />
         {intro && (
-          <FadeUp delay={0.4}>
+          <FadeUp instant delay={0.4}>
             <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-sand md:mt-8 md:text-[17px]">{intro}</p>
           </FadeUp>
         )}

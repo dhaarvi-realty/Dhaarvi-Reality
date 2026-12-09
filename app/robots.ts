@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
-import { ALLOW_INDEXING } from "@/lib/site";
+import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
 
-/** Pre-launch: disallow everything. Phase 6 adds the sitemap once indexing is on. */
+/**
+ * Pre-launch (NEXT_PUBLIC_ALLOW_INDEXING not "true"): disallow everything.
+ * At launch: allow all but the holding and swatch pages, and point to the sitemap.
+ */
 export default function robots(): MetadataRoute.Robots {
   return ALLOW_INDEXING
-    ? { rules: { userAgent: "*", allow: "/" } }
+    ? { rules: { userAgent: "*", allow: "/", disallow: ["/launching", "/tokens"] }, sitemap: `${SITE_URL}/sitemap.xml`, host: SITE_URL }
     : { rules: { userAgent: "*", disallow: "/" } };
 }

@@ -25,9 +25,11 @@ export function Process({ numbered = true }: { numbered?: boolean }) {
                 {/* Node sits outside FadeUp so its transform can't shift it off the line. */}
                 <span aria-hidden className="absolute top-0 left-0 h-[11px] w-[11px] rounded-full border border-gold-light bg-linen lg:static lg:block" />
                 <FadeUp delay={0.3 + i * 0.3}>
-                  <p aria-hidden className="font-display text-7xl leading-none text-sand lg:mt-10 lg:text-8xl">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
+                  <span
+                    aria-hidden
+                    data-number={String(i + 1).padStart(2, "0")}
+                    className="block font-display text-7xl leading-none text-sand before:content-[attr(data-number)] lg:mt-10 lg:text-8xl"
+                  />
                   <h3 className="mt-4 font-display text-3xl text-olive md:text-4xl">{step.title}</h3>
                   <p className="mt-3 max-w-[30ch] text-base leading-relaxed text-taupe">{step.text}</p>
                 </FadeUp>

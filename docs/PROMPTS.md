@@ -10,9 +10,10 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | 1 Layout shell | Done, pushed (6ce55ff) |
 | 2 Homepage | Done, pushed (6fd54b0). Left for later: slow hero zoom (only once the real hero photo arrives), real partner logos, founder story and stats |
 | 3 Pages + Properties | Done, pushed (5aec5e7) |
-| 4 Enquiries | In progress |
+| 4 Enquiries | Done, pushed (fc24184; launch gate b9c97f9) |
+| Launch readiness | In review: PR "Launch readiness" (real projects, branded project cards, no placeholders, legal drafts, sitemap/robots/OG/JSON-LD, Lighthouse) |
 | 5 CMS | Not started |
-| 6 Launch checks | Not started |
+| 6 Launch checks | Partly done in Launch readiness. Left: client review of legal pages, NEXT_PUBLIC_ALLOW_INDEXING=true + redeploy at launch, apex/www domain fix, go-live checklist |
 
 Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealty/dhaarvi-realty`) and is hosted on the client's Vercel account (Hobby plan for now; upgrade to Pro if Vercel flags commercial use — no code changes needed). Work and push only on `dev`; `main` changes only through a pull request that the client account merges with "Create a merge commit", and that merge triggers the Vercel production deploy. The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
 

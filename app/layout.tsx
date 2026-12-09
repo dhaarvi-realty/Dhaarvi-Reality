@@ -22,8 +22,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Dhaarvi Realty", template: "%s · Dhaarvi Realty" },
-  description: "Dhaarvi Realty: authorised sales partner for leading developers.",
+  title: { default: "Dhaarvi Realty · Apartments and villas in Hyderabad", template: "%s · Dhaarvi Realty" },
+  description:
+    "Dhaarvi Realty, Hyderabad: apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.",
+  applicationName: "Dhaarvi Realty",
+  openGraph: { type: "website", siteName: "Dhaarvi Realty", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
   // Pre-launch: keep search engines out until NEXT_PUBLIC_ALLOW_INDEXING=true.
   ...(ALLOW_INDEXING ? {} : { robots: { index: false, follow: false } }),
   icons: {
