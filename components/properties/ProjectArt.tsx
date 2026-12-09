@@ -103,6 +103,7 @@ export function ProjectCover({
   place,
   align,
   labelClass,
+  label = true,
   card = false,
 }: {
   property: Property;
@@ -113,12 +114,14 @@ export function ProjectCover({
   align?: "start" | "end";
   /** Where a render's "Artist's impression" label sits (see Photo). */
   labelClass?: string;
+  /** False when the parent shows the image kind itself. */
+  label?: boolean;
   /** On a listing card: falls back to the card-only image (`cardImage`). */
   card?: boolean;
 }) {
   const cover = card ? cardCoverOf(p) : coverOf(p);
   return cover ? (
-    <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} labelClass={labelClass} />
+    <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} labelClass={labelClass} label={label} />
   ) : (
     <ProjectArt property={p} zoom={zoom} place={place} align={align} />
   );

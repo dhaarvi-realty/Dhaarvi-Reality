@@ -14,6 +14,11 @@ export type ImageRef = {
    * ("Representational image"). Omit for photos.
    */
   imageKind?: ImageKind;
+  /**
+   * CSS object-position for this image wherever it is cropped (cards, featured
+   * rows, gallery), e.g. "50% 20%" to keep a tower's top in frame. Default "center".
+   */
+  position?: string;
 };
 
 export type PropertyType = "Apartment" | "Villa" | "Plot" | "Commercial";

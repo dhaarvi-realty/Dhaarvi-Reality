@@ -22,18 +22,243 @@
  .note{background:#fff;border-left:3px solid #3E4A42;padding:14px 18px}
  ul{padding-left:20px}
 .tag.rep{background:#7a4b8c;color:#fff}.repword{color:#7a4b8c}
+.qagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.qa{margin:0;background:#fff;border:2px solid #ccc;border-radius:4px;overflow:hidden}.qa.pass{border-color:#5d7a4a}.qa.fail{border-color:#b3261e}.qa img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block;background:#eee}.qa figcaption{font-size:12px;line-height:1.5;padding:8px 10px}.tag.ok{background:#5d7a4a;color:#fff}
 </style></head><body><main>
 <p class="meta">docs/image-review.html · generated 9 December 2026 · not deployed (docs/ isn't served) · open from the repo so the ../public paths resolve</p>
 <h1>Project imagery: review before merge</h1>
 <div class="note">
 <p><b>Status:</b> approved 9 December 2026 with changes (logo sizing, recommended sort, Spring Heights card image, area renders, larger label).</p>
 <ul>
-<li><b>Update 9 Dec 2026 (PR “Godrej assets”)</b>: Godrej Properties logo (official SVG saved by the site owner) added; Godrej Epoque now has 5 images from its brochure, all marked <b>representational</b> by the developer and labelled so on the site.</li><li>8 of 10 projects have full images (36 files), plus a card-only image for Prestige Spring Heights. Godrej Brooklyn Avenue added from the official brochure. Regal Pavilion (no brochure yet) keeps the branded card.</li>
+<li><b>Update 9 Dec 2026 (PR “Godrej assets”)</b>: Godrej Properties logo (official SVG saved by the site owner) added; Godrej Epoque now has images from its brochure, all marked <b>representational</b> by the developer and labelled so on the site.</li><li>8 of 10 projects have full images (34 files), plus a card-only image for Prestige Spring Heights. Godrej Brooklyn Avenue added from the official brochure. Regal Pavilion (no brochure yet) keeps the branded card.</li>
 <li>5 of 5 developer logos, sized by visual weight (ink box, padding ignored). Area tiles: 3 Commons photos; Rajendra Nagar and Kollur use captioned project renders.</li><li>Prestige Spring Heights: 820px official image on listing cards only.</li><li>Godrej Regal Pavilion data: 2, 3, 4 BHK and possession July 2030, from Godrej's official page.</li>
 <li>Every project image is a developer render, labelled “Artist's impression” on cards, featured rows, gallery and lightbox. Nothing was edited, recoloured, upscaled or AI-generated; only resized and converted to WebP.</li>
 <li>Basis for project images and logos is the developer's own publication. It is not a licence: the client should confirm permission with each developer (as with logos).</li>
 <li>Hero unchanged (Unsplash atmosphere photo); no clearly better licensed Hyderabad image, and a developer render isn't used as the brand hero.</li>
 </ul></div>
+
+<h2 id="visual-qa">Visual QA, 10 Dec 2026 (PR “Image quality fixes”)</h2>
+<div class="note"><p><b>Checks:</b> (1) the image shows the building; (2) not upscaled: rendered CSS size ÷ source pixels for the actual crop must be ≤ 1× (the 2× screen figure is shown for information); (3) nothing important cropped (object-fit: cover, centred; per-image <code>position</code> is available but no image needed it); (4) labels don't cover the building. Screenshots: listing cards at 390 and 1440, featured rows at 390 and 1440, property heroes at 390 and 1440, production build.</p>
+<p><b>Result:</b> 48 screenshots, 0 failing after the fixes below.</p>
+<p><b>Failures found and what was done:</b></p><ul>
+<li><b>Godrej Epoque cover</b> was the rooftop dining scene (amenity with people) → cover is now the clubhouse with the tower behind (p16); the dining and staircase (people-led) images are removed.</li>
+<li><b>Featured: Godrej Regal Pavilion</b> showed the branded card → removed from Featured (still in listings and search); Prestige Golden Grove featured instead. Featured now skips any project without a real cover automatically.</li>
+<li><b>All 9 photo listing cards, 390 and 1440:</b> the “Artist's impression” / “Representational image” label under the top-right tag sat on tower tops (Barcelona, Brooklyn Avenue, Golden Grove, Spring Heights, Prestige City, Garuda) → the label now sits inside the price strip.</li>
+<li><b>Listing cards:</b> the type and developer tags covered tower tops (Prestige City, Spring Heights, Epoque; Brooklyn Avenue borderline). Cropping can't fix it (≤58px side slack, no vertical slack) → on photo cards they move to a line above the project name; branded cards keep them.</li>
+<li><b>Featured rows at 390:</b> the label (top right) sat on the tower tops of Golden Grove and Prestige City → top left, over sky.</li>
+<li>Found while fixing: the new card line first used truncate, which widened the cards to 372px at 390 (page overflow) → it wraps instead; page width checked at 390 (no overflow).</li>
+<li><b>Not fixable without a bigger source (no upscaling):</b> on 2× screens the Epoque hero shows at 1.26× and the Spring Heights card at 1.16× (1.7× on 3× phones). Both are under 1× at CSS size. A larger official image would fix them.</li>
+</ul></div>
+<div class="qagrid"><figure class="qa pass"><img src="image-qa/card-390-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 342×257 from 1800×1394 → <b>0.19×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 97% height (top 2% cut) ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-godrej-brooklyn-avenue.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Brooklyn Avenue</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 342×257 from 1730×978 → <b>0.26×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-godrej-epoque.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Epoque</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Clubhouse with the Epoque tower behind<br>
+      Scale: 342×257 from 1320×877 → <b>0.29×</b> ✓ not upscaled<br>
+      Crop: shows 88% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa na"><img src="image-qa/card-390-godrej-regal-pavilion.webp" loading="lazy" alt=""><figcaption><b>Godrej Regal Pavilion</b> · Listing card · 390px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 342×257 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-prestige-spring-heights.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Spring Heights</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Two towers<br>
+      Scale: 342×257 from 820×450 → <b>0.57×</b> ✓ not upscaled <span class="tag warn">1.14× on 2× screens</span><br>
+      Crop: shows 73% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-sonthalia-ecorise-by-sreenivasa.webp" loading="lazy" alt=""><figcaption>
+      <b>Sonthalia Ecorise by Sreenivasa</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 342×257 from 2000×1000 → <b>0.26×</b> ✓ not upscaled<br>
+      Crop: shows 67% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 342×257 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-vaishnaoi-garuda.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Garuda</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 342×257 from 1800×1013 → <b>0.25×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-390-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Listing card · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 342×257 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 349×262 from 1800×1394 → <b>0.19×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 97% height (top 2% cut) ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-godrej-brooklyn-avenue.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Brooklyn Avenue</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 349×262 from 1730×978 → <b>0.27×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-godrej-epoque.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Epoque</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Clubhouse with the Epoque tower behind<br>
+      Scale: 349×262 from 1320×877 → <b>0.3×</b> ✓ not upscaled<br>
+      Crop: shows 89% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa na"><img src="image-qa/card-1440-godrej-regal-pavilion.webp" loading="lazy" alt=""><figcaption><b>Godrej Regal Pavilion</b> · Listing card · 1440px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 349×262 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-prestige-spring-heights.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Spring Heights</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Two towers<br>
+      Scale: 349×262 from 820×450 → <b>0.58×</b> ✓ not upscaled <span class="tag warn">1.16× on 2× screens</span><br>
+      Crop: shows 73% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image (strip overlaps the podium/base, not the tower)</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-sonthalia-ecorise-by-sreenivasa.webp" loading="lazy" alt=""><figcaption>
+      <b>Sonthalia Ecorise by Sreenivasa</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 349×262 from 2000×1000 → <b>0.26×</b> ✓ not upscaled<br>
+      Crop: shows 67% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 349×262 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-vaishnaoi-garuda.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Garuda</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 349×262 from 1800×1013 → <b>0.26×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/card-1440-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Listing card · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 349×262 from 1920×1080 → <b>0.24×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: In the price strip, not over the image</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-390-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Featured row · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 342×228 from 1800×1394 → <b>0.19×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 86% height (top 7% cut) ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-390-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Featured row · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-390-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Featured row · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-390-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Featured row · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-1440-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Featured row · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 649×432 from 1800×1394 → <b>0.36×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 86% height (top 7% cut) ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-1440-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Featured row · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 649×432 from 1920×1080 → <b>0.4×</b> ✓ not upscaled<br>
+      Crop: shows 85% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-1440-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Featured row · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 649×432 from 1920×1080 → <b>0.4×</b> ✓ not upscaled<br>
+      Crop: shows 85% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/featured-1440-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Featured row · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 649×432 from 1920×1080 → <b>0.4×</b> ✓ not upscaled<br>
+      Crop: shows 85% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 342×228 from 1800×1394 → <b>0.19×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 86% height (top 7% cut) ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-godrej-brooklyn-avenue.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Brooklyn Avenue</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 342×228 from 1730×978 → <b>0.23×</b> ✓ not upscaled<br>
+      Crop: shows 85% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-godrej-epoque.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Epoque</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Clubhouse with the Epoque tower behind<br>
+      Scale: 342×228 from 1320×877 → <b>0.26×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa na"><img src="image-qa/hero-390-godrej-regal-pavilion.webp" loading="lazy" alt=""><figcaption><b>Godrej Regal Pavilion</b> · Property hero · 390px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa na"><img src="image-qa/hero-390-prestige-spring-heights.webp" loading="lazy" alt=""><figcaption><b>Prestige Spring Heights</b> · Property hero · 390px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-sonthalia-ecorise-by-sreenivasa.webp" loading="lazy" alt=""><figcaption>
+      <b>Sonthalia Ecorise by Sreenivasa</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 342×228 from 2000×1000 → <b>0.23×</b> ✓ not upscaled<br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-vaishnaoi-garuda.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Garuda</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 342×228 from 1800×1013 → <b>0.23×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-390-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Property hero · 390px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 342×228 from 1920×1080 → <b>0.21×</b> ✓ not upscaled<br>
+      Crop: shows 84% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-brigade-barcelona.webp" loading="lazy" alt=""><figcaption>
+      <b>Brigade Barcelona</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 736×556 from 1800×1394 → <b>0.41×</b> ✓ not upscaled<br>
+      Crop: shows 100% width, 98% height (top 1% cut) ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-godrej-brooklyn-avenue.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Brooklyn Avenue</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Tower<br>
+      Scale: 736×556 from 1730×978 → <b>0.57×</b> ✓ not upscaled <span class="tag warn">1.14× on 2× screens</span><br>
+      Crop: shows 75% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-godrej-epoque.webp" loading="lazy" alt=""><figcaption>
+      <b>Godrej Epoque</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Clubhouse with the Epoque tower behind<br>
+      Scale: 736×556 from 1320×877 → <b>0.63×</b> ✓ not upscaled <span class="tag warn">1.26× on 2× screens</span><br>
+      Crop: shows 88% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa na"><img src="image-qa/hero-1440-godrej-regal-pavilion.webp" loading="lazy" alt=""><figcaption><b>Godrej Regal Pavilion</b> · Property hero · 1440px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-prestige-golden-grove.webp" loading="lazy" alt=""><figcaption>
+      <b>Prestige Golden Grove</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers at dusk<br>
+      Scale: 736×556 from 1920×1080 → <b>0.51×</b> ✓ not upscaled <span class="tag warn">1.02× on 2× screens</span><br>
+      Crop: shows 74% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa na"><img src="image-qa/hero-1440-prestige-spring-heights.webp" loading="lazy" alt=""><figcaption><b>Prestige Spring Heights</b> · Property hero · 1440px<br><span class="tag">N/A</span> Branded card (no real cover image)</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-sonthalia-ecorise-by-sreenivasa.webp" loading="lazy" alt=""><figcaption>
+      <b>Sonthalia Ecorise by Sreenivasa</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 736×556 from 2000×1000 → <b>0.56×</b> ✓ not upscaled <span class="tag warn">1.12× on 2× screens</span><br>
+      Crop: shows 66% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-the-prestige-city.webp" loading="lazy" alt=""><figcaption>
+      <b>The Prestige City</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers beside the lake<br>
+      Scale: 736×556 from 1920×1080 → <b>0.51×</b> ✓ not upscaled <span class="tag warn">1.02× on 2× screens</span><br>
+      Crop: shows 74% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-vaishnaoi-garuda.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Garuda</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Towers<br>
+      Scale: 736×556 from 1800×1013 → <b>0.55×</b> ✓ not upscaled <span class="tag warn">1.1× on 2× screens</span><br>
+      Crop: shows 74% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure><figure class="qa pass"><img src="image-qa/hero-1440-vaishnaoi-southwoods.webp" loading="lazy" alt=""><figcaption>
+      <b>Vaishnaoi Southwoods</b> · Property hero · 1440px <span class="tag ok">PASS</span><br>
+      Building: ✓ Aerial of the villa community<br>
+      Scale: 736×556 from 1920×1080 → <b>0.51×</b> ✓ not upscaled <span class="tag warn">1.02× on 2× screens</span><br>
+      Crop: shows 74% width, 100% height, full height ✓ tower top in frame<br>
+      Label: Clear of the building</figcaption></figure></div>
 
 <h2>How the official domains were verified</h2>
 <table><tr><th>Developer</th><th>Domain</th><th>Evidence</th><th>Result</th></tr>
@@ -179,40 +404,28 @@
         <br><i>“Clubhouse entrance beneath the skywalk at Prestige Golden Grove”</i><br>
         File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/099a821c-69c7-4277-9f59-4409e2e2f072.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/099a821c-69c7-4277-9f59-4409e2e2f072.webp</a>
       </figcaption>
-    </figure></div></section><section class="proj skip"><h3>Godrej Regal Pavilion <span class="tag no">No images</span></h3><p>No brochure yet (godrejproperties.com refuses automated access). Keeps the branded card. Data updated from Godrej's official project page: 2, 3, 4 BHK, possession July 2030.</p></section><section class="proj"><h3>Godrej Epoque <span class="tag ok">5 images</span></h3>
+    </figure></div></section><section class="proj skip"><h3>Godrej Regal Pavilion <span class="tag no">No images</span></h3><p>No brochure yet (godrejproperties.com refuses automated access). Keeps the branded card. Data updated from Godrej's official project page: 2, 3, 4 BHK, possession July 2030.</p></section><section class="proj"><h3>Godrej Epoque <span class="tag ok">3 images</span></h3>
     <p class="meta">Owner: <b>Godrej Properties Ltd</b> · Basis: <b>Developer brochure — marked AI-generated/representational by the developer</b> · Page: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">https://www.godrejproperties.com</a> · <b class="repword">All labelled “Representational image”</b>: the brochure marks its images as AI-generated / for representational purposes. The property page adds: “Some images are representational, as published by the developer.”</p>
-    <p class="meta">Source: official brochure “Lowres_GPNH-05_ Godrej Epoque_Flipchart” (31 pages, RERA P02400011291), supplied by the client. Page 1 says “AI generated image used for representational purposes only”, which covers the whole brochure, so every image is shown as <b>Representational image</b>. Used per the client's rule of 9 December 2026: developer's own marketing images are allowed when no render exists. Pages: cover p26 (rooftop terrace; the only outdoor project scene ≥1600px, no exterior that large), gallery p16 (clubhouse exterior), p14 (arrival), p25 (play area), p17 (clubhouse staircase and pool).<br>
-  Skipped: p1 cover art (abstract pattern); p2–3 Godrej corporate; p6 “Introducing” (background of a 50-piece composite, commercial blocks, not clearly this project); p7–12 location pages (offices, schools, roads, hospitals, malls); p13 masterplan; other amenity interiors (limit of 4 gallery images reached).</p><div class="grid">
+    <p class="meta">Source: official brochure “Lowres_GPNH-05_ Godrej Epoque_Flipchart” (31 pages, RERA P02400011291), supplied by the client. Page 1 says “AI generated image used for representational purposes only”, which covers the whole brochure, so every image is shown as <b>Representational image</b>. Used per the client's rule of 9 December 2026: developer's own marketing images are allowed when no render exists. Cover rule (10 Dec 2026): a cover must show the building, so the cover is p16 (glass clubhouse with the Epoque tower behind, 1320px; allowed under 1600px because it is the only exterior). Gallery: p14 (arrival at the tower entrance), p25 (play area, no people). Both are sharp at their display size.<br>
+  Removed 10 Dec 2026: p26 rooftop dining (an amenity scene with people, was the cover) and p17 staircase (a couple is the main subject).<br>
+  Skipped: p1 cover art (abstract pattern); p2–3 Godrej corporate; p6 “Introducing” (background of a 50-piece composite, commercial blocks, not clearly this project); p7–12 location pages (offices, schools, roads, hospitals, malls); p13 masterplan; other amenity interiors (at most 2–3 amenity images).</p><div class="grid">
     <figure>
-      <a href="../public/projects/godrej-epoque/1.webp" target="_blank"><img src="../public/projects/godrej-epoque/1.webp" alt="Rooftop terrace with dining tables at sunset"></a>
+      <a href="../public/projects/godrej-epoque/2.webp" target="_blank"><img src="../public/projects/godrej-epoque/2.webp" alt="Glass-fronted clubhouse beside the Godrej Epoque tower at dusk"></a>
       <figcaption>
-        <b>Cover</b> · /projects/godrej-epoque/1.webp<br>
-        Source 3123×997 → 2400×766, 248 KB, q80
+        <b>Cover</b> · /projects/godrej-epoque/2.webp<br>
+        Source 1320×877 → 1320×877, 141 KB, q80
         <span class="tag ok">≥1600 ✓</span>
         
         
         <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
-        <br><i>“Rooftop terrace with dining tables at sunset”</i><br>
-        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 26)</a>
-      </figcaption>
-    </figure>
-    <figure>
-      <a href="../public/projects/godrej-epoque/2.webp" target="_blank"><img src="../public/projects/godrej-epoque/2.webp" alt="Glass-fronted clubhouse beside the residential towers at dusk"></a>
-      <figcaption>
-        <b>Gallery 2</b> · /projects/godrej-epoque/2.webp<br>
-        Source 1320×877 → 1320×877, 141 KB, q80
-        <span class="tag ok">≥1200 ✓</span>
-        
-        
-        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
-        <br><i>“Glass-fronted clubhouse beside the residential towers at dusk”</i><br>
+        <br><i>“Glass-fronted clubhouse beside the Godrej Epoque tower at dusk”</i><br>
         File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 16)</a>
       </figcaption>
     </figure>
     <figure>
       <a href="../public/projects/godrej-epoque/3.webp" target="_blank"><img src="../public/projects/godrej-epoque/3.webp" alt="Arrival driveway at the tower entrance, lit at dusk"></a>
       <figcaption>
-        <b>Gallery 3</b> · /projects/godrej-epoque/3.webp<br>
+        <b>Gallery 2</b> · /projects/godrej-epoque/3.webp<br>
         Source 1462×646 → 1462×646, 86 KB, q80
         <span class="tag ok">≥1200 ✓</span>
         
@@ -225,7 +438,7 @@
     <figure>
       <a href="../public/projects/godrej-epoque/4.webp" target="_blank"><img src="../public/projects/godrej-epoque/4.webp" alt="Children's play area with the towers behind"></a>
       <figcaption>
-        <b>Gallery 4</b> · /projects/godrej-epoque/4.webp<br>
+        <b>Gallery 3</b> · /projects/godrej-epoque/4.webp<br>
         Source 1464×646 → 1464×646, 120 KB, q80
         <span class="tag ok">≥1200 ✓</span>
         
@@ -233,19 +446,6 @@
         <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
         <br><i>“Children's play area with the towers behind”</i><br>
         File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 25)</a>
-      </figcaption>
-    </figure>
-    <figure>
-      <a href="../public/projects/godrej-epoque/5.webp" target="_blank"><img src="../public/projects/godrej-epoque/5.webp" alt="Clubhouse lobby with a curved staircase beside the pool"></a>
-      <figcaption>
-        <b>Gallery 5</b> · /projects/godrej-epoque/5.webp<br>
-        Source 1402×640 → 1402×640, 86 KB, q80
-        <span class="tag ok">≥1200 ✓</span>
-        
-        
-        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
-        <br><i>“Clubhouse lobby with a curved staircase beside the pool”</i><br>
-        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 17)</a>
       </figcaption>
     </figure></div></section><section class="proj"><h3>Godrej Brooklyn Avenue <span class="tag ok">5 images</span></h3>
     <p class="meta">Owner: <b>Godrej Properties Ltd</b> · Basis: <b>Developer brochure</b> · Page: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">https://www.godrejproperties.com</a> · All labelled “Artist's impression”.</p>

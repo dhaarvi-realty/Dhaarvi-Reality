@@ -19,12 +19,13 @@ One `project({ ... })` entry per project. Optional fields and what happens when 
 | `location` `{ lat, lng }` | "Search on Google Maps" link instead of an embedded map |
 | `floorPlans`, `brochure` | "Request plans and brochure" button |
 
-`featured: true` puts a project on the homepage (first four by `order`).
+`featured: true` puts a project on the homepage (first four by `order`). A featured project without a real cover image (branded card, or only a `cardImage`) is skipped automatically.
 
 ### Adding project images
 
 1. **Source**: only the developer's own website or a brochure PDF hosted there (check the domain is the one listed on the developer's LinkedIn page), or our own shoot. If a developer's site can't be fetched (Godrej), the client downloads the official brochure in their browser into `incoming/<developer>/` (gitignored); check its text names the developer's domain and the project's RERA number. Use only images on pages marked as an artist's impression; skip anything marked "AI generated" or "stock image", and skip a whole brochure if it says images are AI generated without saying which. A verified brochure is also a source for facts such as the RERA number (Godrej Epoque: P02400011291, from page 1 of its brochure); note the source in a comment. Never property portals, broker or lookalike microsites, Google Images, social reposts or anything watermarked. **Never a stock photo under a project's name.** Don't edit, recolour or crop renders beyond a clean crop of a brochure page.
-2. **Size**: the cover (first image: featured rows, the property gallery's lead and the share image) at least **1600px** wide; other images at least **1200px**. Up to 4 more after the cover: exterior or aerial first, then amenities and interiors. No baked-in text, logos or watermarks.
+2. **Cover rule**: the cover (first image: listing cards, featured rows, the property gallery's lead and the share image) must show the project's building: exterior, tower or aerial. Never an amenity, interior, dining or people scene; those may only come later in the gallery, and never with people as the main subject.
+   **Size**: the cover at least **1600px** wide (at least 1200px when it is the only exterior); other images at least **1200px**. Never shown larger than the source pixels: check `docs/image-review.html` (Visual QA). Up to 4 more after the cover: exterior or aerial first, then amenities and interiors. No baked-in text, logos or watermarks.
 3. **Files**: WebP in `public/projects/<slug>/1.webp`, `2.webp`, …, at most 2400px wide, quality about 80, aiming for 200–400 KB.
 4. **Content**: add the list to the project's entry. Each image's `imageKind` decides its label on cards, featured rows, the gallery and the lightbox:
    - `render()` (`imageKind: "render"`): a developer render, labelled "Artist's impression".
@@ -35,6 +36,7 @@ One `project({ ... })` entry per project. Optional fields and what happens when 
 images: [render("the-prestige-city/1.webp", "Towers beside the lake at The Prestige City"), render("the-prestige-city/2.webp", "Aerial view of the towers")],
 ```
 
+   If a crop cuts off something important (e.g. the top of a tower), add `position` to that image, e.g. `{ ...render("x/1.webp", "…"), position: "50% 20%" }` (CSS object-position, used wherever the image is cropped).
 5. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis, and the brochure page in `note`). Representational images use the basis "Developer brochure — marked AI-generated/representational by the developer".
 
 Never generate, edit, upscale or composite an image yourself; only convert and resize down.
