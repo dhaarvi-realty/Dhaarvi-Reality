@@ -37,7 +37,8 @@ images: [render("the-prestige-city/1.webp", "Towers beside the lake at The Prest
 ```
 
    If a crop cuts off something important (e.g. the top of a tower), add `position` to that image, e.g. `{ ...render("x/1.webp", "…"), position: "50% 20%" }` (CSS object-position, used wherever the image is cropped).
-5. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis, and the brochure page in `note`). Representational images use the basis "Developer brochure — marked AI-generated/representational by the developer".
+5. **Image sizes**: run `node scripts/image-sizes.mjs` after adding or replacing any file in `public/projects/`. It records each image's pixel size in `content/image-sizes.ts`, which the homepage hero uses to pick covers at least 1600px wide; `npm run check` fails (lib/image-sizes.test.ts) if you forget.
+6. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis, and the brochure page in `note`). Representational images use the basis "Developer brochure — marked AI-generated/representational by the developer".
 
 Never generate, edit, upscale or composite an image yourself; only convert and resize down.
 
@@ -72,9 +73,13 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 
 ## Homepage and About copy: `content/home.ts`
 
-- `founder`: set name, role, portrait (`photo`) and story to show the founder spread. Until then the factual `story` is shown.
-- `stats`: real numbers only. The block hides while empty.
+- `clientFacts`: the client's own figures (5+ years of experience, 80+ successful client deals). They feed the stats row, the hero stat line, the About intro and the story. Never add "best" or "No.1" claims.
+- `FOUNDER_NAME` / `FOUNDER_TITLE` / `FOUNDER_SHORT_NAME`: exactly as the client wants them shown. With both name and title set, About shows the founder block (portrait `public/brand/founder.webp`, name, title, founder story marked CLIENT REVIEW) and Contact shows a round portrait with "Talk to <short name> directly". Clear the name to hide all of it.
+- `showFounderOnHome`: the quiet "Founded by … · Founder & Director" link under the Home story. Set `false` to hide it.
+- `story`: the brand-led company story on Home. Facts only.
+- `stats`: real numbers only. Years and deals come from `clientFacts`; projects and developers are counted from `content/properties.ts`. The block hides while empty.
 - `whyDhaarvi.quote`: a real line from the founder.
+- `heroFocus`: where the homepage hero crops each project cover (CSS object-position), `portrait` for phones and upright tablets and `landscape` for desktops. Add one when a new cover enters the hero and the building drifts out of frame; omitted means centre. The hero's slides and stat line ("5+ years · 80+ client deals · 10 projects · 5 developers") are computed from the data in `lib/hero.ts`, so they need no editing.
 
 ## Testimonials: `content/testimonials.ts`
 

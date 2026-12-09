@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IntroLoader } from "@/components/home/IntroLoader";
 import { Hero } from "@/components/home/Hero";
+import { hero } from "@/content/home";
+import { heroSlides, heroStat } from "@/lib/hero";
 import { SearchBar } from "@/components/home/SearchBar";
 import { Partners } from "@/components/home/Partners";
 import { IntroFounder } from "@/components/home/IntroFounder";
@@ -24,7 +26,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={realEstateAgent()} />
       <IntroLoader />
-      <Hero />
+      <Hero slides={heroSlides} intro={hero.intro} stat={heroStat} />
       <SearchBar />
       <Partners />
       {/* Below the first screen: laid out and painted only as they near the
@@ -57,3 +59,4 @@ export default async function HomePage() {
     </>
   );
 }
+

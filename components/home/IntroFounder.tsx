@@ -1,27 +1,41 @@
-import { founder, stats, story } from "@/content/home";
+import Link from "next/link";
+import { founder, showFounderOnHome, stats, story } from "@/content/home";
 import { FadeUp, GoldRule, Stagger, Unmask } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
 /**
- * Section 5: magazine spread. Portrait over a sand block that bleeds off the
- * left edge, story beside it. Until the client supplies the founder's name,
- * portrait and story, the factual company story is shown on its own.
+ * Section 5, "Our story". Home: brand-led company story, stats, and a quiet
+ * founder line (content/home.ts `showFounderOnHome`). About (`founderBlock`):
+ * magazine spread, the founder's portrait over a sand block that bleeds off
+ * the left edge, the founder story beside it. Both end with the stats row.
  */
-export function IntroFounder({ numbered = true, aboutLink = true }: { numbered?: boolean; aboutLink?: boolean }) {
-  if (!founder?.photo) return <StoryOnly numbered={numbered} aboutLink={aboutLink} />;
+export function IntroFounder({
+  numbered = true,
+  aboutLink = true,
+  founderBlock = false,
+}: {
+  numbered?: boolean;
+  aboutLink?: boolean;
+  /** About: portrait, name, title and the founder story. */
+  founderBlock?: boolean;
+}) {
+  if (!founderBlock || !founder?.photo) return <StoryOnly numbered={numbered} aboutLink={aboutLink} founderLine={!founderBlock && showFounderOnHome} />;
   return (
-    <section aria-label="Our story" className="overflow-hidden bg-linen py-24 md:py-36">
+    <section aria-label="Our story" className="isolate overflow-hidden bg-linen py-24 md:py-36">
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Portrait */}
-        <div className="relative order-2 lg:order-1 lg:col-span-5">
-          <div aria-hidden className="absolute top-16 right-12 bottom-24 -left-[100vw] bg-sand lg:top-0 lg:right-16" />
-          <div className="relative pt-10 pr-10 lg:pt-24 lg:pr-0">
-            <Unmask className="relative aspect-[4/5] rounded-sm">
-              <Photo image={founder.photo} sizes="(min-width: 1024px) 34vw, 85vw" position="55% 30%" />
+        <div className="order-2 lg:order-1 lg:col-span-5">
+          {/* The sand block is sized by the portrait (not the column), so it ends
+              just under the photo however long the story is; it bleeds off the left edge. */}
+          <div className="relative max-w-[344px] pt-10 pr-6 md:max-w-[360px] md:pr-10 lg:max-w-[320px] lg:pt-16">
+            <div aria-hidden className="absolute top-0 right-0 bottom-24 -left-[100vw] -z-10 bg-sand lg:right-10" />
+            {/* At most 320px wide on phones, 280px on desktop: the source has ~320px of real detail (docs/founder-photo-review.html). */}
+            <Unmask className="relative aspect-[4/5] w-full max-w-[320px] rounded-sm lg:max-w-[280px]">
+              <Photo image={founder.photo} sizes="(min-width: 1024px) 280px, 320px" />
             </Unmask>
-            <FadeUp className="mt-5 flex items-baseline gap-3">
+            <FadeUp className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-display text-xl text-olive italic">{founder.name}</span>
               <span className="text-[11px] font-medium tracking-tagline text-taupe uppercase">{founder.role}</span>
             </FadeUp>
@@ -37,16 +51,7 @@ export function IntroFounder({ numbered = true, aboutLink = true }: { numbered?:
             ))}
           </Stagger>
 
-          {stats.length > 0 && (
-            <Stagger as="ul" itemAs="li" className="mt-12 grid grid-cols-2 gap-8 border-t border-espresso/10 pt-10 sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <p className="font-display text-5xl text-olive">{s.value}</p>
-                  <p className="mt-2 text-[11px] font-medium tracking-tagline text-taupe uppercase">{s.label}</p>
-                </div>
-              ))}
-            </Stagger>
-          )}
+          <Stats />
 
           {aboutLink && (
             <FadeUp className="mt-12">
@@ -62,7 +67,7 @@ export function IntroFounder({ numbered = true, aboutLink = true }: { numbered?:
 }
 
 /** Story without a portrait: heading left, paragraphs right, a gold rule between. */
-function StoryOnly({ numbered, aboutLink }: { numbered: boolean; aboutLink: boolean }) {
+function StoryOnly({ numbered, aboutLink, founderLine }: { numbered: boolean; aboutLink: boolean; founderLine: boolean }) {
   return (
     <section aria-label="Our story" className="relative overflow-hidden bg-linen py-24 md:py-36">
       <div className="container-site relative grid gap-12 lg:grid-cols-12 lg:gap-10">
@@ -76,6 +81,17 @@ function StoryOnly({ numbered, aboutLink }: { numbered: boolean; aboutLink: bool
               <p key={p}>{p}</p>
             ))}
           </Stagger>
+          {founderLine && founder && (
+            <FadeUp className="mt-6">
+              <Link
+                href="/about"
+                className="rounded-sm text-[13px] text-taupe underline decoration-taupe/40 underline-offset-4 transition-colors duration-500 ease-std hover:text-olive hover:decoration-olive focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+              >
+                Founded by {founder.name} <span className="whitespace-nowrap">· {founder.role}</span>
+              </Link>
+            </FadeUp>
+          )}
+          <Stats />
           {aboutLink && (
             <FadeUp className="mt-12">
               <ButtonLink href="/about" variant="text" arrow>
@@ -86,5 +102,20 @@ function StoryOnly({ numbered, aboutLink }: { numbered: boolean; aboutLink: bool
         </div>
       </div>
     </section>
+  );
+}
+
+/** The numbers row: two columns on phones, four from sm. Hidden while `stats` is empty. */
+function Stats() {
+  if (stats.length === 0) return null;
+  return (
+    <Stagger as="ul" itemAs="li" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-espresso/10 pt-10 sm:grid-cols-4">
+      {stats.map((s) => (
+        <div key={s.label}>
+          <p className="font-display text-5xl leading-none text-olive">{s.value}</p>
+          <p className="mt-3 text-[11px] leading-relaxed font-medium tracking-tagline text-taupe uppercase">{s.label}</p>
+        </div>
+      ))}
+    </Stagger>
   );
 }

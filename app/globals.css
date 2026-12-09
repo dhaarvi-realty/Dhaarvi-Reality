@@ -209,6 +209,71 @@ html[data-intro] [data-hero] .enter-line {
   }
 }
 
+/* ---------- Hero slideshow (HeroShowcase) ----------
+   The active slide fades in (1.2s, ease-luxe) over the one before it, which
+   stays opaque underneath so there is no dip to olive mid-crossfade. Both
+   keep their slow zoom (1 → 1.08 over the slide's 6s + 1.2s fade). The
+   progress line's fill animation is the slide timer; [data-paused] holds it
+   and the zoom. Reduced motion: no zoom, no timer, 0.2s swap. */
+.hero-slide {
+  opacity: 0;
+  z-index: 0;
+}
+.hero-slide[data-state="prev"] {
+  opacity: 1;
+  z-index: 1;
+}
+.hero-slide[data-state="start"],
+.hero-slide[data-state="on"] {
+  opacity: 1;
+  z-index: 2;
+}
+.hero-slide[data-state="on"] {
+  animation: hero-fade 1.2s var(--ease-luxe) both;
+}
+.hero-slide[data-state="start"] .hero-kb,
+.hero-slide[data-state="on"] .hero-kb,
+.hero-slide[data-state="prev"] .hero-kb {
+  animation: hero-zoom 7.2s linear both;
+}
+.hero-fill.is-running {
+  animation: hero-progress 6s linear both;
+}
+.hero-show[data-paused] .hero-kb,
+.hero-show[data-paused] .hero-fill {
+  animation-play-state: paused;
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide[data-state="on"] {
+    animation-duration: 0.2s;
+  }
+  .hero-slide .hero-kb,
+  .hero-fill.is-running {
+    animation: none !important;
+  }
+}
+
 /* ---------- Marquee (testimonials) ---------- */
 @keyframes marquee {
   to {

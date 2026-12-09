@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founder photo: two options (not deployed)</title>
+<style>
+ body{font:15px/1.55 Inter,system-ui,sans-serif;background:#FAF7F2;color:#2F2A26;margin:0}
+ main{max-width:1600px;margin:0 auto;padding:48px 32px 96px}
+ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:#3E4A42;margin:0}
+ h1{font-size:44px} h2{font-size:32px;margin:56px 0 16px;border-top:1px solid #0001;padding-top:32px} h3{font-size:22px;margin:0 0 8px}
+ .meta{color:#6B5950;font-size:13px;margin:0 0 14px}
+ .note{background:#fff;border-left:3px solid #3E4A42;padding:14px 18px;margin:12px 0}
+ .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+ figure{margin:0;background:#fff;padding:12px;border-radius:2px}
+ figure img{display:block;height:auto;background:#eee}
+ figcaption{font-size:12.5px;color:#4a403a;margin-top:8px;max-width:480px}
+ .d480 img{width:480px}.d331 img{width:331px}.zoom img{width:640px;image-rendering:auto}
+ .sand{background:#EFE6D8;padding:40px 0 40px 40px}
+ table{border-collapse:collapse;background:#fff;font-size:13.5px} td,th{border:1px solid #0001;padding:8px 10px;text-align:left;vertical-align:top}
+ .tag{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border-radius:2px}
+ .ok{background:#E3E8DF;color:#3E4A42}.no{background:#F1DCD3;color:#7A3B22}.warn{background:#F4EAD3;color:#6B4E14}
+</style></head><body><main>
+<p class="meta">docs/founder-photo-review.html · 10 December 2026 · PR “Hero A + founder &amp; stats” · not deployed (docs/ isn't served)</p>
+<h1>Founder photo</h1>
+<div class="note"><p><b>Decision (10 Dec 2026):</b> (b), the brand duotone, is the photo on the site (<code>public/brand/founder.webp</code>, 640 × 800, 70 KB). On About it is shown at most 280px wide on desktop and 320px on phones. On Contact it is a 56px round portrait. (c) below is a comparison only and is <b>not</b> on the site.</p></div>
+<div class="note">
+<p><b>Source:</b> <code>Downloads/WhatsApp Image 2026-12-09 at 11.48.49.jpeg</code>. It was the only file matching that name, and was copied, not moved. It is a 1206 × 1198 px JPEG that has already been through a social-media filter (warm cast, lifted blacks, grain) and WhatsApp compression.</p>
+<p><b>Crop:</b> 4:5, head and shoulders, 640 × 800 px of the source (gold box below), starting at row 8. Rows 0–5 of the source are a dark border line (brightness about 15 against about 146 below). I re-checked the edges after cropping: the top rows of the crop match the background (about 167), and the right and bottom edges are clean. The left edge darkens over its first 3 columns, but that is outside the crop. The eye line is at about 27% from the top, inside the upper third. The verticals (window frames) are already upright, so I didn't rotate it.</p>
+<p><b>Edits:</b> classical only, with sharp/libvips.</p>
+<ul>
+<li>Both options: levels (black point lifted from 15 to 0) and a 3 × 3 median filter for gentle noise reduction.</li>
+<li>(a) adds half-strength per-channel white balance. Full strength turned the suit blue.</li>
+<li>(a) mild unsharp mask: σ 0.8.</li>
+<li>(b) greyscale mapped to an espresso #2F2A26 → linen #FAF7F2 duotone, ±2.5% fine grain, and an unsharp mask at σ 0.7.</li>
+</ul>
+<p>There is no AI or generative step, no upscaling, and no retouching of the face, skin, shape or expression. I did <b>not</b> soften the background: without a hand-drawn or AI mask that can't be done without also touching the person.</p>
+</div>
+
+<h2>(b) on the site vs (c) Real-ESRGAN 2×: comparison only</h2>
+<div class="note">
+<p><b>(c) contains model-generated detail.</b> It was made with Real-ESRGAN <code>realesrgan-x4plus</code>, a general model, not a face-restoration model (no GFPGAN, no CodeFormer). The Windows build (realesrgan-ncnn-vulkan v0.2.5.0, from the official GitHub release) has no x2 general model, so I ran ×4 on the levels-corrected crop and scaled it down to ×2 (1280 × 1600) with Lanczos. Then I applied the same espresso/linen duotone and grain as (b), without extra sharpening. The model invents plausible texture. Here it smooths the skin and redraws edges around the eyes and beard.</p>
+<p><b>The client must confirm that (c) looks like him</b> before it is used. (b) stays on the site unless you choose (c).</p>
+</div>
+<h3>Desktop About size (280 px wide; a 2× screen shows the full file)</h3>
+<div class="row sand">
+<figure style="width:280px"><img src="founder-qa/b-duotone.webp" alt="Option b at 280 pixels" style="width:280px"><figcaption><b>(b)</b> on the site: classical edits only</figcaption></figure>
+<figure style="width:280px"><img src="founder-qa/c-esrgan-duotone.webp" alt="Option c at 280 pixels" style="width:280px"><figcaption><b>(c)</b> Real-ESRGAN 2×: model-generated detail, needs the client's confirmation</figcaption></figure>
+</div>
+<h3>Phone size (320 px wide)</h3>
+<div class="row sand">
+<figure style="width:320px"><img src="founder-qa/b-duotone.webp" alt="Option b at 320 pixels" style="width:320px"><figcaption>(b)</figcaption></figure>
+<figure style="width:320px"><img src="founder-qa/c-esrgan-duotone.webp" alt="Option c at 320 pixels" style="width:320px"><figcaption>(c)</figcaption></figure>
+</div>
+<h3>Face, enlarged to the same scale (for checking likeness)</h3>
+<div class="row">
+<figure><div style="width:640px;height:600px;overflow:hidden;position:relative"><img src="founder-qa/b-duotone.webp" alt="Option b, face detail" style="position:absolute;width:1280px;max-width:none;left:-320px;top:-170px"></div><figcaption>(b), shown 2× in the browser (same scale as (c))</figcaption></figure>
+<figure><div style="width:640px;height:600px;overflow:hidden;position:relative"><img src="founder-qa/c-esrgan-duotone.webp" alt="Option c, face detail" style="position:absolute;width:1280px;max-width:none;left:-320px;top:-170px"></div><figcaption>(c) at its own 1:1 pixels</figcaption></figure>
+</div>
+
+<h2>Is it sharp enough?</h2>
+<table>
+<tr><th>Where</th><th>Shown at</th><th>Pixels needed</th><th>Crop has 640 px (real detail ≈ 320 px)</th></tr>
+<tr><td>Desktop About portrait (as built)</td><td>280 CSS px wide</td><td>280 (1×) · 560 (2×)</td><td><span class="tag ok">sharp at 1×</span> <span class="tag warn">about 1:1 at 2× (detail ≈ 320 px)</span></td></tr><tr><td>Desktop at the original 480 px</td><td>480 CSS px</td><td>480 · 960</td><td><span class="tag warn">soft at 1×</span> <span class="tag no">1.5× upscaled at 2×</span></td></tr>
+<tr><td>Phone About portrait (as built)</td><td>≤ 320 CSS px</td><td>662 (2×) · 993 (3×)</td><td><span class="tag warn">about 1:1 at 2×</span> <span class="tag no">1.55× upscaled at 3×</span></td></tr>
+<tr><td>Contact (optional round portrait)</td><td>~96 CSS px</td><td>192–288</td><td><span class="tag ok">sharp</span></td></tr>
+</table>
+<p class="meta">How I measured “real detail”: I scaled the face area down and back up. It loses nothing measurable until about half size (PSNR stays at 33.7 dB at 75%, 60% and 50%, and only drops at 40%). So the 640 px crop carries roughly 320 px of real detail, about what the earlier compression and filter left. Neither option can add detail back. A new photo from a phone camera (at least 1600 px on the short side, daylight, plain background) would be sharp at every size. Until then, (b) makes the softness read as a style, and showing the portrait smaller (for example 360 px wide on desktop) would help either option.</p>
+
+<h2>Before and after at desktop size (480 px wide)</h2>
+<p class="meta">Shown at 480 CSS px, as on the site. On a 2× screen this is how it will look.</p>
+<div class="row sand">
+<figure class="d480"><img src="founder-qa/before-crop.webp" alt="Before: cropped, no corrections"><figcaption><b>Before</b>: same crop, no corrections</figcaption></figure>
+<figure class="d480"><img src="founder-qa/a-natural.webp" alt="Option a: natural colour, corrected"><figcaption><b>(a) Natural colour, corrected</b>: fade removed, warm cast reduced (not neutralised: the room light is warm), denoised, mildly sharpened</figcaption></figure>
+<figure class="d480"><img src="founder-qa/b-duotone.webp" alt="Option b: espresso and linen duotone with fine grain"><figcaption><b>(b) Brand duotone</b>: espresso → linen, fine grain; softness reads as a film look</figcaption></figure>
+</div>
+
+<h2>At phone size (331 px wide)</h2>
+<div class="row sand">
+<figure class="d331"><img src="founder-qa/before-crop.webp" alt="Before at phone size"><figcaption>Before</figcaption></figure>
+<figure class="d331"><img src="founder-qa/a-natural.webp" alt="Option a at phone size"><figcaption>(a)</figcaption></figure>
+<figure class="d331"><img src="founder-qa/b-duotone.webp" alt="Option b at phone size"><figcaption>(b)</figcaption></figure>
+</div>
+
+<h2>1:1 source pixels (640 px)</h2>
+<div class="row">
+<figure class="zoom"><img src="founder-qa/a-natural.webp" alt="Option a at full resolution"><figcaption>(a) at 1:1</figcaption></figure>
+<figure class="zoom"><img src="founder-qa/b-duotone.webp" alt="Option b at full resolution"><figcaption>(b) at 1:1</figcaption></figure>
+</div>
+
+<h2>Source and crop</h2>
+<figure><img src="founder-qa/source-crop-box.webp" alt="Full source photo with the 4:5 crop marked" width="600"><figcaption>Full source (1206 × 1198), 4:5 crop marked in gold.</figcaption></figure>
+</main></body></html>
