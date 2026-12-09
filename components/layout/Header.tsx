@@ -88,17 +88,19 @@ export function Header() {
             aria-label="Dhaarvi Realty, home"
             className={`relative block rounded-sm focus-visible:outline-none focus-visible:ring-2 ${ring}`}
           >
-            {/* Both logos are rendered and cross-faded so the swap never flashes. */}
+            {/* Both logos are rendered and cross-faded so the swap never flashes.
+                Only the one visible at first paint loads eagerly (React preloads eager
+                images, and the hidden one would compete with the LCP image). */}
             <span
               className={`block transition-opacity duration-700 ease-luxe ${solid ? "opacity-0" : "opacity-100"}`}
             >
-              <Logo tone="light" eager className="h-11 w-auto lg:h-14" />
+              <Logo tone="light" eager={isHeroRoute(pathname)} className="h-11 w-auto lg:h-14" />
             </span>
             <span
               aria-hidden
               className={`absolute inset-0 transition-opacity duration-700 ease-luxe ${solid ? "opacity-100" : "opacity-0"}`}
             >
-              <Logo tone="gold" eager className="h-11 w-auto lg:h-14" />
+              <Logo tone="gold" eager={!isHeroRoute(pathname)} className="h-11 w-auto lg:h-14" />
             </span>
           </Link>
 

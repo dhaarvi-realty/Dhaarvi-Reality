@@ -26,14 +26,18 @@ export function LineReveal({
   className?: string;
   /** Extra delay before the first line, in seconds. */
   delay?: number;
-  /** Above the fold: CSS twin (globals.css .enter-line) from first paint, no hydration wait. */
+  /**
+   * Above the fold: CSS (globals.css .enter-line) from first paint, no
+   * hydration wait. Visible from the first frame (transform only, no mask), so
+   * the heading can be painted as LCP straight away.
+   */
   instant?: boolean;
 }) {
   if (instant) {
     return (
       <Tag className={className}>
         {lines.map((line, i) => (
-          <span key={i} className="block overflow-hidden pb-[0.08em]">
+          <span key={i} className="block pb-[0.08em]">
             <span className="enter-line block" style={{ "--enter-delay": `${delay + i * STAGGER.lines}s` } as CSSProperties}>
               {line}
             </span>

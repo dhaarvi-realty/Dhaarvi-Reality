@@ -6,7 +6,8 @@
 //   hosted there (domain verified against the developer's LinkedIn page).
 //   Godrej: the official brochure, downloaded by the client (godrejproperties.com
 //   refuses automated access); only pages marked "Artistic impression".
-//   Shown with an "Artist's impression" label. Basis is the developer's own
+//   Shown with an "Artist's impression" label. (Epoque's brochure supplied only
+//   its RERA number, P02400011291; none of its images are used.) Basis is the developer's own
 //   publication; the client confirms permission with each developer.
 // - Partner logos: the developer's official file, untouched.
 // - Atmosphere photos (public/sample/): Unsplash (https://unsplash.com/license),

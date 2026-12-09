@@ -116,6 +116,8 @@ export const properties: Property[] = [
     configuration: "3, 3.5, 4 BHK",
     bhk: [3, 3.5, 4],
     status: "New launch",
+    // RERA from the official Godrej brochure (Epoque_Flipchart, page 1), supplied by the client.
+    rera: [{ number: "P02400011291" }],
     // Brochure images not used: its only disclaimer says images are AI generated, without marking which.
     order: 5,
     overview: "3, 3.5 and 4 BHK apartments by Godrej Properties in Neopolis, Kokapet. A new launch.",

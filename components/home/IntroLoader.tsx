@@ -1,9 +1,10 @@
 import Image from "next/image";
 
 // Runs before first paint: marks <html data-intro> on the first visit of a
-// session (and never with reduced motion). The loader itself is pure CSS
-// (globals.css) so it doesn't wait for hydration and is gone within 1.2s.
-const decide = `try{var k="dhaarvi-intro";if(!sessionStorage.getItem(k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","");sessionStorage.setItem(k,"1")}}catch(e){}`;
+// session (never with reduced motion, never for crawlers). The loader is a pure
+// CSS overlay (globals.css): the page, hero image included, renders underneath
+// from the first frame, so it never delays LCP; it is gone by 0.6s.
+const decide = `try{var k="dhaarvi-intro",n=navigator;if(!sessionStorage.getItem(k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!n.webdriver&&!/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)){document.documentElement.setAttribute("data-intro","");sessionStorage.setItem(k,"1")}}catch(e){}`;
 
 export function IntroLoader() {
   return (
@@ -17,7 +18,11 @@ export function IntroLoader() {
             width={566}
             height={426}
             className="intro-emblem h-auto w-32 md:w-40"
+            sizes="160px"
             loading="eager"
+            // Low priority: the hero image (LCP) loads first; on a slow connection
+            // the loader shows just its gold line.
+            fetchPriority="low"
           />
           <span className="intro-line block h-px w-32 bg-gold-light" />
         </div>
@@ -26,5 +31,5 @@ export function IntroLoader() {
   );
 }
 
-/** Hero animations wait for the loader when it is showing. */
-export const INTRO_DELAY = 0.9;
+/** Hero entrances start as the loader begins to fade (globals.css). */
+export const INTRO_DELAY = 0.35;

@@ -24,7 +24,7 @@ export function Hero() {
 
       {/* Emblem watermark */}
       <div aria-hidden className="pointer-events-none absolute -bottom-[12%] -left-[8%] -z-10 w-[85vw] max-w-[880px] opacity-[0.06]">
-        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} className="h-auto w-full" />
+        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes="(min-width: 1036px) 880px, 85vw" fetchPriority="low" className="h-auto w-full" />
       </div>
 
       <div className="container-site grid items-center gap-9 pt-28 pb-24 md:gap-12 md:pt-40 md:pb-28 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pt-44 lg:pb-48">
