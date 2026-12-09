@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "check:site": "node scripts/check-site.mjs",
-    "check": "tsc --noEmit && eslint && vitest run && next build && node scripts/check-site.mjs"
+    "check": "tsc --noEmit && eslint && vitest run && next build && node scripts/check-content.mjs && node scripts/check-site.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

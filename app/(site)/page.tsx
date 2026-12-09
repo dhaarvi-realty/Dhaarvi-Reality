@@ -13,11 +13,13 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Enquiry } from "@/components/home/Enquiry";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { realEstateAgent } from "@/lib/schema";
+import { getTestimonials } from "@/lib/testimonials";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Homepage: SPEC section 4, sections 1–12 (the footer comes from the root layout).
-export default function HomePage() {
+export default async function HomePage() {
+  const testimonials = await getTestimonials();
   return (
     <>
       <JsonLd data={realEstateAgent()} />
@@ -47,10 +49,10 @@ export default function HomePage() {
         <Process />
       </div>
       <div className="cv-auto">
-        <Testimonials />
+        <Testimonials {...testimonials} />
       </div>
       <div className="cv-auto">
-        <Enquiry />
+        <Enquiry number={testimonials.items.length > 0 ? "08" : "07"} />
       </div>
     </>
   );

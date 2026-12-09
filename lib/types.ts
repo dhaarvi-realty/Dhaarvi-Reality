@@ -122,7 +122,7 @@ export type Property = {
   seo?: { title?: string; description?: string; image?: ImageRef };
 };
 
-/** Published only with the buyer's written consent. */
+/** A real buyer's quote. Shown only when `consent` is true (written permission received). */
 export type Testimonial = {
   quote: string;
   name: string;
@@ -130,7 +130,8 @@ export type Testimonial = {
   purchase: string;
   year: number;
   photo?: ImageRef;
-  consent: true;
+  /** True only once the buyer has given written permission to publish. */
+  consent: boolean;
 };
 
 export type TeamMember = {
