@@ -19,7 +19,7 @@ import { filtersParam, track } from "@/lib/analytics";
 import { whatsappHref } from "@/lib/whatsapp";
 import { EASE_LUXE, DURATION } from "@/components/motion";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
-import { CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { CloseIcon, WhatsAppMark } from "@/components/ui/icons";
 import { Filters } from "./Filters";
 import { PropertyCard } from "./PropertyCard";
 
@@ -274,7 +274,7 @@ function NoResults({
           data-track-area="no-results"
           className={buttonClass("primary")}
         >
-          <WhatsAppIcon className="h-4 w-4" />
+          <WhatsAppMark />
           WhatsApp us
         </a>
         <ButtonLink href="/contact" variant="outline">

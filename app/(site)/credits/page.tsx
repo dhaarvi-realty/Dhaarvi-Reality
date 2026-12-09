@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { areaCredits, atmosphereCredits, logoCredits, projectCredits, type Credit } from "@/content/credits";
 import { developers } from "@/content/developers";
 
-export const metadata: Metadata = {
-  title: "Image credits",
-  description: "Where the images on dhaarvirealty.in come from: developers' own renders, licensed area photographs and atmosphere photos.",
-  alternates: { canonical: "/credits" },
-};
+export const metadata: Metadata = pageMetadata(PAGES.credits);
 
 const link = "text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay";
 

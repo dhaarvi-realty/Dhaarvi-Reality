@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { properties } from "@/content/properties";
 import { areas } from "@/content/areas";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PropertyBrowser, PropertyBrowserFallback } from "@/components/properties/PropertyBrowser";
 
-export const metadata: Metadata = {
-  title: "Properties",
-  alternates: { canonical: "/properties" },
-  description: "Apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, Hyderabad.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.properties);
 
 /**
  * Browse page. The filters read the URL, which is request-time data under

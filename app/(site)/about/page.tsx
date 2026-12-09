@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { IntroFounder } from "@/components/home/IntroFounder";
 import { Partners } from "@/components/home/Partners";
@@ -10,11 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { settings } from "@/content/settings";
 import { clientFacts } from "@/content/home";
 
-export const metadata: Metadata = {
-  title: "About",
-  alternates: { canonical: "/about" },
-  description: "Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.about);
 
 /** About: founder story, partner developers, values, process, then a CTA band. Reuses the homepage sections without their numbers. */
 export default function AboutPage() {

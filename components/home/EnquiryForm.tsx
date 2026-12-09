@@ -14,7 +14,7 @@ import { PROPERTY_TYPES } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Select } from "@/components/ui/Select";
 import { buttonClass } from "@/components/ui/Button";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { WhatsAppMark } from "@/components/ui/icons";
 import { TURNSTILE_SITE_KEY, Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { PropertyFromUrl } from "./PropertyFromUrl";
 
@@ -176,7 +176,7 @@ export function EnquiryForm({
           Prefer to talk now? Message us on WhatsApp and we&apos;ll pick up from there.
         </p>
         <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "mt-8 self-start")}>
-          <WhatsAppIcon className="h-4 w-4" />
+          <WhatsAppMark />
           Chat on WhatsApp
         </a>
       </div>
@@ -341,7 +341,7 @@ export function EnquiryForm({
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-clay underline underline-offset-4 transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppMark />
             Message us on WhatsApp
           </a>
         </div>

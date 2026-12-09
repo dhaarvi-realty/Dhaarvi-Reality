@@ -1,6 +1,6 @@
 import type { Property } from "@/lib/types";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { WhatsAppMark } from "@/components/ui/icons";
 import { enquireHref, propertyWhatsApp } from "./InfoCard";
 
 /**
@@ -26,7 +26,7 @@ export function MobileEnquiryBar({ property }: { property: Property }) {
           rel="noopener noreferrer"
           className={buttonClass("outline", "w-full px-4")}
         >
-          <WhatsAppIcon className="h-4 w-4" />
+          <WhatsAppMark />
           WhatsApp
         </a>
       </div>

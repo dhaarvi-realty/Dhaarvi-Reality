@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { NOT_FOUND, projectMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { properties, propertyBySlug, similarProperties } from "@/content/properties";
 import { areaBySlug } from "@/content/areas";
-import { developerBySlug } from "@/content/developers";
 import { placeLine } from "@/lib/format";
 import { ProjectArt } from "@/components/properties/ProjectArt";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -29,28 +29,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = propertyBySlug(slug);
-  if (!p) return { title: "Property not found" };
-  return {
-    title: p.seo?.title ?? `${p.name}, ${placeLine(p.locality, areaBySlug(p.area)?.name)}`,
-    description: p.seo?.description ?? metaDescription(p),
-    alternates: { canonical: `/properties/${p.slug}` },
-  };
-}
-
-/** "3, 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar, Hyderabad. Possession 2030. TS RERA P024…. Price on request." */
-function metaDescription(p: NonNullable<ReturnType<typeof propertyBySlug>>) {
-  const developer = developerBySlug(p.developer)?.name;
-  const place = placeLine(p.locality, areaBySlug(p.area)?.name);
-  return [
-    `${p.name}: ${/apartment|villa/i.test(p.configuration) ? p.configuration : `${p.configuration} ${p.type === "Villa" ? "villas" : "apartments"}`}${
-      developer ? ` by ${developer}` : ""
-    } in ${place}, Hyderabad.`,
-    p.possession && `Possession ${p.possession}.`,
-    p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`,
-    "Price on request from Dhaarvi Realty.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  if (!p) return { title: NOT_FOUND.title, description: NOT_FOUND.description };
+  return projectMetadata(p);
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

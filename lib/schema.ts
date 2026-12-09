@@ -1,3 +1,4 @@
+import type { Graph, RealEstateAgent, WithContext } from "schema-dts";
 import type { Property } from "./types";
 import { settings } from "@/content/settings";
 import { areas, areaBySlug } from "@/content/areas";
@@ -7,8 +8,13 @@ import { SITE_URL } from "./site";
 const ORG_ID = `${SITE_URL}/#organization`;
 const telephone = settings.phone.replace(/\s/g, "");
 
-/** Home: the business. No street address until the client confirms one. */
-export function realEstateAgent() {
+/**
+ * Home only: the business. Name, logo, url, telephone and the five areas we
+ * cover. No address, ratings or reviews; sameAs only once socials are set in
+ * content/settings.ts. Typed with schema-dts so only real schema.org
+ * properties compile; lib/seo.test.ts parses it as JSON-LD.
+ */
+export function realEstateAgent(): WithContext<RealEstateAgent> {
   return {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
@@ -20,17 +26,13 @@ export function realEstateAgent() {
     slogan: "Building trust • Creating landmarks",
     telephone,
     ...(settings.email ? { email: settings.email } : {}),
-    ...(settings.address ? { address: settings.address } : {}),
-    areaServed: [
-      { "@type": "City", name: settings.city },
-      ...areas.map((a) => ({ "@type": "Place", name: `${a.name}, ${a.city}` })),
-    ],
+    areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, ${a.city}` })),
     ...(settings.socials.length ? { sameAs: settings.socials.map((s) => s.url) } : {}),
   };
 }
 
 /** Property page: the project as a residence, with RERA numbers. No price or offer. */
-export function residence(p: Property) {
+export function residence(p: Property): Graph {
   const area = areaBySlug(p.area);
   const developer = developerBySlug(p.developer);
   const url = `${SITE_URL}/properties/${p.slug}`;
@@ -53,11 +55,11 @@ export function residence(p: Property) {
         },
         ...(p.location ? { geo: { "@type": "GeoCoordinates", latitude: p.location.lat, longitude: p.location.lng } } : {}),
         additionalProperty: [
-          { "@type": "PropertyValue", name: "Configuration", value: p.configuration },
-          ...(developer ? [{ "@type": "PropertyValue", name: "Developer", value: developer.name }] : []),
-          ...(p.possession ? [{ "@type": "PropertyValue", name: "Possession", value: p.possession }] : []),
-          ...(p.status ? [{ "@type": "PropertyValue", name: "Status", value: p.status }] : []),
-          ...p.rera.map((r) => ({ "@type": "PropertyValue", name: r.label ? `TS RERA (${r.label})` : "TS RERA", value: r.number })),
+          { "@type": "PropertyValue" as const, name: "Configuration", value: p.configuration },
+          ...(developer ? [{ "@type": "PropertyValue" as const, name: "Developer", value: developer.name }] : []),
+          ...(p.possession ? [{ "@type": "PropertyValue" as const, name: "Possession", value: p.possession }] : []),
+          ...(p.status ? [{ "@type": "PropertyValue" as const, name: "Status", value: p.status }] : []),
+          ...p.rera.map((r) => ({ "@type": "PropertyValue" as const, name: r.label ? `TS RERA (${r.label})` : "TS RERA", value: r.number })),
         ],
       },
       {
