@@ -6,7 +6,9 @@
 //   hosted there (domain verified against the developer's LinkedIn page).
 //   Godrej: the official brochure, downloaded by the client (godrejproperties.com
 //   refuses automated access); only pages marked "Artistic impression".
-//   Shown with an "Artist's impression" label. Basis is the developer's own
+//   Shown with an "Artist's impression" label. Images the developer marks as
+//   AI-generated / representational (Godrej Epoque) are shown with a
+//   "Representational image" label instead, and only when no render exists. Basis is the developer's own
 //   publication; the client confirms permission with each developer.
 // - Partner logos: the developer's official file, untouched.
 // - Atmosphere photos (public/sample/): Unsplash (https://unsplash.com/license),
@@ -18,6 +20,7 @@
 export type CreditBasis =
   | "Developer official site"
   | "Developer brochure"
+  | "Developer brochure — marked AI-generated/representational by the developer"
   | "Unsplash Licence"
   | "CC BY 2.0"
   | "CC BY 3.0"
@@ -66,6 +69,8 @@ const PRESTIGE_CDN2 = "https://d1t2fddy6amcvs.cloudfront.net/projectgallery/";
 const GARUDA_UP = "https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/";
 const ECO_UP = "https://sreenivasa.in/wp-content/uploads/";
 const GODREJ_SITE = "https://www.godrejproperties.com";
+const GEP = (page: number) =>
+  `Official brochure "Lowres_GPNH-05_ Godrej Epoque_Flipchart" (RERA P02400011291), page ${page}. Page 1 states "AI generated image used for representational purposes only"; shown with a "Representational image" label. Supplied by the client`;
 const GBA_PDF = (page: number) =>
   `Official brochure "Godrej HYD_Brochure-29-06-26" (RERA P02200010981), page ${page}, marked "Artistic impression. Not actual site image."; supplied by the client`;
 
@@ -109,12 +114,25 @@ export const projectCredits: Credit[] = [
   dev("/projects/godrej-brooklyn-avenue/3.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(19)),
   dev("/projects/godrej-brooklyn-avenue/4.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(18)),
   dev("/projects/godrej-brooklyn-avenue/5.webp", GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure", GBA_PDF(28)),
+
+  ...[26, 16, 14, 25, 17].map((page, i) =>
+    dev(`/projects/godrej-epoque/${i + 1}.webp`, GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure — marked AI-generated/representational by the developer", GEP(page)),
+  ),
 ];
 
 export const logoCredits: Credit[] = [
   { file: "/partners/prestige-group.svg", usedFor: "Partner logo", owner: PRESTIGE, sourceUrl: "https://d1t2fddy6amcvs.cloudfront.net/images/logo.svg", sourcePage: "https://www.prestigeconstructions.com/", basis: "Developer official site" },
   { file: "/partners/brigade-group.svg", usedFor: "Partner logo", owner: BRIGADE, sourceUrl: "https://d1di04ifehjy6m.cloudfront.net/media/filer_public/8f/24/8f248f87-e2ef-46f8-952b-ff2a3b2fdf9e/89x102_-_full_logo.svg", sourcePage: "https://www.brigadegroup.com/", basis: "Developer official site" },
   { file: "/partners/vaishnaoi-group.png", usedFor: "Partner logo", owner: VAISHNAOI, sourceUrl: "https://assets.vaishnaoigroup.com/home/logo.png", sourcePage: "https://www.vaishnaoigroup.com/", basis: "Developer official site" },
+  {
+    file: "/partners/godrej-properties.svg",
+    usedFor: "Partner logo",
+    owner: GODREJ,
+    sourceUrl: GODREJ_SITE,
+    sourcePage: GODREJ_SITE,
+    basis: "Developer official site",
+    note: "Official SVG saved manually from godrejproperties.com by the site owner (the site refuses automated access). Unaltered; contained no scripts or external references.",
+  },
   { file: "/partners/sreenivasa-constructions.webp", usedFor: "Partner logo", owner: SREENIVASA, sourceUrl: "https://sreenivasa.in/wp-content/uploads/2026/03/sreenivasa-constructions-logo-scaled.webp", sourcePage: "https://sreenivasa.in/", basis: "Developer official site" },
 ];
 

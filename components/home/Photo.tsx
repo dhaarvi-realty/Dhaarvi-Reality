@@ -1,10 +1,12 @@
 import Image from "next/image";
-import type { ImageRef } from "@/lib/types";
+import type { ReactNode } from "react";
+import type { ImageKind, ImageRef } from "@/lib/types";
 
 /**
  * Fills its (positioned, sized) parent. `zoom` adds the slow card hover zoom;
  * the parent link needs the `group` class. A developer render
- * (`image.render`) gets a small "Artist's impression" label; `labelClass`
+ * (`image.imageKind`) gets a small "Artist's impression" or
+ * "Representational image" label; `labelClass`
  * places it (default bottom-right) clear of whatever overlaps the photo.
  */
 export function Photo({
@@ -41,7 +43,7 @@ export function Photo({
             : ""
         } ${className}`}
       />
-      {image.render && <ImpressionLabel className={`absolute ${labelClass}`} />}
+      {image.imageKind && <ImageKindLabel kind={image.imageKind} className={`absolute ${labelClass}`} />}
     </>
   );
 }
@@ -50,13 +52,26 @@ export function Photo({
  * Subtle but readable. "photo": linen on olive/80, above 4.5:1 over any
  * image. "dark": for olive surfaces (the lightbox), a champagne hairline.
  */
-export function ImpressionLabel({ className = "", tone = "photo" }: { className?: string; tone?: "photo" | "dark" }) {
+const KIND_LABEL: Record<ImageKind, ReactNode> = {
+  render: <>Artist&rsquo;s impression</>,
+  representational: "Representational image",
+};
+
+export function ImageKindLabel({
+  kind,
+  className = "",
+  tone = "photo",
+}: {
+  kind: ImageKind;
+  className?: string;
+  tone?: "photo" | "dark";
+}) {
   const surface = tone === "dark" ? "bg-olive-deep ring-1 ring-champagne/40" : "bg-olive/80";
   return (
     <span
       className={`pointer-events-none rounded-sm px-2 py-1 text-[10px] leading-none font-medium tracking-[0.16em] whitespace-nowrap text-linen uppercase md:text-[11px] ${surface} ${className}`}
     >
-      Artist&rsquo;s impression
+      {KIND_LABEL[kind]}
     </span>
   );
 }

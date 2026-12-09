@@ -43,7 +43,7 @@ Theme: **Linen & Olive** (final). Tokens: `styles/tokens.css`.
 Navigation: Home · About · Apartments · Villas · Contact + "Enquire" button. Floating WhatsApp button on every page.
 
 ## 4. Homepage sections (in order)
-1. **Intro loader** (first visit per session, ≤1.2s): olive screen, light-gold emblem fades in, line draws, fades out.
+1. **Intro loader** (first visit per session, 0.6s): olive overlay, light-gold emblem fades in, line draws, fades out. The page renders underneath from the first frame, so it never delays LCP. Not shown with reduced motion or to crawlers.
 2. **Hero** (olive): nav with logo-light.png; label tagline; headline "Find your place. / *Own your landmark.*"; one-line intro; buttons "Explore properties" + "Talk to us"; faint emblem watermark; thin champagne frame inset 28px; slow image zoom when a hero photo is supplied.
 3. **Search bar** overlapping the hero edge: Developer, Area, Type, Budget, Search → `/properties?…`.
 4. **Developer partners**: "Authorised sales partner for" + logo strip (staggered fade-in).
@@ -65,6 +65,7 @@ Price display: `₹3.20 – 3.90 Cr`; "Price on request" when empty. Budget band
 | Effect | Spec |
 |---|---|
 | Line reveal (headings) | each line in overflow-hidden wrapper, translateY 110% → 0, 1.1s, ease-luxe, 0.12s stagger |
+| Above-the-fold headings (hero, page headers) | visible from first paint (LCP): lines settle translateY 0.35em → 0, transform only, no mask or fade, 1.1s, ease-luxe, 0.12s stagger |
 | Fade-up (blocks) | opacity 0→1, y 28px→0, 0.9s, ease-luxe, 0.08s stagger, once at 20% in view |
 | Header | transparent over hero → linen 90% + 24px blur + hairline after 40px scroll, 0.7s |
 | Hero parallax | image scale 1.1 + y up to 14%; text fades and rises −18% |

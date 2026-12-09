@@ -31,7 +31,8 @@ export default function LaunchingPage() {
       <div aria-hidden className="pointer-events-none absolute inset-3 z-20 border border-champagne/50 md:inset-7" />
       {/* Emblem watermark */}
       <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[14%] -z-10 w-[90vw] max-w-[880px] opacity-[0.06]">
-        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} className="h-auto w-full" />
+        {/* Largest image on the page, so it's the LCP: eager, not lazy. */}
+        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes="(min-width: 978px) 880px, 90vw" loading="eager" className="h-auto w-full" />
       </div>
 
       <main id="main" className="container-site flex flex-1 flex-col items-center justify-center py-20 text-center md:py-24">

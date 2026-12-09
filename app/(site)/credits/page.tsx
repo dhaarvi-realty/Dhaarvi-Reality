@@ -62,8 +62,10 @@ export default function CreditsPage() {
           <div className="mt-14 space-y-12 border-t border-espresso/10 pt-12">
             <Section heading="Project images">
               <p>
-                Project images are renders published by each developer on its own website or in its brochure. They are
-                artist&rsquo;s impressions: the finished project may differ. All rights remain with the developer.
+                Project images are published by each developer on its own website or in its brochure. Most are
+                renders, labelled &ldquo;Artist&rsquo;s impression&rdquo;. Images a developer marks as AI-generated or
+                for representational purposes are labelled &ldquo;Representational image&rdquo;. Either way the finished
+                project may differ. All rights remain with the developer.
               </p>
               <ul className="space-y-2">
                 {sources.map((s) => (

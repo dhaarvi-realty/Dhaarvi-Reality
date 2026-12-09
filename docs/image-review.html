@@ -21,14 +21,15 @@
  .na{font-size:11px;color:#6B5950}.skip figcaption{font-size:13.5px}
  .note{background:#fff;border-left:3px solid #3E4A42;padding:14px 18px}
  ul{padding-left:20px}
+.tag.rep{background:#7a4b8c;color:#fff}.repword{color:#7a4b8c}
 </style></head><body><main>
 <p class="meta">docs/image-review.html · generated 9 December 2026 · not deployed (docs/ isn't served) · open from the repo so the ../public paths resolve</p>
 <h1>Project imagery: review before merge</h1>
 <div class="note">
 <p><b>Status:</b> approved 9 December 2026 with changes (logo sizing, recommended sort, Spring Heights card image, area renders, larger label).</p>
 <ul>
-<li>7 of 10 projects have full images (31 files), plus a card-only image for Prestige Spring Heights. Godrej Brooklyn Avenue added from the official brochure. Godrej Epoque (brochure images unmarked AI) and Regal Pavilion (no brochure yet) keep the branded card.</li>
-<li>4 of 5 developer logos, sized by visual weight (ink box, padding ignored). Area tiles: 3 Commons photos; Rajendra Nagar and Kollur use captioned project renders.</li><li>Prestige Spring Heights: 820px official image on listing cards only.</li><li>Godrej Regal Pavilion data: 2, 3, 4 BHK and possession July 2030, from Godrej's official page.</li>
+<li><b>Update 9 Dec 2026 (PR “Godrej assets”)</b>: Godrej Properties logo (official SVG saved by the site owner) added; Godrej Epoque now has 5 images from its brochure, all marked <b>representational</b> by the developer and labelled so on the site.</li><li>8 of 10 projects have full images (36 files), plus a card-only image for Prestige Spring Heights. Godrej Brooklyn Avenue added from the official brochure. Regal Pavilion (no brochure yet) keeps the branded card.</li>
+<li>5 of 5 developer logos, sized by visual weight (ink box, padding ignored). Area tiles: 3 Commons photos; Rajendra Nagar and Kollur use captioned project renders.</li><li>Prestige Spring Heights: 820px official image on listing cards only.</li><li>Godrej Regal Pavilion data: 2, 3, 4 BHK and possession July 2030, from Godrej's official page.</li>
 <li>Every project image is a developer render, labelled “Artist's impression” on cards, featured rows, gallery and lightbox. Nothing was edited, recoloured, upscaled or AI-generated; only resized and converted to WebP.</li>
 <li>Basis for project images and logos is the developer's own publication. It is not a licence: the client should confirm permission with each developer (as with logos).</li>
 <li>Hero unchanged (Unsplash atmosphere photo); no clearly better licensed Hyderabad image, and a developer render isn't used as the brand hero.</li>
@@ -36,7 +37,7 @@
 
 <h2>How the official domains were verified</h2>
 <table><tr><th>Developer</th><th>Domain</th><th>Evidence</th><th>Result</th></tr>
-<tr><td>Prestige Group</td><td>prestigeconstructions.com</td><td>Site links to linkedin.com/company/prestige-group-bangalore; that LinkedIn page lists “Website: www.prestigeconstructions.com”. Images served from the site's CloudFront CDNs (d1t2fddy6amcvs / dsc1bri60i31v), loaded by the official project page.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Godrej Properties</td><td>godrejproperties.com</td><td>The site refuses automated access (403), so nothing was fetched from it. Instead the client downloaded the official brochures in their browser (incoming/godrej/, gitignored). Each was verified by its own text: Brooklyn Avenue names www.godrejproperties.com and RERA P02200010981 (matches our listing); Epoque names www.godrejproperties.com and RERA P02400011291.</td><td><span class="tag no">Verified (brochure)</span></td></tr><tr><td>Brigade Group</td><td>brigadegroup.com</td><td>Site links to linkedin.com/company/BrigadeGroup; that LinkedIn page lists “Website: www.brigadegroup.com”. The brochure PDF is linked from the official project page and served from Brigade's CloudFront (d1di04ifehjy6m), the same CDN as the site's own images.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Vaishnaoi Group</td><td>vaishnaoigroup.com</td><td>Site links to linkedin.com/company/vaishnaoi-group; that LinkedIn page lists “Website: www.vaishnaoigroup.com”. Lookalike domains (e.g. vaishnaoisouthwoods.net.in) were ignored.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Sreenivasa Constructions</td><td>sreenivasa.in</td><td>Site links to linkedin.com/company/sreenivasa-constructions; that LinkedIn page lists “Website: https://sreenivasa.in”. srisreenivasa.com is a different company (Sri Sreenivasa Infra) and was not used.</td><td><span class="tag ok">Verified</span></td></tr>
+<tr><td>Prestige Group</td><td>prestigeconstructions.com</td><td>Site links to linkedin.com/company/prestige-group-bangalore; that LinkedIn page lists “Website: www.prestigeconstructions.com”. Images served from the site's CloudFront CDNs (d1t2fddy6amcvs / dsc1bri60i31v), loaded by the official project page.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Godrej Properties</td><td>godrejproperties.com</td><td>The site refuses automated access (403), so nothing was fetched from it. Instead the client downloaded the official brochures in their browser (incoming/godrej/, gitignored). Each was verified by its own text: Brooklyn Avenue names www.godrejproperties.com and RERA P02200010981 (matches our listing); Epoque names www.godrejproperties.com and RERA P02400011291.</td><td><span class="tag no">Verified (brochure)</span></td></tr><tr><td>Brigade Group</td><td>brigadegroup.com</td><td>Site links to linkedin.com/company/BrigadeGroup; that LinkedIn page lists “Website: www.brigadegroup.com”. The brochure PDF is linked from the official project page and served from Brigade's CloudFront (d1di04ifehjy6m), the same CDN as the site's own images.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Vaishnaoi Group</td><td>vaishnaoigroup.com</td><td>Site links to linkedin.com/company/vaishnaoi-group; that LinkedIn page lists “Website: www.vaishnaoigroup.com”. Lookalike domains (e.g. vaishnaoisouthwoods.net.in) were ignored.</td><td><span class="tag ok">Verified</span></td></tr><tr><td>Godrej Properties</td><td>/partners/godrej-properties.svg</td><td>https://www.godrejproperties.com</td><td><span class="tag no">https://www.godrejproperties.com/</span></td></tr><tr><td>Sreenivasa Constructions</td><td>sreenivasa.in</td><td>Site links to linkedin.com/company/sreenivasa-constructions; that LinkedIn page lists “Website: https://sreenivasa.in”. srisreenivasa.com is a different company (Sri Sreenivasa Infra) and was not used.</td><td><span class="tag ok">Verified</span></td></tr>
 </table>
 <p class="meta">Excluded even though they appeared on official pages: images hosted by a third-party chat widget (PropFlo, amazonaws.com) on the Vaishnaoi pages, and the Garuda page's “location” photos (airport, metro, Cyber Towers, ORR), which aren't the project and aren't clearly the developer's own.</p>
 
@@ -53,6 +54,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Towers and clubhouses beside the lake at The Prestige City”</i><br>
         File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/12312fee-74b6-479d-8d27-f207bae04c97.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/12312fee-74b6-479d-8d27-f207bae04c97.webp</a>
       </figcaption>
@@ -63,6 +65,7 @@
         <b>Gallery 2</b> · /projects/the-prestige-city/2.webp<br>
         Source 1920×1080 → 1920×1080, 298 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Aerial view of The Prestige City's towers and villa rows”</i><br>
@@ -77,6 +80,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“The Prestige City from above, beside the lake”</i><br>
         File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/724cc809-2ba4-44ed-a5e7-3e54bba99bc5.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/724cc809-2ba4-44ed-a5e7-3e54bba99bc5.webp</a>
       </figcaption>
@@ -89,6 +93,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“Clubhouse in front of the towers at The Prestige City”</i><br>
         File: <a href="https://dsc1bri60i31v.cloudfront.net/projectgallery/e2331e3d-0789-49da-9041-191dd98279e2.webp" target="_blank" rel="noopener">dsc1bri60i31v.cloudfront.net/…/e2331e3d-0789-49da-9041-191dd98279e2.webp</a>
       </figcaption>
@@ -99,6 +104,7 @@
         <b>Gallery 5</b> · /projects/the-prestige-city/5.webp<br>
         Source 1920×1080 → 1920×1080, 325 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Tree-lined walk between the towers at The Prestige City”</i><br>
@@ -117,6 +123,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Prestige Golden Grove towers at dusk”</i><br>
         File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/e6dfa5eb-0c62-4321-a041-40ae59c49ea0.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/e6dfa5eb-0c62-4321-a041-40ae59c49ea0.webp</a>
       </figcaption>
@@ -129,6 +136,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         <span class="tag warn">developer signage on building</span>
+        
         <br><i>“Clubhouse, pools and courts from above at Prestige Golden Grove”</i><br>
         File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/7bb38a34-2dac-4bb1-aec4-772500e4fa8b.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/7bb38a34-2dac-4bb1-aec4-772500e4fa8b.webp</a>
       </figcaption>
@@ -139,6 +147,7 @@
         <b>Gallery 3</b> · /projects/prestige-golden-grove/3.webp<br>
         Source 1920×1081 → 1920×1081, 336 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Pool deck with sunken seating at Prestige Golden Grove”</i><br>
@@ -153,6 +162,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         <span class="tag warn">developer signage on building</span>
+        
         <br><i>“Clubhouse and pool at dusk, Prestige Golden Grove”</i><br>
         File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/6e6c1aaf-9102-4b5a-bf64-cd9116e6e7f7.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/6e6c1aaf-9102-4b5a-bf64-cd9116e6e7f7.webp</a>
       </figcaption>
@@ -165,19 +175,89 @@
         <span class="tag ok">≥1200 ✓</span>
         
         <span class="tag warn">developer signage on building</span>
+        
         <br><i>“Clubhouse entrance beneath the skywalk at Prestige Golden Grove”</i><br>
         File: <a href="https://d1t2fddy6amcvs.cloudfront.net/projectgallery/099a821c-69c7-4277-9f59-4409e2e2f072.webp" target="_blank" rel="noopener">d1t2fddy6amcvs.cloudfront.net/…/099a821c-69c7-4277-9f59-4409e2e2f072.webp</a>
       </figcaption>
-    </figure></div></section><section class="proj skip"><h3>Godrej Regal Pavilion <span class="tag no">No images</span></h3><p>No brochure yet (godrejproperties.com refuses automated access). Keeps the branded card. Data updated from Godrej's official project page: 2, 3, 4 BHK, possession July 2030.</p></section><section class="proj skip"><h3>Godrej Epoque <span class="tag no">No images</span></h3><p>Official brochure checked (Epoque_Flipchart, &quot;Lowres&quot;, RERA P02400011291), none used. Its only image disclaimer, on page 1, reads &quot;AI generated image used for representational purposes only. The images contain artist's impressions.&quot; Unlike Brooklyn Avenue, no page is marked individually, so there's no way to tell which images are AI generated, and many look it. Rule: if unsure, skip. Also, the only project exterior (clubhouse, 1320px) is below the 1600px cover tier. Keeps the branded card.</p></section><section class="proj"><h3>Godrej Brooklyn Avenue <span class="tag ok">5 images</span></h3>
+    </figure></div></section><section class="proj skip"><h3>Godrej Regal Pavilion <span class="tag no">No images</span></h3><p>No brochure yet (godrejproperties.com refuses automated access). Keeps the branded card. Data updated from Godrej's official project page: 2, 3, 4 BHK, possession July 2030.</p></section><section class="proj"><h3>Godrej Epoque <span class="tag ok">5 images</span></h3>
+    <p class="meta">Owner: <b>Godrej Properties Ltd</b> · Basis: <b>Developer brochure — marked AI-generated/representational by the developer</b> · Page: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">https://www.godrejproperties.com</a> · <b class="repword">All labelled “Representational image”</b>: the brochure marks its images as AI-generated / for representational purposes. The property page adds: “Some images are representational, as published by the developer.”</p>
+    <p class="meta">Source: official brochure “Lowres_GPNH-05_ Godrej Epoque_Flipchart” (31 pages, RERA P02400011291), supplied by the client. Page 1 says “AI generated image used for representational purposes only”, which covers the whole brochure, so every image is shown as <b>Representational image</b>. Used per the client's rule of 9 December 2026: developer's own marketing images are allowed when no render exists. Pages: cover p26 (rooftop terrace; the only outdoor project scene ≥1600px, no exterior that large), gallery p16 (clubhouse exterior), p14 (arrival), p25 (play area), p17 (clubhouse staircase and pool).<br>
+  Skipped: p1 cover art (abstract pattern); p2–3 Godrej corporate; p6 “Introducing” (background of a 50-piece composite, commercial blocks, not clearly this project); p7–12 location pages (offices, schools, roads, hospitals, malls); p13 masterplan; other amenity interiors (limit of 4 gallery images reached).</p><div class="grid">
+    <figure>
+      <a href="../public/projects/godrej-epoque/1.webp" target="_blank"><img src="../public/projects/godrej-epoque/1.webp" alt="Rooftop terrace with dining tables at sunset"></a>
+      <figcaption>
+        <b>Cover</b> · /projects/godrej-epoque/1.webp<br>
+        Source 3123×997 → 2400×766, 248 KB, q80
+        <span class="tag ok">≥1600 ✓</span>
+        
+        
+        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
+        <br><i>“Rooftop terrace with dining tables at sunset”</i><br>
+        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 26)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/godrej-epoque/2.webp" target="_blank"><img src="../public/projects/godrej-epoque/2.webp" alt="Glass-fronted clubhouse beside the residential towers at dusk"></a>
+      <figcaption>
+        <b>Gallery 2</b> · /projects/godrej-epoque/2.webp<br>
+        Source 1320×877 → 1320×877, 141 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
+        <br><i>“Glass-fronted clubhouse beside the residential towers at dusk”</i><br>
+        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 16)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/godrej-epoque/3.webp" target="_blank"><img src="../public/projects/godrej-epoque/3.webp" alt="Arrival driveway at the tower entrance, lit at dusk"></a>
+      <figcaption>
+        <b>Gallery 3</b> · /projects/godrej-epoque/3.webp<br>
+        Source 1462×646 → 1462×646, 86 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
+        <br><i>“Arrival driveway at the tower entrance, lit at dusk”</i><br>
+        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 14)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/godrej-epoque/4.webp" target="_blank"><img src="../public/projects/godrej-epoque/4.webp" alt="Children's play area with the towers behind"></a>
+      <figcaption>
+        <b>Gallery 4</b> · /projects/godrej-epoque/4.webp<br>
+        Source 1464×646 → 1464×646, 120 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
+        <br><i>“Children's play area with the towers behind”</i><br>
+        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 25)</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="../public/projects/godrej-epoque/5.webp" target="_blank"><img src="../public/projects/godrej-epoque/5.webp" alt="Clubhouse lobby with a curved staircase beside the pool"></a>
+      <figcaption>
+        <b>Gallery 5</b> · /projects/godrej-epoque/5.webp<br>
+        Source 1402×640 → 1402×640, 86 KB, q80
+        <span class="tag ok">≥1200 ✓</span>
+        
+        
+        <span class="tag rep">REPRESENTATIONAL (AI-generated per developer)</span>
+        <br><i>“Clubhouse lobby with a curved staircase beside the pool”</i><br>
+        File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 17)</a>
+      </figcaption>
+    </figure></div></section><section class="proj"><h3>Godrej Brooklyn Avenue <span class="tag ok">5 images</span></h3>
     <p class="meta">Owner: <b>Godrej Properties Ltd</b> · Basis: <b>Developer brochure</b> · Page: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">https://www.godrejproperties.com</a> · All labelled “Artist's impression”.</p>
     <p class="meta">Source: official brochure “Godrej HYD_Brochure-29-06-26” (41 pages), supplied by the client. Used only pages marked “Artistic impression. Not actual site image.” (9, 17, 18, 19, 28).<br>
-  Skipped: pages 1, 5, 6, 7, 10, 16, 20 (marked “AI generated/stock image for representation purpose only” or “Stock image”); 2–4 (Godrej corporate); 12 (location page, no marking); lobby p21 (Godrej logo on the reception wall); café p22 (menu board text); gym p24 (slogans on the wall); terrace p19 second image (letter-shaped sculptures); p19 third image (masked cut-out); masterplan p31.</p><div class="grid">
+  Skipped: pages 1, 5, 6, 7, 10, 16 (marked “AI generated/stock image for representation purpose only”; now allowed in principle, but they show New York's Brooklyn Bridge and skyline or Hyderabad cityscapes, so not this project); page 20 (plain “Stock image”, generic, under 1200px); 2–4 (Godrej corporate); 12 (location page, no marking); lobby p21 (Godrej logo on the reception wall); café p22 (menu board text); gym p24 (slogans on the wall); terrace p19 second image (letter-shaped sculptures); p19 third image (masked cut-out); masterplan p31.</p><div class="grid">
     <figure>
       <a href="../public/projects/godrej-brooklyn-avenue/1.webp" target="_blank"><img src="../public/projects/godrej-brooklyn-avenue/1.webp" alt="Godrej Brooklyn Avenue's towers rising above trees in morning light"></a>
       <figcaption>
         <b>Cover</b> · /projects/godrej-brooklyn-avenue/1.webp<br>
         Source 1730×978 → 1730×978, 161 KB, q80
         <span class="tag ok">≥1600 ✓</span>
+        
         
         
         <br><i>“Godrej Brooklyn Avenue's towers rising above trees in morning light”</i><br>
@@ -192,6 +272,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“Tree-lined pocket garden walkway between the towers”</i><br>
         File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 17)</a>
       </figcaption>
@@ -202,6 +283,7 @@
         <b>Gallery 3</b> · /projects/godrej-brooklyn-avenue/3.webp<br>
         Source 2509×1411 → 1600×900, 384 KB, q74
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Children's play area with a Brooklyn Bridge themed climbing frame”</i><br>
@@ -216,6 +298,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“Landscaped podium with a skating path and play area”</i><br>
         File: <a href="https://www.godrejproperties.com" target="_blank" rel="noopener">brochure PDF (page 18)</a>
       </figcaption>
@@ -226,6 +309,7 @@
         <b>Gallery 5</b> · /projects/godrej-brooklyn-avenue/5.webp<br>
         Source 1707×960 → 1707×960, 146 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Home theatre room with tiered lounge seating”</i><br>
@@ -242,6 +326,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Sonthalia Ecorise towers at sunset beside the road”</i><br>
         File: <a href="https://sreenivasa.in/wp-content/uploads/2026/03/ecorise-elevation-Godrays.webp" target="_blank" rel="noopener">sreenivasa.in/…/ecorise-elevation-Godrays.webp</a>
       </figcaption>
@@ -254,6 +339,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“Clubhouse at Sonthalia Ecorise”</i><br>
         File: <a href="https://sreenivasa.in/wp-content/uploads/2026/04/clubhouse.webp" target="_blank" rel="noopener">sreenivasa.in/…/clubhouse.webp</a>
       </figcaption>
@@ -264,6 +350,7 @@
         <b>Gallery 3</b> · /projects/sonthalia-ecorise-by-sreenivasa/3.webp<br>
         Source 1500×844 → 1500×844, 176 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Shared workspace from above, Sonthalia Ecorise”</i><br>
@@ -280,6 +367,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Brigade Barcelona's tower rising above greenery”</i><br>
         File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.2)</a>
       </figcaption>
@@ -292,6 +380,7 @@
         <span class="tag ok">≥1200 ✓</span>
         <span class="tag warn">over 400 KB</span>
         
+        
         <br><i>“Landscaped garden paths and fire-pit pavilion at Brigade Barcelona”</i><br>
         File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.8)</a>
       </figcaption>
@@ -302,6 +391,7 @@
         <b>Gallery 3</b> · /projects/brigade-barcelona/3.webp<br>
         Source 2652×2329 → 2400×2108, 360 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Rooftop pool at sunset, Brigade Barcelona”</i><br>
@@ -316,6 +406,7 @@
         <span class="tag ok">≥1200 ✓</span>
         <span class="tag warn">over 400 KB</span>
         
+        
         <br><i>“Deep planted balcony at Brigade Barcelona”</i><br>
         File: <a href="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf" target="_blank" rel="noopener">brochure PDF (brochure p.13)</a>
       </figcaption>
@@ -326,6 +417,7 @@
         <b>Gallery 5</b> · /projects/brigade-barcelona/5.webp<br>
         Source 1284×1718 → 1284×1718, 299 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Brick and stone façade under a banyan tree at Brigade Barcelona”</i><br>
@@ -342,6 +434,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Aerial view of the villa community at Vaishnaoi Southwoods”</i><br>
         File: <a href="https://www.vaishnaoigroup.com/southwoods/assets/img/info-floor-plans-bg.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/info-floor-plans-bg.webp</a>
       </figcaption>
@@ -354,6 +447,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         <span class="tag warn">developer signage on building</span>
+        
         <br><i>“Clubhouse at dusk, Vaishnaoi Southwoods”</i><br>
         File: <a href="https://www.vaishnaoigroup.com/southwoods/assets/img/info-aminities-bg.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/info-aminities-bg.webp</a>
       </figcaption>
@@ -364,6 +458,7 @@
         <b>Gallery 3</b> · /projects/vaishnaoi-southwoods/3.webp<br>
         Source 1920×800 → 1920×800, 276 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Central park between villa streets at Vaishnaoi Southwoods”</i><br>
@@ -380,6 +475,7 @@
         <span class="tag ok">≥1600 ✓</span>
         
         
+        
         <br><i>“Vaishnaoi Garuda's towers across a lawn”</i><br>
         File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/1920x1080-banner-01.jpg" target="_blank" rel="noopener">vaishnaoigroup.com/…/1920x1080-banner-01.jpg</a>
       </figcaption>
@@ -390,6 +486,7 @@
         <b>Gallery 2</b> · /projects/vaishnaoi-garuda/2.webp<br>
         Source 2560×1440 → 2000×1125, 374 KB, q74
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Football pitch and basketball court from above, Vaishnaoi Garuda”</i><br>
@@ -404,6 +501,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         
+        
         <br><i>“Shaded social seating beneath the towers at Vaishnaoi Garuda”</i><br>
         File: <a href="https://vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/07.-SOCIAL-SEATING-CO-WORKING-SPACE.webp" target="_blank" rel="noopener">vaishnaoigroup.com/…/07.-SOCIAL-SEATING-CO-WORKING-SPACE.webp</a>
       </figcaption>
@@ -414,6 +512,7 @@
         <b>Gallery 4</b> · /projects/vaishnaoi-garuda/4.webp<br>
         Source 2560×1440 → 2400×1350, 392 KB, q80
         <span class="tag ok">≥1200 ✓</span>
+        
         
         
         <br><i>“Community plaza at Vaishnaoi Garuda”</i><br>
@@ -428,6 +527,7 @@
         <span class="tag ok">≥1200 ✓</span>
         
         <span class="tag warn">developer signage on building</span>
+        
         <br><i>“Clubhouse frontage on the road, Vaishnaoi Garuda”</i><br>
         File: <a href="https://www.vaishnaoigroup.com/garuda/wp-content/uploads/2025/04/Clubhouse_hires_01.webp" target="_blank" rel="noopener">www.vaishnaoigroup.com/…/Clubhouse_hires_01.webp</a>
       </figcaption>
@@ -451,7 +551,7 @@
   <figure class="logo">
     <div class="swatches"><div class="sw linen"><img src="../public/partners/sreenivasa-constructions.webp" alt="Sreenivasa Constructions logo"></div><div class="sw olive"><img src="../public/partners/sreenivasa-constructions.webp" alt=""></div></div>
     <figcaption><b>Sreenivasa Constructions</b> · /partners/sreenivasa-constructions.webp<br>WebP 2560×1152, transparent, untouched (no SVG published)<br>File: <a href="https://sreenivasa.in/wp-content/uploads/2026/03/sreenivasa-constructions-logo-scaled.webp" target="_blank" rel="noopener">sreenivasa.in/…/sreenivasa-constructions-logo-scaled.webp</a> · Page: <a href="https://sreenivasa.in/" target="_blank" rel="noopener">https://sreenivasa.in/</a> · Basis: Developer official site</figcaption>
-  </figure><figure class="logo skip"><figcaption><b>Godrej Properties</b>: not collected (site blocks automated access). Stays a text wordmark.</figcaption></figure></div>
+  </figure></div>
 
 <h2>Area tiles</h2>
 <p class="meta">Wikimedia Commons, commercial-use licences, attribution on /credits (footer link “Image credits”). No “Artist's impression” label (real photos).</p>

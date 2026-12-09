@@ -25,14 +25,33 @@ export default function HomePage() {
       <Hero />
       <SearchBar />
       <Partners />
-      <IntroFounder />
-      <TypeCards />
-      <Featured />
-      <Areas />
-      <WhyDhaarvi />
-      <Process />
-      <Testimonials />
-      <Enquiry />
+      {/* Below the first screen: laid out and painted only as they near the
+          viewport (globals.css .cv-auto), so the first paint (LCP) isn't held
+          up by layout of the whole page. */}
+      <div className="cv-auto">
+        <IntroFounder />
+      </div>
+      <div className="cv-auto">
+        <TypeCards />
+      </div>
+      <div className="cv-auto">
+        <Featured />
+      </div>
+      <div className="cv-auto">
+        <Areas />
+      </div>
+      <div className="cv-auto">
+        <WhyDhaarvi />
+      </div>
+      <div className="cv-auto">
+        <Process />
+      </div>
+      <div className="cv-auto">
+        <Testimonials />
+      </div>
+      <div className="cv-auto">
+        <Enquiry />
+      </div>
     </>
   );
 }

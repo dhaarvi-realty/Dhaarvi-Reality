@@ -60,7 +60,12 @@ export function ProjectArt({
           height={426}
           sizes="(min-width: 768px) 566px, 78vw"
           preload={priority}
-          fetchPriority={priority ? "high" : undefined}
+          // Never lazy: every card shares this one file (cached after the first),
+          // and a lazy copy would make Next misreport the page header's eager
+          // watermark (same file, same URL) as a lazy LCP image. Low priority
+          // unless this card is the page's LCP.
+          loading={priority ? undefined : "eager"}
+          fetchPriority={priority ? "high" : "low"}
           className="h-auto w-full"
         />
       </div>

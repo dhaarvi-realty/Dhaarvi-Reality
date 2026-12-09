@@ -23,16 +23,21 @@ One `project({ ... })` entry per project. Optional fields and what happens when 
 
 ### Adding project images
 
-1. **Source**: only the developer's own website or a brochure PDF hosted there (check the domain is the one listed on the developer's LinkedIn page), or our own shoot. If a developer's site can't be fetched (Godrej), the client downloads the official brochure in their browser into `incoming/<developer>/` (gitignored); check its text names the developer's domain and the project's RERA number. Use only images on pages marked as an artist's impression; skip anything marked "AI generated" or "stock image", and skip a whole brochure if it says images are AI generated without saying which. Never property portals, broker or lookalike microsites, Google Images, social reposts or anything watermarked. **Never a stock photo under a project's name.** Don't edit, recolour or crop renders beyond a clean crop of a brochure page.
+1. **Source**: only the developer's own website or a brochure PDF hosted there (check the domain is the one listed on the developer's LinkedIn page), or our own shoot. If a developer's site can't be fetched (Godrej), the client downloads the official brochure in their browser into `incoming/<developer>/` (gitignored); check its text names the developer's domain and the project's RERA number. Use only images on pages marked as an artist's impression; skip anything marked "AI generated" or "stock image", and skip a whole brochure if it says images are AI generated without saying which. A verified brochure is also a source for facts such as the RERA number (Godrej Epoque: P02400011291, from page 1 of its brochure); note the source in a comment. Never property portals, broker or lookalike microsites, Google Images, social reposts or anything watermarked. **Never a stock photo under a project's name.** Don't edit, recolour or crop renders beyond a clean crop of a brochure page.
 2. **Size**: the cover (first image: featured rows, the property gallery's lead and the share image) at least **1600px** wide; other images at least **1200px**. Up to 4 more after the cover: exterior or aerial first, then amenities and interiors. No baked-in text, logos or watermarks.
 3. **Files**: WebP in `public/projects/<slug>/1.webp`, `2.webp`, …, at most 2400px wide, quality about 80, aiming for 200–400 KB.
-4. **Content**: add the list to the project's entry. `render()` marks a developer render and adds the "Artist's impression" label on cards, featured rows, the gallery and the lightbox; `img()` is for real photographs.
+4. **Content**: add the list to the project's entry. Each image's `imageKind` decides its label on cards, featured rows, the gallery and the lightbox:
+   - `render()` (`imageKind: "render"`): a developer render, labelled "Artist's impression".
+   - `representational()` (`imageKind: "representational"`): an image the developer itself marks as "AI generated" or "for representational purposes", labelled "Representational image". The property page then adds one line under the gallery: "Some images are representational, as published by the developer." Use these only from the developer's own brochure or site, only when no render of the same thing exists, and never for a generic stock scene or anything that isn't the project. Example: Godrej Epoque.
+   - `img()`: a real photograph, no label.
 
 ```ts
 images: [render("the-prestige-city/1.webp", "Towers beside the lake at The Prestige City"), render("the-prestige-city/2.webp", "Aerial view of the towers")],
 ```
 
-5. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis).
+5. **Credits**: add one entry per file to `projectCredits` in `content/credits.ts` (file, source file URL, source page, owner, basis, and the brochure page in `note`). Representational images use the basis "Developer brochure — marked AI-generated/representational by the developer".
+
+Never generate, edit, upscale or composite an image yourself; only convert and resize down.
 
 **Card-only image.** If the developer's only official images are too small for a cover (under 1600px) but at least 800px wide, set `cardImage: render("<slug>/card.webp", "…")` instead of `images`. It shows on listing cards only (they render ~400px wide); the property page and featured rows keep the branded card. Example: Prestige Spring Heights.
 
@@ -48,7 +53,7 @@ Without a logo, the homepage partner strip sets each developer's name as a Cormo
 
 To show an official logo (only with the developer's written permission, and only their own file, never redrawn or recoloured by us):
 
-1. Save it as `public/partners/<slug>.svg` (preferred) or `.png`/`.webp`, e.g. `public/partners/prestige-group.svg`. **Transparent background**, trimmed to the mark with no extra padding.
+1. Save it as `public/partners/<slug>.svg` (preferred) or `.png`/`.webp` (if the developer's site blocks automated access, as Godrej's does, the site owner saves it from the official site in a browser), e.g. `public/partners/prestige-group.svg`. **Transparent background**, trimmed to the mark with no extra padding. For an SVG, check it contains no `<script>`, event handlers (`onload=` …) or external references (`href`/`url()` to other sites) and remove any; never touch the artwork.
 2. Add to that developer's entry its intrinsic size (the PNG's pixel size, or the SVG's `viewBox` width and height):
 
 ```ts

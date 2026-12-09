@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,7 +66,39 @@ function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-sm border border-dashed border-espresso/20 px-6 py-8 text-base text-taupe">{children}</p>;
 }
 
-export default async function PropertyPage({ params }: Props) {
+/**
+ * The route's App Shell is shared by every property link, so it can't read
+ * `params` (Next's instant-navigation check). The slug is read inside
+ * <Suspense>; every slug is prerendered (generateStaticParams), so a direct
+ * load gets the full HTML and the fallback only shows briefly on client-side
+ * navigation.
+ */
+export default function PropertyPage({ params }: Props) {
+  return (
+    <Suspense fallback={<PropertySkeleton />}>
+      <PropertyDetail params={params} />
+    </Suspense>
+  );
+}
+
+/** Same outline as the page top (breadcrumb, two-line heading, gallery), so nothing jumps. */
+function PropertySkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading property" className="bg-linen pt-8 pb-24 md:pt-12 md:pb-36">
+      <div className="container-site">
+        <div className="h-4 w-56 rounded-sm bg-sand" />
+        <div className="mt-10 md:mt-14">
+          <div className="h-3 w-40 rounded-sm bg-sand" />
+          <div className="mt-6 h-[clamp(2.5rem,5vw,4.5rem)] w-3/4 rounded-sm bg-sand" />
+          <div className="mt-3 h-[clamp(2.5rem,5vw,4.5rem)] w-1/2 rounded-sm bg-sand" />
+        </div>
+        <div className="mt-10 aspect-[4/3] rounded-sm bg-sand sm:aspect-[3/2] md:mt-14 lg:aspect-[21/9]" />
+      </div>
+    </div>
+  );
+}
+
+async function PropertyDetail({ params }: Props) {
   const { slug } = await params;
   const p = propertyBySlug(slug);
   if (!p) notFound();

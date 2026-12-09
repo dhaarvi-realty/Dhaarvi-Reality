@@ -26,7 +26,9 @@ export function Logo({
       alt="Dhaarvi Realty"
       className={className}
       loading={eager ? "eager" : "lazy"}
-      sizes="200px"
+      fetchPriority={eager ? undefined : "low"}
+      // Shown 44–56px tall (73–93px wide): 96px covers 2x screens.
+      sizes="96px"
     />
   );
 }

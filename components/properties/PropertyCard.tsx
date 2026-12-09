@@ -28,7 +28,8 @@ export function PropertyCard({ property: p, sizes = "(min-width: 1024px) 33vw, (
       className="group flex h-full flex-col rounded-sm bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-linen"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-sm">
-        <ProjectCover property={p} sizes={sizes} zoom card />
+        {/* Image label sits under the top-right tag, clear of the price strip at any width. */}
+        <ProjectCover property={p} sizes={sizes} zoom card labelClass="top-12 right-4 md:top-[3.25rem] md:right-5" />
         <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3 md:inset-x-5 md:top-5">
           <span className="shrink-0 rounded-sm bg-linen px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-olive uppercase">{p.type}</span>
           {p.status && !photo && (
