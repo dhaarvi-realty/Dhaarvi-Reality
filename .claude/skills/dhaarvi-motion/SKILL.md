@@ -10,7 +10,7 @@ Code for every pattern below: [recipes.md](recipes.md). Reuse the primitives in 
 
 ## Constants
 - `EASE_LUXE = [0.19, 1, 0.22, 1]` for reveals, hovers, header. `EASE_STD = [0.4, 0, 0.2, 1]` for colour changes.
-- Durations: colour 0.5s · fade-up 0.9s · line reveal 1.1s · photo unmask 1.4s · hover zoom 1.4s · page change 0.4s.
+- Durations: colour 0.5s · fade-up 0.9s · line reveal 1.1s · photo unmask 1.4s · hover zoom 1.4s · page change 0.3s (none with reduced motion).
 - Stagger: 0.08s siblings, 0.12s heading lines.
 - Travel: 28px desktop, 16px mobile.
 
@@ -28,7 +28,7 @@ Code for every pattern below: [recipes.md](recipes.md). Reuse the primitives in 
 | Marquee | CSS keyframes, pause on hover | testimonials, partner logos |
 | Intro loader | `<IntroLoader>` once per session, ≤1.2s | root layout |
 | Smooth scroll | `<SmoothScroll>` (Lenis) | root layout, desktop only |
-| Page change | `app/template.tsx` fade 0.4s | all routes |
+| Page change | `app/template.tsx` fade 0.3s, off with reduced motion | all routes |
 
 ## Rules
 - Every primitive checks `useReducedMotion()`; reduced motion = 0.2s opacity only, no loader, parallax, marquee or zoom.

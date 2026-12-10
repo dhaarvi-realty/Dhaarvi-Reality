@@ -17,6 +17,7 @@ export default function PrivacyPage() {
   const phone = settings.phone;
   return (
     <LegalPage
+      crumb={{ name: "Privacy policy", href: "/privacy" }}
       eyebrow="Legal"
       title={["Privacy", "policy."]}
       updated={LEGAL_UPDATED}

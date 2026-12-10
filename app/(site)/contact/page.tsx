@@ -1,25 +1,87 @@
 import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
 import { settings } from "@/content/settings";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { mailHref, whatsappHref } from "@/lib/whatsapp";
+import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
+import { ArrowIcon } from "@/components/ui/Button";
 import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
-import { PinIcon } from "@/components/ui/icons";
+import { MailIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata(PAGES.contact);
 
+/** A direct-contact card: a large tap target with an icon, the channel and its value. */
+function DirectCard({ href, icon, label, value, external }: { href?: string; icon: React.ReactNode; label: string; value: string; external?: boolean }) {
+  const body = (
+    <>
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-champagne text-olive">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-medium tracking-tagline text-champagne uppercase">{label}</span>
+        <span className="mt-1 block truncate text-base text-linen">{value}</span>
+      </span>
+      {href && <ArrowIcon className="ml-auto shrink-0 text-champagne" />}
+    </>
+  );
+  const box = "group flex min-h-[76px] items-center gap-4 rounded-sm bg-olive-deep/50 px-5 py-4 ring-1 ring-champagne/30";
+  return (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className={`${box} transition-colors duration-500 ease-std hover:bg-olive-deep hover:ring-champagne focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none`}
+        >
+          {body}
+        </a>
+      ) : (
+        <p className={box}>{body}</p>
+      )}
+    </li>
+  );
+}
+
 /**
- * Contact: enquiry card (form + direct contact details), then the office.
- * ?property=<slug> pre-fills the form (read inside <Suspense> in Enquiry).
+ * Contact: split olive hero (headline left; the WhatsApp card, Email once set,
+ * and "Talk to our team" right), the enquiry form straight after, then the
+ * office. ?property=<slug> pre-fills the form (read inside <Suspense> in Enquiry).
  */
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageHero
+        crumbs={[{ name: "Contact", href: "/contact" }]}
         eyebrow="Contact"
-        title={["Tell us what", "you're looking for."]}
-        intro={`Call or WhatsApp ${settings.phone}, or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
+        title={["Talk", "to us."]}
+        intro={`WhatsApp us or send the form below. We're in ${settings.city} and cover Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.`}
+        size="md"
+        className="pb-24! md:pb-32!"
+        aside={
+          <div data-track-area="contact-hero">
+            <ul className="grid gap-3">
+              <li>
+                {/* One large WhatsApp card: the number as text (to read or copy), opening the chat. */}
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-28 items-center gap-5 rounded-sm bg-olive-deep/50 px-6 py-6 ring-1 ring-champagne/30 transition-colors duration-500 ease-std hover:bg-olive-deep hover:ring-champagne focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none md:px-7"
+                >
+                  <WhatsAppIcon className="h-10 w-10" />
+                  <span className="min-w-0">
+                    <span className="block text-[11px] font-medium tracking-tagline text-champagne uppercase">WhatsApp</span>
+                    <span className="mt-1.5 block font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight whitespace-nowrap text-linen">{settings.phone}</span>
+                    <span className="mt-1 block text-sm text-sand">Chat with us</span>
+                  </span>
+                  <ArrowIcon className="ml-auto shrink-0 text-champagne" />
+                </a>
+              </li>
+              {settings.email && <DirectCard href={mailHref()} icon={<MailIcon className="h-5 w-5" />} label="Email" value={settings.email} />}
+            </ul>
+            {/* Team wording only: the client doesn't want visitors sent to him personally. */}
+            <p className="mt-6 text-[11px] leading-relaxed font-medium tracking-tagline text-champagne uppercase">Talk to our team</p>
+          </div>
+        }
       />
       <Enquiry variant="contact" />
 

@@ -7,7 +7,7 @@ export const DURATION = {
   fadeUp: 0.9,
   lineReveal: 1.1,
   unmask: 1.4,
-  page: 0.4,
+  page: 0.3,
   reduced: 0.2,
 } as const;
 
