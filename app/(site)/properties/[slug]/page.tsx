@@ -17,7 +17,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { NextStep } from "@/components/layout/NextStep";
 import { formatSqft } from "@/lib/format";
 import { Gallery } from "@/components/properties/Gallery";
-import { isLowResGallery } from "@/lib/gallery";
+import { galleryPlan, sourceSizes } from "@/lib/gallery";
 import { enquireHref, InfoCard, propertyWhatsApp } from "@/components/properties/InfoCard";
 import { MobileEnquiryBar } from "@/components/properties/MobileEnquiryBar";
 import { PropertyCard } from "@/components/properties/PropertyCard";
@@ -139,7 +139,7 @@ async function PropertyDetail({ params }: Props) {
           {/* Hero: mosaic (desktop) / swipeable strip (phones), then name, place, key facts, actions. */}
           <div className="mt-6 md:mt-8">
             {images.length > 0 ? (
-              <Gallery images={images} title={p.name} compact={isLowResGallery(images)} />
+              <Gallery images={images} title={p.name} plan={galleryPlan(images)} sources={sourceSizes(images)} />
             ) : (
               <div className="relative -mx-6 aspect-[3/2] overflow-hidden md:-mx-10 lg:mx-0 lg:aspect-[2.2/1] lg:rounded-sm">
                 <ProjectArt property={p} priority />
