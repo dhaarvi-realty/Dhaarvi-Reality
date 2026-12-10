@@ -20,11 +20,55 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | Hero redesign | Closed: PR #10 superseded by "Hero A + founder & stats" (Cinematic Showcase chosen; Editorial Arch and the dev-only switch deleted) |
 | Hero A + founder & stats | Done, merged (PR #11, 6c6efbe). Cinematic Showcase is the only hero (calmer 6s slides, clickable progress lines, pause button, keyboard-only focus pause, static under reduced motion); client facts 5+ years / 80+ client deals in the stats row, hero stat line, About intro and story; brand-led Home "Our story" with a founder line (`showFounderOnHome`); founder block on About and round portrait on Contact from the client's photo (classical edits, duotone; docs/founder-photo-review.html). Founder story is a CLIENT REVIEW draft |
 | Hero timing + WhatsApp icon | Done, merged (PR #13, 8659de0). Home hero: 4s slides, 1.0s ease-in-out crossfade, Ken Burns from first paint and through each crossfade, next image fetched once the first has loaded, dots under reduced motion. Official WhatsApp glyph (simple-icons, WhatsApp green `--whatsapp`) everywhere; the floating button hides on /contact and while an enquiry form is in view (search forms don't count) |
-| Launch SEO + WhatsApp button fix | In review: PR "Launch SEO + WhatsApp button fix". Every host but dhaarvirealty.in sends X-Robots-Tag noindex (proxy.ts); canonical, titles, descriptions, sitemap and robots from lib/seo.ts; per-project share image from the cover; Home RealEstateAgent trimmed to name, logo, url, telephone and the five areas; WhatsApp glyph on an olive circle wherever green is under 3:1 |
+| Launch SEO + WhatsApp button fix | In review (PR #14). Also carries the founder story (CLIENT REVIEW until the client approves story + photo), founder Person JSON-LD and docs/LAUNCH.md. Every host but dhaarvirealty.in sends X-Robots-Tag noindex (proxy.ts); canonical, titles, descriptions, sitemap and robots from lib/seo.ts; per-project share image from the cover; Home RealEstateAgent trimmed to name, logo, url, telephone and the five areas; WhatsApp glyph on an olive circle wherever green is under 3:1 |
+| Page heroes | Draft (PR #12), after launch. Lives on `feat/page-heroes` (one-time exception); dev is merged in, never rebased. Release steps in "Next" below |
 | 5 CMS | Not started |
-| 6 Launch checks | Partly done in Launch readiness. Left: client review of legal pages, NEXT_PUBLIC_ALLOW_INDEXING=true + redeploy at launch, apex/www domain fix, go-live checklist |
+| 6 Launch checks | Done in Launch readiness + PR #14. Go-live runbook (10 Dec 2026, 6:00 PM IST, rollback steps): docs/LAUNCH.md. Left: client review of legal pages |
 
 Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealty/dhaarvi-realty`) and is hosted on the client's Vercel account (Hobby plan for now; upgrade to Pro if Vercel flags commercial use — no code changes needed). Work and push only on `dev`; `main` changes only through a pull request that the client account merges with "Create a merge commit", and that merge triggers the Vercel production deploy. The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
+
+## Next (after launch)
+
+**Page heroes (PR #12, draft):** before release,
+1. merge dev in;
+2. check CLS on `/properties/prestige-spring-heights` at 390 (5 runs);
+3. cap Godrej Epoque images at 1.25× (a 1 + 2 mosaic for sources under 1600px wide);
+4. mark it ready, merge into dev, then open dev → main.
+
+**SEO foundation**
+- Area pages (5) and developer pages, with internal links between projects, areas and developers.
+- GA4 key events: enquiry sent, WhatsApp click, call click.
+- Link Search Console to GA4.
+
+**Clean-up**
+- A few days after launch, remove `LAUNCH_AT` and `LAUNCH_PREVIEW_KEY`, from Vercel and from the gate code once it's no longer needed.
+
+**Email (Resend)**
+- Verify the dhaarvirealty.in domain DNS.
+- Set `ENQUIRY_FROM=enquiries@dhaarvirealty.in`.
+- Redeploy without the build cache.
+
+**Performance**
+- LazyMotion for Framer Motion.
+- PageSpeed Insights on the live domain.
+
+**Phase 5:** Sanity CMS. It also updates the sitemap date automatically, replacing `CONTENT_UPDATED` in lib/seo.ts.
+
+**From the client**
+- Google Business Profile, and Google reviews from past clients.
+- TS RERA agent number (shown in the footer via `settings.agentRera`).
+- Address, email and socials: add them to content/settings.ts; the JSON-LD picks them up.
+- Real testimonials, with permission.
+- Godrej Regal Pavilion images.
+- A daylight portrait.
+- Sign-off on: renders and logos, privacy and terms, the "Why Dhaarvi" and Process lines.
+
+**Accounts**
+- 2FA everywhere (GitHub, Vercel, GoDaddy, Resend, Google).
+- Delete the old Vercel project and the empty org.
+- Transfer the domain to the client's GoDaddy after the 10-day lock.
+- Zoho email.
+
 
 ## Phase 0 — Scaffold (done)
 This is a fresh create-next-app project (App Router, TypeScript, Tailwind, ESLint) with our kit copied in: CLAUDE.md, docs/, styles/ and public/brand/. Keep those as they are. Map every variable in styles/tokens.css into the Tailwind theme (colours, fonts, ease curves, container), load Cormorant Garamond and Inter with next/font, and set the favicon and apple icon from public/brand/. Install framer-motion and lenis. Finish with a bare home page that shows the tokens as swatches so I can check them. Run typecheck, lint and build and show me the output.
