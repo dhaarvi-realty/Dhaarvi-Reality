@@ -23,7 +23,7 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | Launch SEO + WhatsApp button fix | In review (PR #14). Also carries the founder story (CLIENT REVIEW until the client approves story + photo), founder Person JSON-LD and docs/LAUNCH.md. Every host but dhaarvirealty.in sends X-Robots-Tag noindex (proxy.ts); canonical, titles, descriptions, sitemap and robots from lib/seo.ts; per-project share image from the cover; Home RealEstateAgent trimmed to name, logo, url, telephone and the five areas; WhatsApp glyph on an olive circle wherever green is under 3:1 |
 | Page heroes | Draft (PR #12), after launch. Lives on `feat/page-heroes` (one-time exception); dev is merged in, never rebased. Release steps in "Next" below |
 | 5 CMS | Not started |
-| 6 Launch checks | Done in Launch readiness + PR #14. Go-live runbook (10 Dec 2026, 6:00 PM IST, rollback steps): docs/LAUNCH.md. Left: client review of legal pages |
+| 6 Launch checks | Done in Launch readiness + PR #14. Go-live runbook (Saturday 12 Dec 2026, 10:00 AM IST; rollback steps): docs/LAUNCH.md. Left: client review of legal pages |
 
 Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealty/dhaarvi-realty`) and is hosted on the client's Vercel account (Hobby plan for now; upgrade to Pro if Vercel flags commercial use — no code changes needed). Work and push only on `dev`; `main` changes only through a pull request that the client account merges with "Create a merge commit", and that merge triggers the Vercel production deploy. The domain `dhaarvirealty.in` lives in the client's GoDaddy account. Every new service (Resend, Turnstile, GA4, Sanity, Zoho) is created under `dhaarvirealty@gmail.com`.
 

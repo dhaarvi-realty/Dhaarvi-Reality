@@ -44,7 +44,9 @@ export const developerCount = new Set(properties.map((p) => p.developer)).size;
 /**
  * Founder, exactly as the client wants the name and title shown. The founder
  * block (About), the founder line on Home and the Contact portrait appear
- * once both are filled in. `FOUNDER_SHORT_NAME` is used in "Talk to … directly".
+ * once both are filled in. `FOUNDER_SHORT_NAME` is used in the founder story.
+ * Contact points never name him: the client wants visitors to reach the team
+ * ("Talk to our team", "us"), not him personally.
  */
 const FOUNDER_NAME = "Sureddy Santosh Reddy";
 const FOUNDER_TITLE = "Founder & Director";
@@ -54,10 +56,9 @@ const FOUNDER_SHORT_NAME = "Santosh";
 export const showFounderOnHome = true;
 
 /**
- * CLIENT REVIEW: founder story (wording supplied 10 Dec 2026), from the
- * client's facts only: 5+ years, 80+ client deals, the five developers, the
- * five areas. Remove this marker once the client approves the story and the
- * portrait (version b or c, docs/founder-photo-review.html).
+ * Founder story, approved by the client on 10 Dec 2026 together with portrait
+ * (b). Facts are the client's own: 5+ years, 80+ client deals, the five
+ * developers, the five areas. Change the wording only with the client.
  */
 const founderStory = (shortName: string) => [
   `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
@@ -101,7 +102,7 @@ export const whyDhaarvi: { quote?: { text: string; attribution: string }; reason
   // quote: a real line from the founder, once supplied.
   reasons: [
     { title: "Curated selection", text: "Projects from the developers we work with, matched to your brief rather than every listing in the city." },
-    { title: "Personal guidance", text: "One person to talk to, by phone or WhatsApp, from the first call onwards." },
+    { title: "Personal guidance", text: "One team to talk to, by phone or WhatsApp, from the first call onwards." },
     { title: "Location insight", text: "We focus on five Hyderabad areas, so we can talk you through each one." },
     { title: "Transparency", text: "RERA numbers shown where a project has them, and straight answers on price and possession." },
     { title: "End-to-end support", text: "Help with site visits, booking and the developer’s paperwork through to handover." },

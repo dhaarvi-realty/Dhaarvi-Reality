@@ -74,7 +74,7 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 ## Homepage and About copy: `content/home.ts`
 
 - `clientFacts`: the client's own figures (5+ years of experience, 80+ successful client deals). They feed the stats row, the hero stat line, the About intro and the story. Never add "best" or "No.1" claims.
-- `FOUNDER_NAME` / `FOUNDER_TITLE` / `FOUNDER_SHORT_NAME`: exactly as the client wants them shown. With both name and title set, About shows the founder block (portrait `public/brand/founder.webp`, name, title, founder story marked CLIENT REVIEW) and Contact shows a round portrait with "Talk to <short name> directly". Clear the name to hide all of it.
+- `FOUNDER_NAME` / `FOUNDER_TITLE` / `FOUNDER_SHORT_NAME`: exactly as the client wants them shown. With both name and title set, About shows the founder block (portrait `public/brand/founder.webp`, name, title, founder story approved by the client on 10 Dec 2026) and Home shows the "Founded by …" line. Contact points never name him: they say "Talk to our team" / "us" (client's wish). Clear the name to hide all of it.
 - `showFounderOnHome`: the quiet "Founded by … · Founder & Director" link under the Home story. Set `false` to hide it.
 - `story`: the brand-led company story on Home. Facts only.
 - `stats`: real numbers only. Years and deals come from `clientFacts`; projects and developers are counted from `content/properties.ts`. The block hides while empty.
