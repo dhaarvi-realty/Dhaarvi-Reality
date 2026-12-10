@@ -21,7 +21,7 @@ Run one phase per session. Start each with `/clear`, paste the prompt, review th
 | Hero A + founder & stats | Done, merged (PR #11, 6c6efbe). Cinematic Showcase is the only hero (calmer 6s slides, clickable progress lines, pause button, keyboard-only focus pause, static under reduced motion); client facts 5+ years / 80+ client deals in the stats row, hero stat line, About intro and story; brand-led Home "Our story" with a founder line (`showFounderOnHome`); founder block on About and round portrait on Contact from the client's photo (classical edits, duotone; docs/founder-photo-review.html). Founder story is a CLIENT REVIEW draft |
 | Hero timing + WhatsApp icon | Done, merged (PR #13, 8659de0). Home hero: 4s slides, 1.0s ease-in-out crossfade, Ken Burns from first paint and through each crossfade, next image fetched once the first has loaded, dots under reduced motion. Official WhatsApp glyph (simple-icons, WhatsApp green `--whatsapp`) everywhere; the floating button hides on /contact and while an enquiry form is in view (search forms don't count) |
 | Launch SEO + WhatsApp button fix | In review (PR #14). Also carries the founder story (CLIENT REVIEW until the client approves story + photo), founder Person JSON-LD and docs/LAUNCH.md. Every host but dhaarvirealty.in sends X-Robots-Tag noindex (proxy.ts); canonical, titles, descriptions, sitemap and robots from lib/seo.ts; per-project share image from the cover; Home RealEstateAgent trimmed to name, logo, url, telephone and the five areas; WhatsApp glyph on an olive circle wherever green is under 3:1 |
-| Page heroes | Draft (PR #12), after launch. Lives on `feat/page-heroes` (one-time exception); dev is merged in, never rebased. Release steps in "Next" below |
+| Page heroes | Ready for review (PR #12), release after launch. Lives on `feat/page-heroes` (one-time exception); dev is merged in, never rebased. Release steps in "Next" below |
 | 5 CMS | Not started |
 | 6 Launch checks | Done in Launch readiness + PR #14. Go-live runbook (Saturday 12 Dec 2026, 10:00 AM IST; rollback steps): docs/LAUNCH.md. Left: client review of legal pages |
 
@@ -29,11 +29,9 @@ Ownership: the repo lives in the client's personal GitHub account (`dhaarvirealt
 
 ## Next (after launch)
 
-**Page heroes (PR #12, draft):** before release,
-1. merge dev in;
-2. check CLS on `/properties/prestige-spring-heights` at 390 (5 runs);
-3. cap Godrej Epoque images at 1.25× (a 1 + 2 mosaic for sources under 1600px wide);
-4. mark it ready, merge into dev, then open dev → main.
+**Page heroes (PR #12, ready for review):** done on the branch: dev merged in; CLS fixed (loading skeleton at least a screen tall, so the footer can't flash into view); Godrej Epoque on the compact 1 + 2 mosaic (≤ 1.06×). Still to do:
+1. merge PR #12 into dev;
+2. then open dev → main.
 
 **SEO foundation**
 - Area pages (5) and developer pages, with internal links between projects, areas and developers.

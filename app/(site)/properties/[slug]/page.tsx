@@ -17,6 +17,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { NextStep } from "@/components/layout/NextStep";
 import { formatSqft } from "@/lib/format";
 import { Gallery } from "@/components/properties/Gallery";
+import { isLowResGallery } from "@/lib/gallery";
 import { enquireHref, InfoCard, propertyWhatsApp } from "@/components/properties/InfoCard";
 import { MobileEnquiryBar } from "@/components/properties/MobileEnquiryBar";
 import { PropertyCard } from "@/components/properties/PropertyCard";
@@ -88,10 +89,16 @@ export default function PropertyPage({ params }: Props) {
   );
 }
 
-/** Same outline as the page top (breadcrumb, mosaic, two-line heading), so nothing jumps. */
+/**
+ * Same outline as the page top (breadcrumb, mosaic, two-line heading), so
+ * nothing jumps. At least a screen tall: React can stream the finished page
+ * in a later chunk than this fallback, and a cold load may paint in between;
+ * a shorter skeleton would show the footer in the first screen, then push it
+ * out (a 0.2 layout shift at 390px).
+ */
 function PropertySkeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading property" className="bg-linen pt-6 pb-24 md:pt-8 md:pb-36">
+    <div aria-busy="true" aria-label="Loading property" className="min-h-svh bg-linen pt-6 pb-24 md:pt-8 md:pb-36">
       <div className="container-site">
         <div className="h-4 w-56 rounded-sm bg-sand" />
         <div className="-mx-6 mt-6 aspect-[3/2] bg-sand md:-mx-10 md:mt-8 lg:mx-0 lg:aspect-[2.2/1] lg:rounded-sm" />
@@ -132,7 +139,7 @@ async function PropertyDetail({ params }: Props) {
           {/* Hero: mosaic (desktop) / swipeable strip (phones), then name, place, key facts, actions. */}
           <div className="mt-6 md:mt-8">
             {images.length > 0 ? (
-              <Gallery images={images} title={p.name} />
+              <Gallery images={images} title={p.name} compact={isLowResGallery(images)} />
             ) : (
               <div className="relative -mx-6 aspect-[3/2] overflow-hidden md:-mx-10 lg:mx-0 lg:aspect-[2.2/1] lg:rounded-sm">
                 <ProjectArt property={p} priority />
