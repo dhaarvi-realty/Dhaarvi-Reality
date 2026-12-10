@@ -15,6 +15,8 @@ import { propertyBySlug } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
 import { placeLine } from "@/lib/format";
 import { areaBySlug } from "@/content/areas";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { founderPerson } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata(PAGES.about);
 
@@ -28,8 +30,10 @@ const aerial = project?.images?.[2];
  * block, partners, values and process, and the next-step band.
  */
 export default function AboutPage() {
+  const person = founderPerson();
   return (
     <>
+      {person && <JsonLd data={person} />}
       <PageHero
         tone="linen"
         crumbs={[{ name: "About", href: "/about" }]}
