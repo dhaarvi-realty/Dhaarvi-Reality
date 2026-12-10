@@ -11,16 +11,21 @@ import { ImageKindLabel } from "@/components/home/Photo";
 /**
  * Full-screen photo viewer on olive. Esc closes, arrow keys move, Tab is
  * trapped inside, focus returns to the opener on close, page scroll is locked.
- * Reduced motion: 0.2s fades only.
+ * Reduced motion: 0.2s fades only. A photo is never drawn above 1× its
+ * pixels (`sources`, in source px): on a 2× screen a 1297px photo is at
+ * most 648px wide, centred on the olive.
  */
 export function Lightbox({
   images,
+  sources,
   index,
   onIndex,
   onClose,
   title,
 }: {
   images: ImageRef[];
+  /** Source [width, height] per image; [0, 0] when unknown (then it just fits the screen). */
+  sources: [number, number][];
   index: number | null;
   onIndex: (i: number) => void;
   onClose: () => void;
@@ -111,13 +116,13 @@ export function Lightbox({
             <AnimatePresence initial={false}>
               <motion.div
                 key={index}
-                className="absolute inset-0 mx-4 md:mx-24"
+                className="absolute inset-0 mx-4 flex items-center justify-center [container-type:size] md:mx-24"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={fade}
               >
-                <Image src={images[index].src} alt={images[index].alt} fill sizes="100vw" className="object-contain" />
+                <LightboxPhoto image={images[index]} source={sources[index]} />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -145,5 +150,29 @@ export function Lightbox({
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/**
+ * Fits the photo area like object-fit: contain, capped at 1× the source
+ * pixels for this screen's density (the dialog only renders after a click,
+ * so devicePixelRatio is safe to read). The width is set explicitly from the
+ * area (container units): the optimizer never enlarges, so a 1297px source
+ * arrives for a "1920w" candidate and an auto width would shrink it.
+ */
+function LightboxPhoto({ image, source }: { image: ImageRef; source: [number, number] | undefined }) {
+  const [w, h] = source ?? [0, 0];
+  if (!w || !h) return <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-contain" />;
+  const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
+  const cssW = Math.floor(w / dpr);
+  return (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={w}
+      height={h}
+      sizes={`(max-width: ${cssW}px) 100vw, ${cssW}px`}
+      style={{ width: `min(100cqw, ${cssW}px, ${(100 * w) / h}cqh)`, height: "auto" }}
+    />
   );
 }

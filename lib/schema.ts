@@ -95,3 +95,17 @@ export function residence(p: Property): Graph {
     ],
   };
 }
+
+/** Inner pages: the breadcrumb trail, Home first. `href` is a site path. */
+export function breadcrumbList(items: { name: string; href: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: `${SITE_URL}${c.href === "/" ? "" : c.href}`,
+    })),
+  };
+}
