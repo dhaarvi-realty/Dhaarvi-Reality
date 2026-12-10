@@ -61,6 +61,7 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
               <Photo image={enquiryImage} sizes="(min-width: 1024px) 40vw, 100vw" />
             </Unmask>
             <div data-track-area="enquiry-contact" className="relative bg-olive p-7 md:p-9 lg:absolute lg:right-10 lg:bottom-10 lg:left-10">
+              {/* Team wording only: the client doesn't want visitors sent to him personally. */}
               <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">Talk to us directly</p>
               <ul className="mt-5 space-y-3.5">
                 <Contact href={telHref()} icon={<PhoneIcon />}>

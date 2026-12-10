@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { settings } from "@/content/settings";
-import { founder } from "@/content/home";
 import { mailHref, whatsappHref } from "@/lib/whatsapp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
@@ -44,8 +42,8 @@ function DirectCard({ href, icon, label, value, external }: { href?: string; ico
 }
 
 /**
- * Contact: split olive hero (headline left; Call / WhatsApp / Email cards and
- * the founder's portrait right), the enquiry form straight after, then the
+ * Contact: split olive hero (headline left; the WhatsApp card, Email once set,
+ * and "Talk to our team" right), the enquiry form straight after, then the
  * office. ?property=<slug> pre-fills the form (read inside <Suspense> in Enquiry).
  */
 export default function ContactPage() {
@@ -80,13 +78,8 @@ export default function ContactPage() {
               </li>
               {settings.email && <DirectCard href={mailHref()} icon={<MailIcon className="h-5 w-5" />} label="Email" value={settings.email} />}
             </ul>
-            {founder?.photo && (
-              // The founder's small round portrait (shown 56px; real detail is ~320px, so sharp).
-              <div className="mt-6 flex items-center gap-4">
-                <Image src={founder.photo.src} alt={founder.photo.alt} width={56} height={56} sizes="56px" className="size-14 shrink-0 rounded-full object-cover object-[50%_25%] ring-1 ring-champagne/60" />
-                <p className="text-[11px] leading-relaxed font-medium tracking-tagline text-champagne uppercase">Talk to {founder.shortName} directly</p>
-              </div>
-            )}
+            {/* Team wording only: the client doesn't want visitors sent to him personally. */}
+            <p className="mt-6 text-[11px] leading-relaxed font-medium tracking-tagline text-champagne uppercase">Talk to our team</p>
           </div>
         }
       />
