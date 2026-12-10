@@ -62,7 +62,7 @@ export const showFounderOnHome = true;
  */
 const founderStory = (shortName: string) => [
   `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
-  `His work centres on the neighbourhoods where Hyderabad is growing fastest: Kokapet, Kollur, Rajendra Nagar, Mamidipally and Kukatpally. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with one person to call.`,
+  `His work centres on the neighbourhoods where Hyderabad is growing fastest: Kokapet, Kollur, Rajendra Nagar, Mamidipally and Kukatpally. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with our team beside them at every step.`,
   `For ${shortName}, every deal rests on the same thing: honest advice, so that clients come back and refer their families and friends.`,
 ];
 
