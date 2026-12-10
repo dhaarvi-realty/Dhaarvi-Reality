@@ -1,23 +1,63 @@
 import { ImageResponse } from "next/og";
-import { properties, propertyBySlug } from "@/content/properties";
+import { coverOf, properties, propertyBySlug } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
 import { formatPrice, placeLine } from "@/lib/format";
-import { C, OG_SIZE, OgFrame, TAGLINE, ogAssets } from "@/lib/og";
+import { C, OG_SIZE, OgFrame, TAGLINE, asJpeg, coverDataUrl, ogAssets } from "@/lib/og";
 
-export const alt = "Project card from Dhaarvi Realty";
+export const alt = "Project image from Dhaarvi Realty";
 export const size = OG_SIZE;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
+
+const KIND_LABEL = { render: "ARTIST’S IMPRESSION", representational: "REPRESENTATIONAL IMAGE" } as const;
 
 export function generateStaticParams() {
   return properties.map((p) => ({ slug: p.slug }));
 }
 
-/** Per-property share image: the branded project card at 1200×630. */
+/**
+ * Per-project share image, 1200×630 JPEG: the project's cover photo (with its
+ * "Artist's impression" / "Representational image" label, as on the site),
+ * or the branded project card when it has no cover.
+ */
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = propertyBySlug(slug);
   const { logo, emblem, fonts } = await ogAssets();
+
+  const cover = p && coverOf(p);
+  if (cover) {
+    const photo = await coverDataUrl(cover.src, cover.position);
+    return asJpeg(
+      new ImageResponse(
+        (
+          <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Inter" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain img */}
+            <img src={photo} alt="" width={OG_SIZE.width} height={OG_SIZE.height} style={{ position: "absolute", top: 0, left: 0 }} />
+            {cover.imageKind && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 28,
+                  bottom: 28,
+                  display: "flex",
+                  padding: "9px 14px",
+                  borderRadius: 3,
+                  backgroundColor: `${C.olive}cc`,
+                  color: C.linen,
+                  fontSize: 16,
+                  letterSpacing: "0.16em",
+                }}
+              >
+                {KIND_LABEL[cover.imageKind]}
+              </div>
+            )}
+          </div>
+        ),
+        { ...size, fonts },
+      ),
+    );
+  }
 
   const developer = p && developerBySlug(p.developer)?.name;
   const area = p && areaBySlug(p.area)?.name;
@@ -25,7 +65,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const last = words.length > 1 ? words.pop() : undefined;
   const facts = p ? [p.configuration, placeLine(p.locality, area), p.possession && `Possession ${p.possession}`].filter(Boolean).join("   ·   ") : TAGLINE;
 
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <OgFrame emblem={emblem}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: "84px 96px" }}>
@@ -49,5 +89,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       </OgFrame>
     ),
     { ...size, fonts },
-  );
+  ));
 }

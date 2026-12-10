@@ -3,7 +3,7 @@ import { footerNav, legalNav } from "@/content/navigation";
 import { settings } from "@/content/settings";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
-import { MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon, socialLabel } from "@/components/ui/icons";
+import { MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon, WhatsAppMark, socialLabel } from "@/components/ui/icons";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { Year } from "./Year";
@@ -83,7 +83,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className={buttonClass("outlineOnDark")}
             >
-              <WhatsAppIcon className="h-4 w-4" />
+              <WhatsAppMark />
               WhatsApp
             </a>
           </FadeUp>

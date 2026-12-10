@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { enquiryImage, founder } from "@/content/home";
+import { enquiryImage } from "@/content/home";
 import { settings } from "@/content/settings";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
@@ -51,15 +50,8 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
               <Photo image={enquiryImage} sizes="(min-width: 1024px) 40vw, 100vw" />
             </Unmask>
             <div data-track-area="enquiry-contact" className="relative bg-olive p-7 md:p-9 lg:absolute lg:right-10 lg:bottom-10 lg:left-10">
-              {!home && founder?.photo ? (
-                // Contact page: the founder's small round portrait (shown 56px; real detail is ~320px, so sharp).
-                <div className="flex items-center gap-4">
-                  <Image src={founder.photo.src} alt={founder.photo.alt} width={56} height={56} sizes="56px" className="size-14 shrink-0 rounded-full object-cover object-[50%_25%] ring-1 ring-champagne/60" />
-                  <p className="text-[11px] leading-relaxed font-medium tracking-tagline text-champagne uppercase">Talk to {founder.shortName} directly</p>
-                </div>
-              ) : (
-                <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">Talk to us directly</p>
-              )}
+              {/* Team wording only: the client doesn't want visitors sent to him personally. */}
+              <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">{home ? "Talk to us directly" : "Talk to our team"}</p>
               <ul className="mt-5 space-y-3.5">
                 <Contact href={telHref()} icon={<PhoneIcon />}>
                   {settings.phone}

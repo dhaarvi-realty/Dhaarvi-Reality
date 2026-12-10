@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { settings } from "@/content/settings";
 import { LEGAL_UPDATED } from "@/lib/legal";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Dhaarvi Realty collects, uses and protects the details you share through this website, WhatsApp and phone.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata(PAGES.privacy);
 
 // CLIENT REVIEW REQUIRED BEFORE LAUNCH. Plain-English draft written from what
 // the site actually does (enquiry form via Resend, Cloudflare Turnstile, GA4

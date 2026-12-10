@@ -1,20 +1,21 @@
 import type { MetadataRoute } from "next";
 import { properties } from "@/content/properties";
-import { SITE_URL } from "@/lib/site";
+import { CONTENT_UPDATED, PAGES, canonicalUrl } from "@/lib/seo";
 
-/** All public pages plus every property. Referenced from robots.txt once indexing is on. */
+/**
+ * Every public page (lib/seo.ts PAGES) plus every project, on
+ * https://dhaarvirealty.in. /launching, /tokens and 404s are never listed.
+ * Referenced from robots.txt once indexing is on.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
-    { path: "", priority: 1, changeFrequency: "weekly" },
-    { path: "/properties", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/about", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
-    { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
-    { path: "/credits", priority: 0.1, changeFrequency: "yearly" },
-  ];
+  const lastModified = new Date(CONTENT_UPDATED);
   return [
-    ...pages.map((p) => ({ url: `${SITE_URL}${p.path}`, changeFrequency: p.changeFrequency, priority: p.priority })),
-    ...properties.map((p) => ({ url: `${SITE_URL}/properties/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...Object.values(PAGES).map((p) => ({ url: canonicalUrl(p.path), lastModified, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...properties.map((p) => ({
+      url: canonicalUrl(`/properties/${p.slug}`),
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
   ];
 }

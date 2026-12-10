@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { settings } from "@/content/settings";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Enquiry } from "@/components/home/Enquiry";
@@ -6,11 +7,7 @@ import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { PinIcon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  alternates: { canonical: "/contact" },
-  description: "Contact Dhaarvi Realty in Hyderabad: call or WhatsApp +91 91603 04234, or send an enquiry about a project.",
-};
+export const metadata: Metadata = pageMetadata(PAGES.contact);
 
 /**
  * Contact: enquiry card (form + direct contact details), then the office.

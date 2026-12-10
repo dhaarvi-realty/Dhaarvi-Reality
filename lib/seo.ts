@@ -1,0 +1,202 @@
+import type { Metadata } from "next";
+import type { Property } from "./types";
+import { SITE_URL } from "./site";
+import { placeLine } from "./format";
+import { settings } from "@/content/settings";
+import { clientFacts, hero } from "@/content/home";
+import { areaBySlug } from "@/content/areas";
+import { developerBySlug } from "@/content/developers";
+
+/**
+ * Search metadata in one place: canonical URLs, page titles and descriptions,
+ * project titles, the sitemap list and which hosts may be indexed.
+ * lib/seo.test.ts checks the rules (lengths, uniqueness, canonical shape).
+ */
+
+export const SITE_NAME = "Dhaarvi Realty";
+
+/** The only host search engines may index. Every other host (*.vercel.app, www, localhost) gets X-Robots-Tag noindex from proxy.ts. */
+export const CANONICAL_HOST = new URL(SITE_URL).host;
+export const NOINDEX = "noindex, nofollow";
+
+/** The X-Robots-Tag a response on `host` must carry, or null on the real domain. */
+export function robotsHeaderFor(host: string | null): string | null {
+  const name = (host ?? "").split(":")[0].toLowerCase();
+  return name === CANONICAL_HOST ? null : NOINDEX;
+}
+
+/** https://dhaarvirealty.in + path: no www, no trailing slash, no query string. */
+export function canonicalUrl(path: string): string {
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, "");
+  return clean ? `${SITE_URL}${clean.startsWith("/") ? clean : `/${clean}`}` : SITE_URL;
+}
+
+/** Date the listed content last changed. Bump it when pages or projects change (sitemap lastModified). */
+export const CONTENT_UPDATED = "2026-12-10";
+
+type PageSeo = { path: string; title: string; description: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
+
+const phone = settings.phone;
+
+/** Every indexable page except projects (those come from content/properties.ts). Order = sitemap order. */
+export const PAGES = {
+  home: {
+    path: "/",
+    title: `${SITE_NAME} · Apartments and villas in Hyderabad`,
+    description: `${SITE_NAME}: ${hero.intro}`,
+    priority: 1,
+    changeFrequency: "weekly",
+  },
+  properties: {
+    path: "/properties",
+    title: "Properties",
+    description:
+      "Apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, Hyderabad.",
+    priority: 0.9,
+    changeFrequency: "weekly",
+  },
+  about: {
+    path: "/about",
+    title: "About",
+    description: `About Dhaarvi Realty, Hyderabad: ${clientFacts.yearsExperience} years and ${clientFacts.clientDeals} client deals as a sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa homes.`,
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact",
+    description: `Contact Dhaarvi Realty in Hyderabad: WhatsApp or call ${phone}, or send an enquiry about a Prestige, Godrej, Brigade, Vaishnaoi or Sreenivasa project.`,
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy policy",
+    description:
+      "How Dhaarvi Realty collects, uses and protects the details you share through this website's enquiry form, on WhatsApp and by phone.",
+    priority: 0.2,
+    changeFrequency: "yearly",
+  },
+  terms: {
+    path: "/terms",
+    title: "Terms of use",
+    description:
+      "Terms for using dhaarvirealty.in: where project information comes from, why prices are on request, and why nothing here is an offer or a guarantee.",
+    priority: 0.2,
+    changeFrequency: "yearly",
+  },
+  credits: {
+    path: "/credits",
+    title: "Image credits",
+    description:
+      "Where the images on dhaarvirealty.in come from: developers' own renders, licensed area photographs and atmosphere photos.",
+    priority: 0.1,
+    changeFrequency: "yearly",
+  },
+} satisfies Record<string, PageSeo>;
+
+/**
+ * The branded default share image (app/opengraph-image.tsx). Pages that set
+ * their own openGraph replace the inherited one, so they name it explicitly.
+ */
+export const DEFAULT_SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dhaarvi Realty: Building trust, creating landmarks" };
+
+/** Metadata for a page: title, description, canonical and matching Open Graph and Twitter fields. */
+export function pageMetadata(page: PageSeo & { absoluteTitle?: boolean }): Metadata {
+  const url = canonicalUrl(page.path);
+  const title = page.path === "/" || page.absoluteTitle ? { absolute: page.title } : page.title;
+  return {
+    title,
+    description: page.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "en_IN",
+      url,
+      title: page.title === PAGES.home.title ? page.title : `${page.title} · ${SITE_NAME}`,
+      description: page.description,
+      images: [DEFAULT_SHARE_IMAGE],
+    },
+    twitter: { card: "summary_large_image", images: [DEFAULT_SHARE_IMAGE.url] },
+  };
+}
+
+/** /launching: the holding page. Never indexed, never in the sitemap. */
+export const LAUNCHING = {
+  path: "/launching",
+  title: "Launching soon",
+  description: `Dhaarvi Realty's website is launching soon. Until then, WhatsApp or call ${phone} about apartments and villas in Hyderabad.`,
+};
+
+export const launchingMetadata: Metadata = {
+  title: LAUNCHING.title,
+  description: LAUNCHING.description,
+  robots: { index: false, follow: false },
+};
+
+export const NOT_FOUND = {
+  title: "Page not found",
+  description:
+    "This page isn't on dhaarvirealty.in. Search projects by name, developer or area, or go back to the Dhaarvi Realty home page.",
+};
+
+/* ---------- Projects ---------- */
+
+/** "2–4 BHK apartments & villas", "3, 4 BHK apartments", "4, 5 BHK villas". */
+export function configurationLabel(p: Pick<Property, "configuration" | "type">): string {
+  const c = p.configuration.replace(/;\s*/g, " & ");
+  if (/apartment|villa|plot|commercial/i.test(c)) return c;
+  return `${c} ${p.type === "Villa" ? "villas" : p.type === "Plot" ? "plots" : p.type === "Commercial" ? "commercial spaces" : "apartments"}`;
+}
+
+/** "<Project> – <configuration> in <area> | Dhaarvi Realty" (absolute, no template). */
+export function projectTitle(p: Property): string {
+  if (p.seo?.title) return p.seo.title;
+  const area = areaBySlug(p.area)?.name;
+  return `${p.name} – ${configurationLabel(p)}${area ? ` in ${area}` : ""} | ${SITE_NAME}`;
+}
+
+const DESC_MIN = 120;
+const DESC_MAX = 160;
+
+/**
+ * Developer, place, possession and every RERA number, from content only, in
+ * 120–160 characters. Long place names shorten first (locality dropped, then
+ * "Hyderabad"); short descriptions get "Price on request" and a sign-off.
+ */
+export function projectDescription(p: Property): string {
+  if (p.seo?.description) return p.seo.description;
+  const developer = developerBySlug(p.developer)?.name;
+  const area = areaBySlug(p.area)?.name;
+  const facts = [p.possession && `Possession ${p.possession}.`, p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`].filter(
+    Boolean,
+  ) as string[];
+  const places = [`${placeLine(p.locality, area)}, Hyderabad`, area ? `${area}, Hyderabad` : "Hyderabad", area ?? "Hyderabad"];
+  const extras = ["Price on request.", "Enquire with Dhaarvi Realty."];
+
+  let best = "";
+  for (const place of places) {
+    const core = [`${p.name}: ${configurationLabel(p)}${developer ? ` by ${developer}` : ""} in ${place}.`, ...facts].join(" ");
+    if (core.length > DESC_MAX) continue;
+    best = core;
+    for (const extra of extras) {
+      if (best.length >= DESC_MIN) break;
+      if (`${best} ${extra}`.length <= DESC_MAX) best = `${best} ${extra}`;
+    }
+    break;
+  }
+  return best || `${p.name}: ${configurationLabel(p)}. ${facts.join(" ")}`.slice(0, DESC_MAX);
+}
+
+export function projectMetadata(p: Property): Metadata {
+  const url = canonicalUrl(`/properties/${p.slug}`);
+  const description = projectDescription(p);
+  const title = projectTitle(p);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description },
+  };
+}

@@ -67,3 +67,35 @@ export function OgFrame({ emblem, children }: { emblem: string; children: ReactN
     </div>
   );
 }
+
+/**
+ * A project image cropped to the share size like CSS object-fit: cover with
+ * its object-position (default centre), as a JPEG data URL for next/og
+ * (which can't read WebP).
+ */
+export async function coverDataUrl(src: string, position = "50% 50%"): Promise<string> {
+  const { default: sharp } = await import("sharp");
+  const file = join(process.cwd(), "public", src);
+  const { width = 0, height = 0 } = await sharp(file).metadata();
+  const scale = Math.max(OG_SIZE.width / width, OG_SIZE.height / height);
+  const w = Math.ceil(width * scale);
+  const h = Math.ceil(height * scale);
+  const pct = (v: string | undefined) => (v?.endsWith("%") ? Math.min(100, Math.max(0, parseFloat(v))) / 100 : 0.5);
+  const [px, py] = position.split(/\s+/).map(pct);
+  const jpeg = await sharp(file)
+    .resize(w, h)
+    .extract({ left: Math.round((w - OG_SIZE.width) * px), top: Math.round((h - OG_SIZE.height) * (py ?? 0.5)), ...OG_SIZE })
+    .jpeg({ quality: 88 })
+    .toBuffer();
+  return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+}
+
+/**
+ * Share images go out as JPEG: link previews (WhatsApp especially) drop
+ * large images, and a photo as PNG is several times the size.
+ */
+export async function asJpeg(image: Response): Promise<Response> {
+  const { default: sharp } = await import("sharp");
+  const jpeg = await sharp(Buffer.from(await image.arrayBuffer())).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
+}

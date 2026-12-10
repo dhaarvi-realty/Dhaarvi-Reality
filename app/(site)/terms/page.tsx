@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { PAGES, pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { settings } from "@/content/settings";
 import { LEGAL_UPDATED } from "@/lib/legal";
 
-export const metadata: Metadata = {
-  title: "Terms of use",
-  description: "Terms for using dhaarvirealty.in: where listing information comes from, prices on request, and no offer or guarantee.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata(PAGES.terms);
 
 // CLIENT REVIEW REQUIRED BEFORE LAUNCH. Plain-English draft written from what
 // the site does. Not legal advice: the client (ideally with their adviser)

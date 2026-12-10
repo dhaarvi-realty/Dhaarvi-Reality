@@ -4,7 +4,7 @@ import { settings } from "@/content/settings";
 import { formatPrice, formatSqft } from "@/lib/format";
 import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { PhoneIcon, WhatsAppMark } from "@/components/ui/icons";
 
 export const enquireHref = (p: Property) => `/contact?property=${encodeURIComponent(p.slug)}`;
 export const propertyWhatsApp = (p: Property) => whatsappHref(`Hello Dhaarvi Realty, I'd like to know more about ${p.name}.`);
@@ -48,7 +48,7 @@ export function InfoCard({ property: p }: { property: Property }) {
           Enquire about this home
         </ButtonLink>
         <a href={propertyWhatsApp(p)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "w-full")}>
-          <WhatsAppIcon className="h-4 w-4" />
+          <WhatsAppMark />
           WhatsApp
         </a>
         {tel ? (
