@@ -138,15 +138,27 @@ html[data-intro] .intro-loader {
    Content stays in the DOM (search, anchors, find-in-page and in-view
    reveals all still work). Paint containment clips overflow, so only wrap
    sections whose content stays inside them. */
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 960px;
+/* Not on touch screens: a fast fling can outrun content-visibility and
+   show blank gaps until the browser catches up (seen in Brave on Android). */
+@media (hover: hover) and (pointer: fine) {
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 960px;
+  }
+}
+
+/* Touch screens: the raised shadow with a much smaller blur radius, cheaper to
+   paint on large cards while scrolling (same colour as the token). */
+@media (pointer: coarse) {
+  :root {
+    --shadow-raised: 0 14px 32px -18px rgba(47, 42, 38, 0.3);
+  }
 }
 
 /* ---------- Above-the-fold entrances (FadeUp / LineReveal `instant`) ----------
-   Same motion as the Framer primitives (rise 28px / 16px mobile, ease-luxe,
-   0.9s / 1.1s) but driven by CSS, so the first screen animates from first
-   paint instead of waiting for hydration (LCP). Headings (.enter-line) are
+   Same motion as the Framer primitives (a 16px / 10px mobile settle,
+   transform only, ease-luxe, 0.9s / 1.1s) but driven by CSS, so the first
+   screen is visible and moving from first paint, not after hydration (LCP). Headings (.enter-line) are
    visible from the first frame: the lines settle 0.35em upward, transform
    only (no mask, no opacity), so they can be painted as LCP at once.
    Inside the home hero ([data-hero]) they start as the intro loader fades. */
@@ -158,11 +170,9 @@ html[data-intro] .intro-loader {
 }
 @keyframes enter-fade {
   from {
-    opacity: 0;
-    transform: translateY(var(--enter-rise, 28px));
+    transform: translateY(var(--enter-rise, 16px));
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -174,17 +184,9 @@ html[data-intro] .intro-loader {
     transform: none;
   }
 }
-@keyframes enter-opacity {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @media (max-width: 767px) {
   .enter-fade {
-    --enter-rise: 16px;
+    --enter-rise: 10px;
   }
 }
 html[data-intro] [data-hero] .enter-fade,
@@ -194,7 +196,7 @@ html[data-intro] [data-hero] .enter-line {
 @media (prefers-reduced-motion: reduce) {
   .enter-fade,
   html[data-intro] [data-hero] .enter-fade {
-    animation: enter-opacity 0.2s linear both;
+    animation: none;
   }
   /* Headings are already visible: no movement, no fade. */
   .enter-line,

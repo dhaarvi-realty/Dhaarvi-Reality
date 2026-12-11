@@ -149,7 +149,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
                 fetchPriority={i === 0 ? "high" : "low"}
                 loading="eager"
                 onLoad={() => setReady((r) => (r[i] ? r : r.map((v, j) => (j === i ? true : v))))}
-                className="object-cover"
+                className="bg-olive object-cover"
                 style={{ objectPosition: img.position ?? "center" }}
               />
               {img.imageKind && <ImageKindLabel kind={img.imageKind} className="absolute top-3 right-3 md:top-5 md:right-5" />}

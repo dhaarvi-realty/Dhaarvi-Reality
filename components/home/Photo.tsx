@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import type { ImageKind, ImageRef } from "@/lib/types";
 
 /**
- * Fills its (positioned, sized) parent. `zoom` adds the slow card hover zoom;
+ * Fills its (positioned, sized) parent. A sand fill sits behind the photo
+ * (`bg-sand` on the img), so a slow image never shows white; pass `bg-olive`
+ * in `className` on olive surfaces. `zoom` adds the slow card hover zoom;
  * the parent link needs the `group` class. A developer render
  * (`image.imageKind`) gets a small "Artist's impression" or
  * "Representational image" label; `labelClass`
@@ -40,7 +42,7 @@ export function Photo({
         fetchPriority={preload ? "high" : undefined}
         data-sample={image.sample ? "true" : undefined}
         style={{ objectPosition: position ?? image.position ?? "center" }}
-        className={`object-cover ${
+        className={`bg-sand object-cover ${
           zoom
             ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             : ""
