@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EMBLEM_SIZES } from "@/lib/emblem";
 import type { Property } from "@/lib/types";
 import { developerBySlug } from "@/content/developers";
 import { areaBySlug } from "@/content/areas";
@@ -50,7 +51,7 @@ export function ProjectArt({
       {/* Emblem watermark, bottom right */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute -bottom-[18%] -z-10 w-[78%] max-w-[566px] opacity-[0.07] ${align === "end" ? "-left-[12%]" : "-right-[12%]"} ${
+        className={`pointer-events-none absolute -bottom-[18%] -z-10 w-[78%] max-w-[min(566px,var(--emblem-max))] opacity-[0.07] ${align === "end" ? "-left-[12%]" : "-right-[12%]"} ${
           zoom
             ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             : ""
@@ -61,7 +62,7 @@ export function ProjectArt({
           alt=""
           width={566}
           height={426}
-          sizes="(min-width: 768px) 566px, 78vw"
+          sizes={EMBLEM_SIZES}
           preload={priority}
           // Never lazy: every card shares this one file (cached after the first),
           // and a lazy copy would make Next misreport the page header's eager

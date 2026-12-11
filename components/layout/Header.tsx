@@ -94,13 +94,13 @@ export function Header() {
             <span
               className={`block transition-opacity duration-700 ease-luxe ${solid ? "opacity-0" : "opacity-100"}`}
             >
-              <Logo tone="light" eager={isHeroRoute(pathname)} className="h-11 w-auto lg:h-14" />
+              <Logo tone="light" eager={isHeroRoute(pathname)} placement="header" />
             </span>
             <span
               aria-hidden
               className={`absolute inset-0 transition-opacity duration-700 ease-luxe ${solid ? "opacity-100" : "opacity-0"}`}
             >
-              <Logo tone="gold" eager={!isHeroRoute(pathname)} className="h-11 w-auto lg:h-14" />
+              <Logo tone="gold" eager={!isHeroRoute(pathname)} placement="header" />
             </span>
           </Link>
 

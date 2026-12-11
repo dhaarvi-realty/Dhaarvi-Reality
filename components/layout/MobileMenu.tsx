@@ -79,7 +79,7 @@ export function MobileMenu({
               aria-label="Dhaarvi Realty, home"
               className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
-              <Logo tone="light" eager className="h-11 w-auto" />
+              <Logo tone="light" eager placement="menu" />
             </Link>
             <button
               type="button"

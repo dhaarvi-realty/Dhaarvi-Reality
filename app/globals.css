@@ -147,6 +147,41 @@ html[data-intro] .intro-loader {
   }
 }
 
+/*
+ * Emblem watermarks: largest drawn width (lib/emblem.ts). The files are 565–566 px
+ * and there is no bigger master, so the cap falls as density rises: each step
+ * keeps the stretch <= 1.25x up to the next step, and exactly 1x on 2x screens.
+ * lib/emblem.test.ts checks these numbers.
+ */
+:root {
+  --emblem-max: 565px;
+}
+/* Exactly 1x (most desktop monitors): room for 1.25x, close to the design widths. */
+@media (max-resolution: 1dppx) {
+  :root { --emblem-max: 706px; }
+}
+@media (min-resolution: 1.25dppx) {
+  :root { --emblem-max: 470px; }
+}
+@media (min-resolution: 1.5dppx) {
+  :root { --emblem-max: 403px; }
+}
+@media (min-resolution: 1.75dppx) {
+  :root { --emblem-max: 353px; }
+}
+@media (min-resolution: 2dppx) {
+  :root { --emblem-max: 282px; }
+}
+@media (min-resolution: 2.5dppx) {
+  :root { --emblem-max: 235px; }
+}
+@media (min-resolution: 3dppx) {
+  :root { --emblem-max: 201px; }
+}
+@media (min-resolution: 3.5dppx) {
+  :root { --emblem-max: 176px; }
+}
+
 /* Touch screens: the raised shadow with a much smaller blur radius, cheaper to
    paint on large cards while scrolling (same colour as the token). */
 @media (pointer: coarse) {
