@@ -72,15 +72,67 @@ export type Area = {
   imageCaption?: string;
 };
 
-export type Property = {
+/** Site category of a listing: the type in lowercase (lib/category.ts). */
+export type Category = "apartment" | "villa" | "plot" | "commercial";
+/** For sale (default) or for rent. */
+export type ListingKind = "sale" | "rent";
+
+/** A layout approval, e.g. { authority: "HMDA", number: "LP No. …" }. */
+export type Approval = { authority: "HMDA" | "DTCP" | "GHMC"; number: string };
+
+/** Plot layouts. Every field is optional: a missing one hides its row. */
+export type PlotDetails = {
+  /** The layout's own name, when it differs from the listing name. */
+  layoutName?: string;
+  /** Plot sizes on offer, in square yards. */
+  plotSizeSqYd?: { min: number; max: number };
+  /** e.g. ["East", "North"]. */
+  facing?: string[];
+  /** Total layout extent, in acres. */
+  extentAcres?: number;
+  approvals?: Approval[];
+  /** Rupees per square yard. The total price, when given, is priceMin/priceMax. */
+  pricePerSqYd?: number;
+  /** The developer's layout plan (never a stock image). Opens in the lightbox. */
+  layoutPlan?: ImageRef;
+};
+
+export type SpaceType = "office" | "shop" | "showroom" | "warehouse";
+export type FitOut = "bare shell" | "warm shell" | "furnished";
+
+/** Commercial spaces. Every field is optional: a missing one hides its row. Size is `areaSqft`. */
+export type CommercialDetails = {
+  spaceType?: SpaceType;
+  /** Rupees per month. Empty = "Rent on request". */
+  rentPerMonth?: number;
+  /** Security deposit, rupees. */
+  deposit?: number;
+  /** Maintenance, rupees per month. */
+  maintenance?: number;
+  /** e.g. "Ground floor", "3rd of 8". */
+  floor?: string;
+  fitOut?: FitOut;
+  /** e.g. "2 covered car parks". */
+  parking?: string;
+  /** e.g. "January 2027" or "Immediately". */
+  availableFrom?: string;
+  lockInMonths?: number;
+};
+
+type PropertyBase = {
   slug: string;
   name: string;
-  /** Main type; drives the type badge. */
-  type: PropertyType;
   /** Further types in the same project (e.g. a township with villas too). Matched by the type filter. */
   alsoTypes?: PropertyType[];
-  /** Developer slug */
-  developer: string;
+  /** "sale" (default) or "rent". */
+  listing?: ListingKind;
+  plot?: PlotDetails;
+  commercial?: CommercialDetails;
+  /**
+   * Dev-only sample listings (content/properties.sample.ts) carry their badge
+   * text here, so it never ships. Never set on a real listing.
+   */
+  devSample?: string;
   /** Area slug */
   area: string;
   /** Neighbourhood within the area, e.g. "Budvel" or "KPHB Phase 4". */
@@ -88,7 +140,7 @@ export type Property = {
   /** Rupees. Empty means "Price on request". */
   priceMin?: number;
   priceMax?: number;
-  /** Display line, e.g. "3, 4 BHK". */
+  /** Display line, e.g. "3, 4 BHK". Empty for plots and commercial spaces. */
   configuration: string;
   /** BHK values offered, for the BHK filter, e.g. [3, 3.5, 4]. */
   bhk: number[];
@@ -122,6 +174,22 @@ export type Property = {
   seo?: { title?: string; description?: string; image?: ImageRef };
 };
 
+/**
+ * A listing. Apartments and villas always name their developer (developer
+ * slug); plots and commercial spaces may have none (e.g. a landlord's space).
+ * scripts/check-content.mjs checks the same rule in the content files.
+ */
+export type Property = PropertyBase &
+  (
+    | {
+        /** Main type; drives the type badge. */
+        type: "Apartment" | "Villa";
+        /** Developer slug */
+        developer: string;
+      }
+    | { type: "Plot" | "Commercial"; developer?: string }
+  );
+
 /** A real buyer's quote. Shown only when `consent` is true (written permission received). */
 export type Testimonial = {
   quote: string;
@@ -154,4 +222,6 @@ export type PropertyFilters = {
   beds?: string;
   possession?: string;
   sort?: string;
+  /** "buy" or "rent"; offered only when a rent listing exists. */
+  deal?: string;
 };

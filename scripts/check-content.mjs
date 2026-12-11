@@ -5,8 +5,13 @@
  * Fails if dev-only content reached the production build: scans every file
  * in .next/ (source maps included) except the dev server's output (.next/dev)
  * and caches. Dev-only content:
- * - sample testimonials (content/testimonials.sample.ts, loaded by lib/testimonials.ts).
+ * - sample testimonials (content/testimonials.sample.ts, loaded by lib/testimonials.ts);
+ * - sample plot and commercial listings (content/properties.sample.ts, added
+ *   to `properties` in development only by content/properties.ts).
  * Add a marker string here for any future dev-only preview or sample.
+ *
+ * Also checks the content files: every apartment and villa names its
+ * developer (plots and commercial spaces may have none).
  *
  * Usage: node scripts/check-content.mjs
  */
@@ -19,8 +24,31 @@ const SKIP = new Set([join(ROOT, "dev"), join(ROOT, "cache")]);
 const FORBIDDEN = [
   "Sample testimonial",
   "Sample Buyer",
+  "SAMPLE · dev only",
+  "SAMPLE Plot Layout",
+  "SAMPLE Commercial Space",
+  "sample-plot-layout",
+  "sample-commercial-space",
+  "SAMPLE-0000",
+  "SAMPLE layout plan",
 ];
 const TEXT = /\.(js|mjs|cjs|json|html|rsc|txt|map|css|body|meta|segment)$/i;
+
+// Apartments and villas must name a developer. Each listing starts at its
+// `slug:` line, so the text up to the next `slug:` is that listing.
+const missingDeveloper = [];
+for (const file of ["content/properties.ts", "content/properties.sample.ts"]) {
+  const src = readFileSync(file, "utf8");
+  for (const chunk of src.split(/(?=\bslug: ")/).slice(1)) {
+    const slug = chunk.match(/^slug: "([^"]+)"/)?.[1];
+    const type = chunk.match(/\btype: "(\w+)"/)?.[1];
+    if ((type === "Apartment" || type === "Villa") && !/\bdeveloper: "[^"]+"/.test(chunk)) missingDeveloper.push(`${file}: ${slug} (${type})`);
+  }
+}
+if (missingDeveloper.length) {
+  console.error(`check-content: apartments and villas need a developer:\n  ${missingDeveloper.join("\n  ")}`);
+  process.exit(1);
+}
 
 if (!existsSync(join(ROOT, "BUILD_ID"))) {
   console.error("check-content: no production build in .next (run `next build` first).");

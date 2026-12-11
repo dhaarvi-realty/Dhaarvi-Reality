@@ -91,8 +91,9 @@ describe("?type= as written elsewhere (shared, typed, profile links)", () => {
   });
 
   it("area and developer slugs are case-insensitive too", () => {
-    const area = properties[0].area;
-    const dev = properties[0].developer;
+    const withDev = properties.find((p) => p.developer)!;
+    const area = withDev.area;
+    const dev = withDev.developer!;
     expect(open(`/properties?area=${area.toUpperCase()}`).count).toBe(open(`/properties?area=${area}`).count);
     expect(open(`/properties?developer=${dev.toUpperCase()}`).count).toBe(open(`/properties?developer=${dev}`).count);
     expect(open(`/properties?area=${area}`).count).toBeGreaterThan(0);

@@ -9,10 +9,13 @@ import type { ImageRef, Property, PropertyType } from "@/lib/types";
 // content/credits.ts. Never a stock photo. While it's empty the site shows the
 // branded project card. To add images see docs/CONTENT.md.
 
-type Entry = Omit<Property, "floorPlans" | "amenities" | "featured" | "rera"> &
-  Partial<Pick<Property, "floorPlans" | "amenities" | "featured" | "rera">>;
+/** Omit that keeps the apartment/villa vs plot/commercial split of Property. */
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+type Defaulted = "floorPlans" | "amenities" | "featured" | "rera" | "configuration" | "bhk";
+export type Entry = DistributiveOmit<Property, Defaulted> & Partial<Pick<Property, Defaulted>>;
 
-const project = (p: Entry): Property => ({ featured: false, rera: [], floorPlans: [], amenities: [], ...p });
+/** A listing with the empty defaults filled in. */
+export const project = (p: Entry): Property => ({ featured: false, rera: [], floorPlans: [], amenities: [], configuration: "", bhk: [], ...p }) as Property;
 
 /** Project photo in public/projects/<slug>/ (see docs/CONTENT.md). */
 export const img = (path: string, alt: string): ImageRef => ({ src: `/projects/${path}`, alt });
@@ -22,7 +25,8 @@ export const render = (path: string, alt: string): ImageRef => ({ ...img(path, a
 /** Marked by the developer as AI-generated / for representational purposes. Prefer a render when one exists. */
 export const representational = (path: string, alt: string): ImageRef => ({ ...img(path, alt), imageKind: "representational" });
 
-export const properties: Property[] = [
+/** Real listings: the only ones a production build contains. */
+const listed: Property[] = [
   project({
     slug: "the-prestige-city",
     name: "The Prestige City",
@@ -245,6 +249,23 @@ export const properties: Property[] = [
 ];
 
 /**
+ * Every listing on the site. In `npm run dev` only, the clearly marked
+ * samples in content/properties.sample.ts are added, so the plot and
+ * commercial layouts can be reviewed before real listings exist.
+ * `process.env.NODE_ENV` is inlined at build time, so a production build
+ * drops this branch and never includes the sample file
+ * (scripts/check-content.mjs verifies it).
+ */
+export const properties: Property[] =
+  process.env.NODE_ENV === "development"
+    ? [
+        ...listed,
+        // eslint-disable-next-line @typescript-eslint/no-require-imports -- dev-only, dropped from production builds (see above)
+        ...(require("./properties.sample") as typeof import("./properties.sample")).sampleProperties,
+      ]
+    : listed;
+
+/**
  * Homepage Featured rows: `featured` projects that have a real cover image
  * (a project on the branded card or a card-only image is skipped automatically).
  */
@@ -264,10 +285,14 @@ export const coverOf = (p: Property): ImageRef | undefined => p.images?.[0];
 /** What a listing card shows: the cover, else the card-only image. */
 export const cardCoverOf = (p: Property): ImageRef | undefined => coverOf(p) ?? p.cardImage;
 
-/** Same type or same area, up to 3, never the property itself. Same-area matches first. */
+/**
+ * Same type or same area, up to 3, never the property itself. Same-area
+ * matches first. Plots and commercial spaces only suggest their own type.
+ */
 export function similarProperties(p: Property, limit = 3): Property[] {
+  const own = p.type === "Plot" || p.type === "Commercial";
   return properties
-    .filter((o) => o.slug !== p.slug && (typesOf(o).some((t) => typesOf(p).includes(t)) || o.area === p.area))
+    .filter((o) => o.slug !== p.slug && (own ? o.type === p.type : typesOf(o).some((t) => typesOf(p).includes(t)) || o.area === p.area))
     .sort((a, b) => Number(b.area === p.area) - Number(a.area === p.area) || a.order - b.order)
     .slice(0, limit);
 }

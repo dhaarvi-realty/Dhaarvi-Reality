@@ -21,13 +21,15 @@ export function normalize(text: string): string {
 /** normalize() with the spaces removed, so "rajendranagar" meets "Rajendra Nagar". */
 export const compact = (text: string) => normalize(text).replace(/ /g, "");
 
-/** Extra words people type for each property type. */
-const TYPE_WORDS: Record<PropertyType, string> = {
+/** Extra words people type for each property type ("open plot", "venture", "showroom"). */
+export const TYPE_WORDS: Record<PropertyType, string> = {
   Apartment: "apartment apartments flat flats",
   Villa: "villa villas",
-  Plot: "plot plots",
-  Commercial: "commercial office shop",
+  Plot: "plot plots open plot land lands venture ventures layout layouts",
+  Commercial: "commercial office offices shop shops showroom showrooms warehouse warehouses",
 };
+/** Words that find rent listings ("office for rent", "lease"). */
+export const RENT_WORDS = "rent rental rentals lease leasing tolet";
 
 type Field = { words: string[]; joined: string };
 const field = (text: string): Field => ({ words: normalize(text).split(" ").filter(Boolean), joined: compact(text) });
@@ -60,7 +62,7 @@ export function buildIndex(properties: Property[], developers: Developer[], area
         area: area ? [field(area.name)] : [],
         locality: [field(p.locality)],
         alias: (area?.aliases ?? []).map(field),
-        type: types.map((t) => field(TYPE_WORDS[t])),
+        type: [...types.map((t) => field(TYPE_WORDS[t])), ...(p.listing === "rent" ? [field(RENT_WORDS)] : [])],
       },
     };
   });
@@ -70,9 +72,12 @@ export function buildIndex(properties: Property[], developers: Developer[], area
 /** The site's own data. */
 export const searchIndex = buildIndex(allProperties, allDevelopers, allAreas);
 
+/** Filler words dropped from queries: "office for rent", "villas in Kokapet". */
+const FILLER = new Set(["bhk", "for", "in"]);
+
 /**
  * Pulls "3 bhk", "3bhk", "3.5 BHK" out of the query; the rest is matched as words.
- * A lone "bhk" is dropped (every project is measured in BHK).
+ * A lone "bhk" is dropped (every project is measured in BHK), as are "for" and "in".
  */
 export function parseQuery(query: string): { tokens: string[]; bhk: number[]; text: string } {
   const bhk: number[] = [];
@@ -82,7 +87,7 @@ export function parseQuery(query: string): { tokens: string[]; bhk: number[]; te
   });
   const tokens = normalize(rest)
     .split(" ")
-    .filter((t) => t && t !== "bhk");
+    .filter((t) => t && !FILLER.has(t));
   return { tokens, bhk, text: normalize(rest) };
 }
 
@@ -192,6 +197,9 @@ export function suggest(query: string, index: SearchIndex = searchIndex, limit =
       if (n && allTokensIn(tokens, [field(TYPE_WORDS[t.type])]))
         out.push({ kind: "type", slug: t.value, label: t.label, detail: countLabel(n), href: `/properties?type=${t.value}`, score: 65 });
     }
+    const rentals = count((p) => p.listing === "rent");
+    if (rentals && allTokensIn(tokens, [field(RENT_WORDS)]))
+      out.push({ kind: "type", slug: "rent", label: "For rent", detail: countLabel(rentals), href: "/properties?deal=rent", score: 65 });
   } else if (!tokens.length && bhk.length === 1) {
     const b = bhk[0];
     const n = count((p) => p.bhk.includes(b));
