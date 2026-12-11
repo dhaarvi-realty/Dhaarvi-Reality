@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New categories: Plots + Commercial — review</title>
+<style>
+body{margin:0;background:#FAF7F2;color:#2F2A26;font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:48px 24px 96px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#3E4A42}
+h1{font-size:48px;line-height:1.05;margin:0 0 8px}h2{font-size:32px;margin:64px 0 8px}
+.note{background:#EFE6D8;padding:16px 20px;border-radius:2px}
+.shots{display:grid;grid-template-columns:1fr 1.4fr 2.4fr;gap:16px;align-items:start}
+figure{margin:0}figure img{width:100%;display:block;border:1px solid rgba(47,42,38,.12)}figcaption{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B5950;margin-top:6px}
+table{border-collapse:collapse;font-size:14px}td,th{padding:4px 12px;border-bottom:1px solid rgba(47,42,38,.12);text-align:left}
+pre{background:#fff;padding:16px;overflow:auto;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.shots,.pair{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>New categories: Plots + Commercial</h1>
+<p class="note"><strong>Everything below is a dev-only SAMPLE.</strong> No real plot or commercial listing exists yet, so in production nothing new is visible: no nav items, no /plots or /commercial (404), no Plot/Commercial filter or enquiry options, no Buy/Rent toggle, nothing in search or the sitemap. Each part appears by itself with the first real listing of that category. Screenshots from <code>npm run dev</code>, reduced motion (so below-the-fold reveals are visible in full-page shots).</p>
+
+<h2>Production proof</h2>
+<p>Production build (<code>next build</code> + <code>next start</code>) of this branch:</p>
+<pre>PASS  /plots → 404  — 404
+PASS  /commercial → 404  — 404
+PASS  /properties/sample-plot-layout-a → 404  — 404
+PASS  /properties/sample-commercial-space-a → 404  — 404
+PASS  sitemap: no /plots, /commercial or samples  — 17 URLs
+PASS  header nav  — Home · About · Apartments · Villas · Contact · Enquire
+PASS  footer: no /plots or /commercial
+PASS  home HTML: no SAMPLE text
+PASS  /properties: no Plot/Commercial options
+PASS  /properties: no Buy/Rent toggle
+PASS  /properties: 10 real listings  — 10
+PASS  ?deal=rent is ignored (all 10)  — 10
+PASS  search "plot" finds nothing  — 0
+PASS  search "office" finds nothing  — 0
+PASS  search "rent" finds nothing  — 0
+PASS  search "commercial" finds nothing  — 0
+PASS  search "land" finds nothing  — 0
+PASS  enquiry Interested in: no Plots / Commercial space
+
+ALL PASS
+
+Custom selects, opened (production):
+/properties  Type: Any | Apartment9 results | Villa2 results
+/properties  Area: Any | Rajendra Nagar4 results | Kokapet2 results | Mamidipally – RGIA Road2 results | Kollur1 result | Kukatpally1 result
+/properties  Developer: Any | Prestige Group3 results | Godrej Properties3 results | Brigade Group1 result | Vaishnaoi Group2 results | Sreenivasa Constructions1 result
+/properties  BHK: Any | 2 BHK4 results | 3 BHK9 results | 3.5 BHK2 results | 4 BHK9 results | 5 BHK1 result
+/properties  Possession: Any | 20281 result | 20303 results | 20314 results
+/properties  Sort: Recommended | Possession soonest | Name A–Z
+/properties  radiogroups: 0
+/contact  Interested in: Not sure yet | Apartment | Villa
+/contact  Preferred area: Open to suggestions | Rajendra Nagar | Kokapet | Mamidipally – RGIA Road | Kollur | Kukatpally
+/contact  radiogroups: 0</pre>
+
+<h2>Sample plot cards</h2><p>/properties?type=plot: champagne “Plots” tag, plot grid motif, key line (sizes · facing · approval). The second sample has no facts: the key line is hidden and the price reads “Price on request”.</p><div class="shots"><figure><a href="categories-qa/cards-plots-390.webp"><img src="categories-qa/cards-plots-390.webp" alt="Sample plot cards at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/cards-plots-768.webp"><img src="categories-qa/cards-plots-768.webp" alt="Sample plot cards at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/cards-plots-1440.webp"><img src="categories-qa/cards-plots-1440.webp" alt="Sample plot cards at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>Sample commercial cards (Rent)</h2><p>/properties?deal=rent: Buy / Rent toggle (only appears while a rent listing exists), monthly budget bands, “For rent” tag, building motif, rent per month or “Rent on request”.</p><div class="shots"><figure><a href="categories-qa/cards-rent-390.webp"><img src="categories-qa/cards-rent-390.webp" alt="Sample commercial cards (Rent) at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/cards-rent-768.webp"><img src="categories-qa/cards-rent-768.webp" alt="Sample commercial cards (Rent) at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/cards-rent-1440.webp"><img src="categories-qa/cards-rent-1440.webp" alt="Sample commercial cards (Rent) at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>/plots</h2><p>Compact olive band “Plots / across Hyderabad.”, then the plot cards. A 404 in production until a real plot listing exists.</p><div class="shots"><figure><a href="categories-qa/plots-390.webp"><img src="categories-qa/plots-390.webp" alt="/plots at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/plots-768.webp"><img src="categories-qa/plots-768.webp" alt="/plots at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/plots-1440.webp"><img src="categories-qa/plots-1440.webp" alt="/plots at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>/commercial</h2><p>“Commercial spaces / for rent.” A 404 in production until a real commercial listing exists.</p><div class="shots"><figure><a href="categories-qa/commercial-390.webp"><img src="categories-qa/commercial-390.webp" alt="/commercial at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/commercial-768.webp"><img src="categories-qa/commercial-768.webp" alt="/commercial at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/commercial-1440.webp"><img src="categories-qa/commercial-1440.webp" alt="/commercial at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>Plot detail (all fields)</h2><p>Key facts: plot sizes, facing, extent, approval, TS RERA, status. Layout plan block (opens in the lightbox), a taller map, info card with rate per sq.yd and approval rows, no floor-plans block, “Similar listings”.</p><div class="shots"><figure><a href="categories-qa/plot-a-390.webp"><img src="categories-qa/plot-a-390.webp" alt="Plot detail (all fields) at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/plot-a-768.webp"><img src="categories-qa/plot-a-768.webp" alt="Plot detail (all fields) at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/plot-a-1440.webp"><img src="categories-qa/plot-a-1440.webp" alt="Plot detail (all fields) at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>Plot detail (no facts on file)</h2><p>Every missing field hides its row: no key-facts bar, “The layout plan is shared on request.”, “Price on request”.</p><div class="shots"><figure><a href="categories-qa/plot-b-390.webp"><img src="categories-qa/plot-b-390.webp" alt="Plot detail (no facts on file) at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/plot-b-768.webp"><img src="categories-qa/plot-b-768.webp" alt="Plot detail (no facts on file) at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/plot-b-1440.webp"><img src="categories-qa/plot-b-1440.webp" alt="Plot detail (no facts on file) at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>Commercial detail (all fields)</h2><p>Key facts: space, size, fit-out, floor, available from. “Lease terms” table: rent, deposit, maintenance, lock-in, available from, fit-out, floor, parking. WhatsApp prefill ends “(for rent)”.</p><div class="shots"><figure><a href="categories-qa/space-a-390.webp"><img src="categories-qa/space-a-390.webp" alt="Commercial detail (all fields) at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/space-a-768.webp"><img src="categories-qa/space-a-768.webp" alt="Commercial detail (all fields) at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/space-a-1440.webp"><img src="categories-qa/space-a-1440.webp" alt="Commercial detail (all fields) at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h2>Commercial detail (no facts on file)</h2><p>Only the space type is known: “Rent on request”, “Lease terms are shared on request.”</p><div class="shots"><figure><a href="categories-qa/space-b-390.webp"><img src="categories-qa/space-b-390.webp" alt="Commercial detail (no facts on file) at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="categories-qa/space-b-768.webp"><img src="categories-qa/space-b-768.webp" alt="Commercial detail (no facts on file) at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="categories-qa/space-b-1440.webp"><img src="categories-qa/space-b-1440.webp" alt="Commercial detail (no facts on file) at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+
+<h2>Layout plan and lease terms</h2>
+<p>Layout plan block and its lightbox (never drawn above the file's own size), and the lease terms table.</p>
+<div class="pair"><figure><img src="categories-qa/layout-block-390.webp" alt="Layout plan block at 390px" loading="lazy"><figcaption>Layout plan · 390px</figcaption></figure><figure><img src="categories-qa/layout-block-768.webp" alt="Layout plan block at 768px" loading="lazy"><figcaption>Layout plan · 768px</figcaption></figure><figure><img src="categories-qa/layout-block-1440.webp" alt="Layout plan block at 1440px" loading="lazy"><figcaption>Layout plan · 1440px</figcaption></figure></div>
+<div class="pair" style="margin-top:16px"><figure><img src="categories-qa/layout-lightbox-390.webp" alt="Layout plan lightbox at 390px" loading="lazy"><figcaption>Lightbox · 390px</figcaption></figure><figure><img src="categories-qa/layout-lightbox-768.webp" alt="Layout plan lightbox at 768px" loading="lazy"><figcaption>Lightbox · 768px</figcaption></figure><figure><img src="categories-qa/layout-lightbox-1440.webp" alt="Layout plan lightbox at 1440px" loading="lazy"><figcaption>Lightbox · 1440px</figcaption></figure></div>
+<div class="pair" style="margin-top:16px"><figure><img src="categories-qa/lease-390.webp" alt="Lease terms at 390px" loading="lazy"><figcaption>Lease terms · 390px</figcaption></figure><figure><img src="categories-qa/lease-768.webp" alt="Lease terms at 768px" loading="lazy"><figcaption>Lease terms · 768px</figcaption></figure><figure><img src="categories-qa/lease-1440.webp" alt="Lease terms at 1440px" loading="lazy"><figcaption>Lease terms · 1440px</figcaption></figure></div>
+
+<h2>Header with seven links</h2>
+<p>At 1024px (the tightest desktop width) with Plots and Commercial in the nav: no wrapping, no overflow (nav 795px).</p>
+<figure><img src="categories-qa/header-1024.webp" alt="Header at 1024px"></figure>
+
+<h2>Checks</h2>
+<table><tr><th>Width</th><th>Page</th><th>Status</th><th>CLS</th><th>Overflow px</th><th>Console errors</th></tr>
+<tr><td>390</td><td>cards-plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>cards-rent</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>commercial</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>plot-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>plot-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>space-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>390</td><td>space-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>cards-plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>cards-rent</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>commercial</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>plot-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>plot-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>space-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>768</td><td>space-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>cards-plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>cards-rent</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>plots</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>commercial</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>plot-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>plot-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>space-a</td><td>200</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1440</td><td>space-b</td><td>200</td><td>0</td><td>0</td><td>0</td></tr></table>
+<h2>Lighthouse (mobile) on /properties</h2><p>Production builds, dev vs this branch, median of 3 runs.</p><pre>dev     perf 92 (runs 93/92/88)  a11y 100  bp 100  seo 69  LCP 1796ms  TBT 337ms  CLS 0.000
+branch  perf 95 (runs 94/95/95)  a11y 100  bp 100  seo 69  LCP 1787ms  TBT 263ms  CLS 0.000
+
+
+SEO 69 on both: every host except dhaarvirealty.in sends X-Robots-Tag: noindex (proxy.ts), so localhost is marked non-indexable by design.
+
+Existing /properties behaviour, dev vs this branch (production builds): cards, order and counts identical for /properties, ?type=villa, ?area=kokapet, ?beds=4&amp;sort=name, ?q=prestige, ?q=3bhk kokapet, ?budget=1-2. Filter options identical. Only difference: the enquiry form no longer offers the empty Plot / Commercial options.</pre>
+</main></body></html>

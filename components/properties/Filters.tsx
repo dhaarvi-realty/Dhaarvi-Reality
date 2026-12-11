@@ -1,7 +1,7 @@
 "use client";
 
 import type { Property, PropertyFilters } from "@/lib/types";
-import { type AvailableFilters, filterOptions, SORT_DEFAULT_LABEL, sortOptions, withCounts } from "@/lib/filters";
+import { type AvailableFilters, DEAL_OPTIONS, filterOptions, SORT_DEFAULT_LABEL, sortOptions, withCounts } from "@/lib/filters";
 import { developers } from "@/content/developers";
 import { areas } from "@/content/areas";
 import { Select, type Option } from "@/components/ui/Select";
@@ -33,7 +33,7 @@ export function Filters({
   available: AvailableFilters;
   onChange: (key: keyof PropertyFilters, value: string) => void;
 }) {
-  const opts = filterOptions(properties);
+  const opts = filterOptions(properties, values.deal);
   const count = (key: Exclude<keyof PropertyFilters, "sort">, options: Option[]) => withCounts(properties, values, key, options);
 
   const candidates: (Field | false)[] = [
@@ -49,7 +49,11 @@ export function Filters({
     available.possession && { key: "possession", label: "Possession", options: count("possession", opts.possession) },
     { key: "sort", label: "Sort", anyLabel: SORT_DEFAULT_LABEL, options: sortOptions(available) },
   ];
-  const fields = candidates.filter((f): f is Field => !!f);
+  // A field whose options all give nothing (e.g. sale budgets when only rents have figures) is left out.
+  const fields = candidates.filter((f): f is Field => !!f && (f.key === "sort" || f.options.length > 0));
+  // The last cell stretches to close the row: 2 columns on phones, 3 from md.
+  const cells = fields.length + (available.deal ? 1 : 0);
+  const lastSpan = [cells % 2 === 1 ? "col-span-2" : "", ["md:col-span-1", "md:col-span-3", "md:col-span-2"][cells % 3]].join(" ");
 
   return (
     <div className="relative z-30 -mt-12 md:-mt-16">
@@ -77,10 +81,15 @@ export function Filters({
               />
             </div>
           </div>
+          {available.deal && (
+            <div className="bg-white px-4 py-4 sm:px-5 lg:px-7 lg:py-6">
+              <DealToggle value={values.deal ?? ""} onChange={(v) => onChange("deal", v)} />
+            </div>
+          )}
           {fields.map((f, i) => (
             <div
               key={f.key}
-              className={`bg-white px-4 py-4 sm:px-5 lg:px-7 lg:py-6 ${fields.length % 2 === 1 && i === fields.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+              className={`bg-white px-4 py-4 sm:px-5 lg:px-7 lg:py-6 ${i === fields.length - 1 ? lastSpan : ""}`}
             >
               <Select
                 name={f.key}
@@ -93,6 +102,41 @@ export function Filters({
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Buy / Rent: a three-way toggle (All, Buy, Rent). Shown only when a rent
+ * listing exists (lib/filters availableFilters().deal). Rent switches the
+ * budget to monthly bands (the parent clears the budget on change).
+ */
+function DealToggle({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const choices = [{ value: "", label: "All" }, ...DEAL_OPTIONS];
+  return (
+    <div role="radiogroup" aria-labelledby="deal-label">
+      <span id="deal-label" className="block text-[10px] font-medium tracking-[0.2em] text-clay uppercase">
+        Buy / Rent
+      </span>
+      <div className="mt-1.5 flex gap-1">
+        {choices.map((c) => {
+          const on = c.value === value;
+          return (
+            <button
+              key={c.value || "all"}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => onChange(c.value)}
+              className={`min-h-8 rounded-sm px-2.5 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-500 ease-std focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+                on ? "bg-olive text-linen" : "text-espresso hover:bg-sand"
+              }`}
+            >
+              {c.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

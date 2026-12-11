@@ -44,6 +44,48 @@ Never generate, edit, upscale or composite an image yourself; only convert and r
 
 **Card-only image.** If the developer's only official images are too small for a cover (under 1600px) but at least 800px wide, set `cardImage: render("<slug>/card.webp", "…")` instead of `images`. It shows on listing cards only (they render ~400px wide); the property page and featured rows keep the branded card. Example: Prestige Spring Heights.
 
+## Plots: `content/properties.ts`
+
+A plot layout is a `project({ ... })` entry with `type: "Plot"`. The site has no plot pages, nav item, filter option or enquiry option until the first real plot entry exists; then `/plots`, the "Plots" nav item, the Type filter option and the "Plots" enquiry option appear by themselves.
+
+| Field | Missing → |
+|---|---|
+| `developer` | Optional for plots (required for apartments and villas; `npm run check` fails without it) |
+| `plot.layoutName` | Layout row hidden |
+| `plot.plotSizeSqYd` `{ min, max }` (square yards) | Plot sizes hidden on the card, facts bar and title |
+| `plot.facing` `["East", "North"]` | Facing hidden |
+| `plot.extentAcres` | Extent hidden |
+| `plot.approvals` `[{ authority: "HMDA" \| "DTCP" \| "GHMC", number }]` | Approval rows hidden |
+| `rera` `[{ number }]` | RERA row hidden |
+| `priceMin` / `priceMax`, or `plot.pricePerSqYd` | "Price on request" |
+| `plot.layoutPlan` (image) | "The layout plan is shared on request." |
+| `amenities` (roads, compound wall, plantation, drainage…) | Amenities block hidden |
+| `location` `{ lat, lng }` | "Search on Google Maps" link instead of the (taller) map |
+
+**What the client sends for the first plot listing:** layout name and location (locality, area); developer, if any; plot sizes (smallest and largest, sq.yd); facing options; total extent (acres); each approval (authority and number: HMDA / DTCP / GHMC); TS RERA number, if registered; price (total range or per sq.yd), or "on request"; amenities; map pin (or the exact address); the developer's layout plan file; real site photos, if any.
+
+**Images:** real site photos (taken by us or the owner, of this site) or the developer's own layout plan and renders, labelled as on other projects. **Never a stock photo** of land or a generic layout. Same file rules as project images (WebP in `public/projects/<slug>/`, sizes in `content/image-sizes.ts`, an entry in `content/credits.ts`). The layout plan goes in `plot.layoutPlan` (PNG or WebP, at least 1600px wide so it reads in the lightbox).
+
+## Commercial: `content/properties.ts`
+
+A commercial space is a `project({ ... })` entry with `type: "Commercial"`; add `listing: "rent"` when it is for rent (otherwise it is for sale). Nothing commercial shows until the first real entry exists; then `/commercial`, the "Commercial" nav item, the Type option, the "Commercial space" enquiry option and (for rentals) the Buy / Rent toggle with monthly budgets appear by themselves.
+
+| Field | Missing → |
+|---|---|
+| `developer` | Optional (a landlord's space may have none) |
+| `commercial.spaceType` (`office`, `shop`, `showroom`, `warehouse`) | "Commercial space" |
+| `areaSqft` `{ min, max }` | Size hidden |
+| `commercial.rentPerMonth` (rupees) | "Rent on request" |
+| `commercial.deposit`, `commercial.maintenance` (per month), `commercial.lockInMonths` | That lease row hidden |
+| `commercial.floor`, `commercial.fitOut` (`bare shell`, `warm shell`, `furnished`), `commercial.parking`, `commercial.availableFrom` | That row hidden |
+| `location` `{ lat, lng }` | "Search on Google Maps" link instead of the map |
+
+**What the client sends for the first commercial listing:** building name and location (locality, area); owner or developer, if it should be named; space type; carpet or built-up area (sq.ft, and which one); for rent or for sale; monthly rent (or "on request"); security deposit; maintenance per month; lock-in period (months); floor; fit-out (bare shell / warm shell / furnished); parking; available from; map pin or address; floor plan, if any; real photos of the space.
+
+**Images:** real photos of the space or building (ours or the owner's), or the developer's own renders, labelled. **Never stock photos** of offices or shops. Same file rules as project images.
+
+**Dev samples.** `content/properties.sample.ts` holds two clearly marked sample plots and two sample commercial spaces. They show only in `npm run dev` (each card and page is badged "SAMPLE · dev only") and never reach a production build (`npm run check` fails if they do). Never copy anything from them into `content/properties.ts`.
+
 ## Areas: `content/areas.ts`
 
 `aliases` are other names people search for (localities, landmarks, short forms). They feed every search box: typing "KPHB" finds Kukatpally, "Airport" finds Mamidipally – RGIA Road. Add any name buyers actually use. Listing counts are computed. Add `image` only with a real photo of that area or its nearest landmark (alt text says exactly what and where it is), from Unsplash, Pexels or Wikimedia Commons under a licence that allows commercial use; add it to `areaCredits` in `content/credits.ts` (it's credited on `/credits`). Where no honest area photo exists, the tile may use a render of a project we represent there, with `imageCaption: "<Project>, <Area> · Artist’s impression"` (Rajendra Nagar and Kollur do this). Without an image the tile is typographic.

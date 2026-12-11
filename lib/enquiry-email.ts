@@ -2,6 +2,7 @@ import { areaBySlug } from "@/content/areas";
 import { propertyBySlug } from "@/content/properties";
 import { formatPhone, type Enquiry } from "@/lib/enquiry";
 import { PROPERTY_TYPES } from "@/lib/format";
+import { categoryLabel } from "@/lib/category";
 import { SITE_URL } from "@/lib/site";
 
 // Email clients ignore CSS variables: these are the --espresso and --taupe values from styles/tokens.css.
@@ -24,6 +25,9 @@ export function buildEnquiryEmail(e: Enquiry) {
   const rows: { label: string; text: string; html: string }[] = [];
   if (property && propertyUrl) {
     rows.push({ label: "Property", text: `${property.name} (${propertyUrl})`, html: `<a href="${esc(propertyUrl)}">${esc(property.name)}</a>` });
+    // The listing's category, e.g. "Commercial (for rent)", so rent enquiries stand out.
+    const category = categoryLabel(property);
+    rows.push({ label: "Category", text: category, html: esc(category) });
   }
   rows.push(
     { label: "Name", text: e.name, html: esc(e.name) },
@@ -38,7 +42,7 @@ export function buildEnquiryEmail(e: Enquiry) {
       html: e.email ? `<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>` : "Not given",
     },
   );
-  const interest = PROPERTY_TYPES.find((t) => t.value === e.interest)?.label ?? "Not sure yet";
+  const interest = PROPERTY_TYPES.find((t) => t.value === e.interest)?.enquiryLabel ?? "Not sure yet";
   const area = areaBySlug(e.area)?.name ?? "Open to suggestions";
   rows.push({ label: "Interested in", text: interest, html: esc(interest) }, { label: "Preferred area", text: area, html: esc(area) });
 

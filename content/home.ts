@@ -37,9 +37,13 @@ export const heroFocus: Record<string, { portrait?: string; landscape?: string }
  */
 export const clientFacts = { yearsExperience: "5+", clientDeals: "80+" } as const;
 
-/** Projects on the site and developers behind them, counted from content/properties.ts. */
-export const projectCount = properties.length;
-export const developerCount = new Set(properties.map((p) => p.developer)).size;
+/**
+ * Projects on the site and developers behind them, counted from
+ * content/properties.ts. Spaces for rent aren't projects, and listings
+ * without a developer (plots, commercial) don't add one.
+ */
+export const projectCount = properties.filter((p) => p.listing !== "rent").length;
+export const developerCount = new Set(properties.map((p) => p.developer).filter(Boolean)).size;
 
 /**
  * Founder, exactly as the client wants the name and title shown. The founder

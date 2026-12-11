@@ -22,4 +22,4 @@ export const developers: Developer[] = [
   },
 ];
 
-export const developerBySlug = (slug: string) => developers.find((d) => d.slug === slug);
+export const developerBySlug = (slug?: string) => (slug ? developers.find((d) => d.slug === slug) : undefined);

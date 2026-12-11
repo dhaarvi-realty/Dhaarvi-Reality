@@ -88,10 +88,17 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
 
   const setFilter = useCallback(
     (key: keyof PropertyFilters, value: string) => {
-      setParam(key, value);
+      if (key === "deal") {
+        // Sale and rent budgets are different bands: a change of deal clears the budget.
+        const next = new URLSearchParams(params.toString());
+        if (value) next.set("deal", value);
+        else next.delete("deal");
+        next.delete("budget");
+        replace(next);
+      } else setParam(key, value);
       track("filter_change", { filter: key, value: value || "any" });
     },
-    [setParam],
+    [params, replace, setParam],
   );
 
   const remove = (key: FacetKey) => {

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { Property } from "./types";
 import { SITE_URL } from "./site";
-import { placeLine } from "./format";
+import { formatRent, placeLine } from "./format";
+import { approvalLabel, CATEGORY_PAGES, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
 import { settings } from "@/content/settings";
 import { clientFacts, hero } from "@/content/home";
 import { areaBySlug } from "@/content/areas";
@@ -150,11 +151,33 @@ export function configurationLabel(p: Pick<Property, "configuration" | "type">):
   return `${c} ${p.type === "Villa" ? "villas" : p.type === "Plot" ? "plots" : p.type === "Commercial" ? "commercial spaces" : "apartments"}`;
 }
 
-/** "<Project> – <configuration> in <area> | Dhaarvi Realty" (absolute, no template). */
+const n = (v: number) => v.toLocaleString("en-IN");
+const span = (r: { min: number; max: number }, unit: string) => (r.min === r.max ? `${n(r.min)} ${unit}` : `${n(r.min)}–${n(r.max)} ${unit}`);
+
+/**
+ * What a listing is, for titles and descriptions. Homes: the configuration
+ * ("3, 4 BHK apartments"). Plots: "150–300 sq.yd plots". Commercial:
+ * "2,400 sq.ft office for rent". Only the facts on file.
+ */
+export function listingLabel(p: Property): string {
+  if (isLand(p)) return [p.plot?.plotSizeSqYd && span(p.plot.plotSizeSqYd, "sq.yd"), "plots"].filter(Boolean).join(" ");
+  if (isCommercial(p))
+    return [p.areaSqft && span(p.areaSqft, "sq.ft"), p.commercial?.spaceType ?? "commercial space", isRent(p) ? "for rent" : "for sale"]
+      .filter(Boolean)
+      .join(" ");
+  return configurationLabel(p);
+}
+
+/**
+ * Absolute titles, no template:
+ * "<Project> – <configuration> in <area> | Dhaarvi Realty",
+ * "<Name> – <sizes> plots in <area> | Dhaarvi Realty",
+ * "<Name> – <sq ft> <type> for rent in <area> | Dhaarvi Realty".
+ */
 export function projectTitle(p: Property): string {
   if (p.seo?.title) return p.seo.title;
   const area = areaBySlug(p.area)?.name;
-  return `${p.name} – ${configurationLabel(p)}${area ? ` in ${area}` : ""} | ${SITE_NAME}`;
+  return `${p.name} – ${listingLabel(p)}${area ? ` in ${area}` : ""} | ${SITE_NAME}`;
 }
 
 const DESC_MIN = 120;
@@ -169,15 +192,22 @@ export function projectDescription(p: Property): string {
   if (p.seo?.description) return p.seo.description;
   const developer = developerBySlug(p.developer)?.name;
   const area = areaBySlug(p.area)?.name;
-  const facts = [p.possession && `Possession ${p.possession}.`, p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`].filter(
-    Boolean,
-  ) as string[];
+  const rera = p.rera.length > 0 && `TS RERA ${p.rera.map((r) => r.number).join(", ")}.`;
+  const rent = isRent(p) && p.commercial?.rentPerMonth;
+  const facts = (
+    isLand(p)
+      ? [facingLabel(p) && `${facingLabel(p)}.`, approvalLabel(p) && `${approvalLabel(p)}.`, rera]
+      : isCommercial(p)
+        ? [fitOutLabel(p) && `${fitOutLabel(p)}.`, p.commercial?.availableFrom && `Available from ${p.commercial.availableFrom}.`, rent && `Rent ${formatRent(rent)}.`, rera]
+        : [p.possession && `Possession ${p.possession}.`, rera]
+  ).filter(Boolean) as string[];
   const places = [`${placeLine(p.locality, area)}, Hyderabad`, area ? `${area}, Hyderabad` : "Hyderabad", area ?? "Hyderabad"];
-  const extras = ["Price on request.", "Enquire with Dhaarvi Realty."];
+  const onRequest = isRent(p) ? (rent ? [] : ["Rent on request."]) : p.priceMin || p.priceMax || p.plot?.pricePerSqYd ? [] : ["Price on request."];
+  const extras = [...onRequest, "Enquire with Dhaarvi Realty."];
 
   let best = "";
   for (const place of places) {
-    const core = [`${p.name}: ${configurationLabel(p)}${developer ? ` by ${developer}` : ""} in ${place}.`, ...facts].join(" ");
+    const core = [`${p.name}: ${listingLabel(p)}${developer ? ` by ${developer}` : ""} in ${place}.`, ...facts].join(" ");
     if (core.length > DESC_MAX) continue;
     best = core;
     for (const extra of extras) {
@@ -186,7 +216,7 @@ export function projectDescription(p: Property): string {
     }
     break;
   }
-  return best || `${p.name}: ${configurationLabel(p)}. ${facts.join(" ")}`.slice(0, DESC_MAX);
+  return best || `${p.name}: ${listingLabel(p)}. ${facts.join(" ")}`.slice(0, DESC_MAX);
 }
 
 export function projectMetadata(p: Property): Metadata {
@@ -198,5 +228,33 @@ export function projectMetadata(p: Property): Metadata {
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description },
+  };
+}
+
+/* ---------- Category pages (/plots, /commercial) ---------- */
+
+/** Title and description of a category page. It exists only while the category has listings. */
+export const CATEGORY_SEO: Record<PageCategory, { title: string; description: string }> = {
+  plot: {
+    title: "Plots for sale in Hyderabad",
+    description:
+      "Open plots in approved layouts across Hyderabad, with plot sizes, facing, HMDA or DTCP approval and RERA details for each. Enquire with Dhaarvi Realty.",
+  },
+  commercial: {
+    title: "Commercial spaces for rent in Hyderabad",
+    description:
+      "Offices, shops and showrooms for rent across Hyderabad, with size, fit-out, rent, deposit and lock-in set out for each space. Enquire with Dhaarvi Realty.",
+  },
+};
+
+export function categoryPageMetadata(c: PageCategory): Metadata {
+  const { title, description } = CATEGORY_SEO[c];
+  const url = canonicalUrl(CATEGORY_PAGES[c].path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description, images: [DEFAULT_SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [DEFAULT_SHARE_IMAGE.url] },
   };
 }
