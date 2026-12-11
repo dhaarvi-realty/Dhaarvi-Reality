@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { categoryPageMetadata } from "@/lib/seo";
-import { CategoryListings } from "@/components/properties/CategoryListings";
+import { CategoryPage } from "@/components/properties/CategoryPage";
 
 export const metadata: Metadata = categoryPageMetadata("plot");
 
-/** Plots for sale. A 404 until a real plot listing exists (lib/category.ts). */
+/** Plots: category hero and listings. A 404 until the category has a listing (lib/category.ts). */
 export default function PlotsPage() {
-  return <CategoryListings category="plot" />;
+  return <CategoryPage category="plot" />;
 }

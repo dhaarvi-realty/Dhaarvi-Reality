@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { publicPath } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import { whatsappHref } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -59,7 +60,8 @@ function useEnquiryFormInView(pathname: string) {
  * (clear against linen and olive alike) with the official green glyph.
  */
 export function WhatsAppButton() {
-  const pathname = usePathname();
+  const routePath = usePathname();
+  const pathname = publicPath(routePath);
   const enquiryInView = useEnquiryFormInView(pathname);
   if (isPropertyDetail(pathname) || pathname === "/contact") return null;
   const hidden = enquiryInView;

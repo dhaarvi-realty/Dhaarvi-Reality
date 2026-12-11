@@ -4,14 +4,12 @@ import type { Property } from "@/lib/types";
 export type NavLink = { label: string; href: string };
 
 /**
- * Main navigation (SPEC section 3). "Plots" and "Commercial" appear only
- * when that category has listings (lib/category.ts).
+ * Main navigation (SPEC section 3). Each category page (Apartments, Villas,
+ * Plots, Commercial) appears only when that category has listings (lib/category.ts).
  */
 export const mainNavFor = (list?: Property[]): NavLink[] => [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Apartments", href: "/properties?type=apartment" },
-  { label: "Villas", href: "/properties?type=villa" },
   ...categoryNavLinks(list),
   { label: "Contact", href: "/contact" },
 ];
@@ -32,8 +30,6 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Categories",
     links: [
-      { label: "Apartments", href: "/properties?type=apartment" },
-      { label: "Villas", href: "/properties?type=villa" },
       ...categoryNavLinks(),
     ],
   },

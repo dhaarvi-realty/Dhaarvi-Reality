@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { publicPath } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import { enquireLink, heroRoutes, mainNav } from "@/content/navigation";
 import { useScrolled } from "@/components/motion";
@@ -33,9 +34,6 @@ export function isHeroRoute(pathname: string) {
  * and logo-gold.
  */
 export function Header() {
-  const pathname = usePathname();
-  const scrolled = useScrolled(40);
-  const solid = !isHeroRoute(pathname) || scrolled;
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => {
@@ -52,6 +50,11 @@ export function Header() {
     setSearchOpen(true);
   }, []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  const routePath = usePathname();
+  const pathname = publicPath(routePath);
+  const scrolled = useScrolled(40);
+  const solid = !isHeroRoute(pathname) || scrolled;
 
   // "/" opens quick search from anywhere except a text field.
   useEffect(() => {
@@ -190,7 +193,8 @@ export function Header() {
 
 /** Keeps content clear of the fixed header on pages without a hero. */
 export function HeaderSpacer() {
-  const pathname = usePathname();
+  const routePath = usePathname();
+  const pathname = publicPath(routePath);
   if (isHeroRoute(pathname)) return null;
   return <div aria-hidden className={HEADER_SPACER} />;
 }

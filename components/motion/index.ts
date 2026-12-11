@@ -5,5 +5,5 @@ export { LineReveal } from "./LineReveal";
 export { Unmask } from "./Unmask";
 export { useHeroParallax } from "./useHeroParallax";
 export { useScrolled } from "./useScrolled";
-export { SmoothScroll, stopSmoothScroll, startSmoothScroll } from "./SmoothScroll";
+export { SmoothScroll, stopSmoothScroll, startSmoothScroll, smoothScrollTo } from "./SmoothScroll";
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";

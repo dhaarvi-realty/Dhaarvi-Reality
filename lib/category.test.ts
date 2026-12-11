@@ -40,9 +40,12 @@ describe("no plot or commercial listings (today): nothing new is visible", () =>
     expect(properties.some((p) => p.devSample)).toBe(false);
   });
 
-  it("no category pages, nav or footer links", () => {
-    expect(liveCategoryPages()).toEqual([]);
-    expect(categoryNavLinks()).toEqual([]);
+  it("no plot or commercial pages, nav or footer links", () => {
+    expect(liveCategoryPages()).toEqual(["apartment", "villa"]);
+    expect(categoryNavLinks()).toEqual([
+      { label: "Apartments", href: "/apartments" },
+      { label: "Villas", href: "/villas" },
+    ]);
     expect(mainNav.map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Contact"]);
   });
 
@@ -96,7 +99,7 @@ describe("no plot or commercial listings (today): nothing new is visible", () =>
 
 describe("with plot and commercial listings (the dev samples)", () => {
   it("nav, category pages and enquiry options appear", () => {
-    expect(liveCategoryPages(withSamples)).toEqual(["plot", "commercial"]);
+    expect(liveCategoryPages(withSamples)).toEqual(["apartment", "villa", "plot", "commercial"]);
     expect(mainNavFor(withSamples).map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Plots", "Commercial", "Contact"]);
   });
 
@@ -138,7 +141,8 @@ describe("with plot and commercial listings (the dev samples)", () => {
     expect(found(q)).toEqual(["sample-commercial-space-a", "sample-commercial-space-b"]);
   });
   it("suggests the type and “For rent”", () => {
-    expect(suggest("plots", index).some((s) => s.href === "/properties?type=plot")).toBe(true);
+    // The type suggestion opens the category page (the dev build has the samples, so /plots exists there).
+    expect(suggest("plots", index).some((s) => s.kind === "type" && s.slug === "plot")).toBe(true);
     expect(suggest("rent", index).some((s) => s.href === "/properties?deal=rent")).toBe(true);
   });
 });
