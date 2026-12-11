@@ -1,4 +1,4 @@
-import type { Graph, Person, RealEstateAgent, Thing, WithContext } from "schema-dts";
+import type { Graph, Person, RealEstateAgent, Thing, WebSite, WithContext } from "schema-dts";
 import type { Property } from "./types";
 import { settings } from "@/content/settings";
 import { founder } from "@/content/home";
@@ -35,6 +35,22 @@ export function realEstateAgent(): WithContext<RealEstateAgent> {
 }
 
 const ABOUT_URL = `${SITE_URL}/about`;
+
+/**
+ * Home only: the site itself, so search engines show the brand name.
+ * Published by the RealEstateAgent above (same @id).
+ */
+export function webSite(): WithContext<WebSite> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "Dhaarvi Realty",
+    alternateName: "Dhaarvi Realty Hyderabad",
+    url: SITE_URL,
+    publisher: { "@id": ORG_ID },
+  };
+}
 
 /**
  * /about: the founder. Name, title, the About page, his portrait and the
