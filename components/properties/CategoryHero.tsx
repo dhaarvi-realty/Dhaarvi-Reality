@@ -5,11 +5,12 @@ import { whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { ButtonLink, buttonClass } from "@/components/ui/Button";
+import { ArrowIcon, buttonClass } from "@/components/ui/Button";
 import { WhatsAppMark } from "@/components/ui/icons";
 import { HeroSlides } from "./HeroSlides";
 import { ScrollLink } from "./ScrollLink";
 import { CategoryIllustration } from "./CategoryIllustration";
+import { REQUIREMENT_ID } from "./CategoryRequirement";
 
 /** id of the listings section (filter panel + grid) that "See all" scrolls to. */
 export const LISTINGS_ID = "listings";
@@ -22,7 +23,8 @@ export const LISTINGS_ID = "listings";
  *   (HeroSlides); over the lower left: eyebrow, headline, the developers,
  *   three facts, "See all <n> …" (to the listings) and a quiet Enquire link.
  * - illustrated: no real photos (Plots, Commercial today). Headline, one
- *   line, Enquire + WhatsApp, and an original line drawing.
+ *   line, Enquire (to "Tell us what you need" on the page) + WhatsApp, and
+ *   an original line drawing.
  * Location lives only in the filter panel. The header is transparent over
  * both (content/navigation heroRoutes).
  */
@@ -123,9 +125,10 @@ function IllustratedHero({ category }: { category: Category }) {
               <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-sand md:mt-8 md:text-[17px]">{page.intro}</p>
             </FadeUp>
             <FadeUp instant delay={0.4} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10" >
-              <ButtonLink href={`/contact?interest=${category}`} variant="onDark" arrow data-track="category-enquire" data-category={category}>
+              <ScrollLink href={`#${REQUIREMENT_ID}`} className={buttonClass("onDark")} data-track="category-enquire" data-category={category}>
                 Enquire
-              </ButtonLink>
+                <ArrowIcon />
+              </ScrollLink>
               <a
                 href={whatsappHref(requirementMessage(category))}
                 target="_blank"

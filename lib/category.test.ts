@@ -3,8 +3,10 @@ import { properties } from "@/content/properties";
 import { sampleProperties } from "@/content/properties.sample";
 import { developers } from "@/content/developers";
 import { areas } from "@/content/areas";
-import { mainNav, mainNavFor } from "@/content/navigation";
+import { footerNav, mainNav } from "@/content/navigation";
+import { commercialGuide, plotGuide } from "@/content/category-guides";
 import {
+  categoryAreaHref,
   categoryNavLinks,
   hasListings,
   heroFacts,
@@ -23,7 +25,7 @@ import { availableFilters, filterOptions, filterProperties } from "@/lib/filters
 import { BUDGETS } from "@/lib/format";
 import { buildIndex, searchProperties, suggest } from "@/lib/search";
 import { listingSchema } from "@/lib/schema";
-import { projectDescription, projectTitle } from "@/lib/seo";
+import { CATEGORY_SEO, categoryPageMetadata, projectDescription, projectTitle } from "@/lib/seo";
 import { buildEnquiryEmail } from "@/lib/enquiry-email";
 import sitemap from "@/app/sitemap";
 
@@ -40,18 +42,57 @@ describe("no plot or commercial listings (today): nothing new is visible", () =>
     expect(properties.some((p) => p.devSample)).toBe(false);
   });
 
-  it("no plot or commercial pages, nav or footer links", () => {
+  it("plots and commercial are requirement pages: in the nav, footer and sitemap, not in filters or search", () => {
     expect(liveCategoryPages()).toEqual(["apartment", "villa"]);
     expect(categoryNavLinks()).toEqual([
       { label: "Apartments", href: "/apartments" },
       { label: "Villas", href: "/villas" },
+      { label: "Plots", href: "/plots" },
+      { label: "Commercial", href: "/commercial" },
     ]);
-    expect(mainNav.map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Contact"]);
+    expect(mainNav.map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Plots", "Commercial", "Contact"]);
+    expect(footerNav.find((c) => c.heading === "Categories")?.links.map((l) => l.label)).toEqual(["Apartments", "Villas", "Plots", "Commercial"]);
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toContain("https://dhaarvirealty.in/plots");
+    expect(urls).toContain("https://dhaarvirealty.in/commercial");
   });
 
-  it("no /plots or /commercial in the sitemap", () => {
-    const urls = sitemap().map((e) => e.url);
-    expect(urls.some((u) => u.endsWith("/plots") || u.endsWith("/commercial"))).toBe(false);
+  it("plots and commercial: indexed, own titles, 120–160 character descriptions, illustration share image", () => {
+    expect(CATEGORY_SEO.plot.title).toBe("Plots for sale in Hyderabad");
+    expect(CATEGORY_SEO.commercial.title).toBe("Commercial spaces for rent in Hyderabad");
+    const descriptions = Object.values(CATEGORY_SEO).map((s) => s.description);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+    for (const c of ["plot", "commercial"] as const) {
+      const m = categoryPageMetadata(c);
+      expect(m.robots).toBeUndefined();
+      expect(m.description!.length).toBeGreaterThanOrEqual(120);
+      expect(m.description!.length).toBeLessThanOrEqual(160);
+      expect(m.description).not.toMatch(/approval and RERA details for each|rent, deposit and lock-in for each/);
+      // The share image is the route's opengraph-image (the drawing), not set here.
+      expect((m.openGraph as { images?: unknown }).images).toBeUndefined();
+    }
+  });
+
+  it("areas link to every project there until the category has listings", () => {
+    expect(categoryAreaHref("plot", "kokapet")).toBe("/properties?area=kokapet");
+    expect(categoryAreaHref("commercial", "kollur")).toBe("/properties?area=kollur");
+    expect(categoryAreaHref("plot", "kokapet", withSamples)).toBe("/plots?area=kokapet");
+  });
+
+  it("guides are general: no numbers, prices or rates", () => {
+    expect(plotGuide.points.map((p) => p.title)).toEqual([
+      "Layout approval and LP number",
+      "TS RERA registration",
+      "Clear title and encumbrance certificate",
+      "Road width and access",
+      "Facing",
+      "Layout amenities",
+    ]);
+    expect(commercialGuide.points).toHaveLength(3);
+    for (const g of [plotGuide, commercialGuide]) {
+      const text = [g.intro, ...g.points.flatMap((p) => [p.title, p.text])].join(" ");
+      expect(text).not.toMatch(/\d|₹|%|lakh|crore|sq\.? ?ft|per cent/i);
+    }
   });
 
   it("/properties: Type offers only Apartment and Villa; no Buy/Rent toggle", () => {
@@ -98,9 +139,8 @@ describe("no plot or commercial listings (today): nothing new is visible", () =>
 });
 
 describe("with plot and commercial listings (the dev samples)", () => {
-  it("nav, category pages and enquiry options appear", () => {
+  it("all four categories have listings", () => {
     expect(liveCategoryPages(withSamples)).toEqual(["apartment", "villa", "plot", "commercial"]);
-    expect(mainNavFor(withSamples).map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Plots", "Commercial", "Contact"]);
   });
 
   it("Home counts listings once they exist", () => {

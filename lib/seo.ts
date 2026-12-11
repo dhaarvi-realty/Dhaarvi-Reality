@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Property } from "./types";
 import { SITE_URL } from "./site";
 import { formatRent, placeLine, plural } from "./format";
-import { approvalLabel, CATEGORY_PAGES, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
+import { approvalLabel, CATEGORY_PAGES, hasListings, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
 import { heroImages } from "./category-hero";
 import { settings } from "@/content/settings";
 import { clientFacts, hero } from "@/content/home";
@@ -244,9 +244,11 @@ function categoryReach(c: "apartment" | "villa"): string {
 }
 
 /**
- * Title and description of each category page. A page exists only while its
- * category has listings. Every description ends on the same promise, which
- * stops at booking: "Our team guides you from shortlist to booking."
+ * Title and description of each category page (all four are indexed).
+ * Apartments and villas: from the listings, ending on "Our team guides you
+ * from shortlist to booking." Plots and commercial: the listing version once
+ * the category has listings, else the requirement-page version (what the page
+ * offers today: a shortlist on request and the guide).
  */
 export const CATEGORY_SEO: Record<PageCategory, { title: string; description: string }> = {
   apartment: {
@@ -259,20 +261,33 @@ export const CATEGORY_SEO: Record<PageCategory, { title: string; description: st
   },
   plot: {
     title: "Plots for sale in Hyderabad",
-    description:
-      "Open plots in approved layouts across Hyderabad, with plot size, facing, approval and RERA details for each. Our team guides you from shortlist to booking.",
+    description: hasListings("plot")
+      ? "Open plots in approved layouts across Hyderabad, with plot size, facing, approval and RERA details for each. Our team guides you from shortlist to booking."
+      : "Looking for a plot in Hyderabad? Tell our team your size, area and budget for a shortlist, and see what to check before buying a plot.",
   },
   commercial: {
     title: "Commercial spaces for rent in Hyderabad",
-    description:
-      "Offices, shops and showrooms for rent across Hyderabad, with size, fit-out, rent, deposit and lock-in for each. Our team guides you from shortlist to booking.",
+    description: hasListings("commercial")
+      ? "Offices, shops and showrooms for rent across Hyderabad, with size, fit-out, rent, deposit and lock-in for each. Our team guides you from shortlist to booking."
+      : "Looking for an office, shop or showroom to rent in Hyderabad? Tell our team your size, area and budget, and see how a commercial lease works.",
   },
 };
 
 export function categoryPageMetadata(c: PageCategory): Metadata {
   const { title, description } = CATEGORY_SEO[c];
   const url = canonicalUrl(CATEGORY_PAGES[c].path);
-  // The hero's first photo when there is one, else the branded card.
+  // Plots and commercial: their opengraph-image.tsx (the illustration) is the
+  // share image, so none is set here. Others: the hero's first photo, else
+  // the branded card.
+  if (c === "plot" || c === "commercial") {
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
   const first = heroImages(c)[0];
   const image = first ? { url: first.src, width: first.width, height: first.height, alt: first.alt } : DEFAULT_SHARE_IMAGE;
   return {

@@ -31,9 +31,11 @@ export const hasRentListings = (list: Property[] = properties) => list.some(isRe
 
 /**
  * The category pages (/apartments, /villas, /plots, /commercial), each with
- * its own hero (components/properties/CategoryHero.tsx). A page exists only
- * while its category has listings. `intro` is the one line of the
- * illustrated hero (a category without real photos).
+ * its own hero (components/properties/CategoryHero.tsx). All four pages
+ * always exist and are indexed: /plots and /commercial are requirement pages
+ * (enquiry form, guide, areas) until listings arrive, then show them too.
+ * `intro` is the one line of the illustrated hero (a category without real
+ * photos).
  */
 export const CATEGORY_PAGES = {
   apartment: {
@@ -68,16 +70,26 @@ export const CATEGORY_PAGES = {
 export type PageCategory = keyof typeof CATEGORY_PAGES;
 export const PAGE_CATEGORIES = Object.keys(CATEGORY_PAGES) as PageCategory[];
 
-/** The category page for a ?type= value ("apartment" → "/apartments"), only while it has listings (else it's a 404). */
+/**
+ * The category page for a ?type= value ("apartment" → "/apartments"), only
+ * while it has listings: filters and search lead to listings, so an empty
+ * category stays out of them (its requirement page is reached from the nav).
+ */
 export const categoryPath = (type?: string, list: Property[] = properties) =>
   type && type in CATEGORY_PAGES && hasListings(type as PageCategory, list) ? CATEGORY_PAGES[type as PageCategory].path : undefined;
 
-/** Category pages that exist: only those with listings. */
+/** Category pages with listings (the others are requirement pages). */
 export const liveCategoryPages = (list: Property[] = properties) => PAGE_CATEGORIES.filter((c) => hasListings(c, list));
 
-/** Nav links for the category pages that exist: "Apartments", "Villas", then "Plots", "Commercial" once they have listings. */
-export const categoryNavLinks = (list: Property[] = properties) =>
-  liveCategoryPages(list).map((c) => ({ label: CATEGORY_PAGES[c].nav, href: CATEGORY_PAGES[c].path }));
+/** Nav links for every category page: Apartments, Villas, Plots, Commercial. */
+export const categoryNavLinks = () => PAGE_CATEGORIES.map((c) => ({ label: CATEGORY_PAGES[c].nav, href: CATEGORY_PAGES[c].path }));
+
+/**
+ * "Areas we cover" link on a requirement page: the category filtered to the
+ * area once the category has listings, else every project we represent there.
+ */
+export const categoryAreaHref = (c: PageCategory, area: string, list: Property[] = properties) =>
+  hasListings(c, list) ? `${CATEGORY_PAGES[c].path}?area=${area}` : `/properties?area=${area}`;
 
 /**
  * Enquiry form "Interested in" options: every type, always. They describe what

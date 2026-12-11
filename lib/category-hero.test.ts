@@ -106,10 +106,11 @@ describe("headline block, from the data only", () => {
 });
 
 describe("category SEO", () => {
-  it("share image: the hero's first photo, else the branded card", () => {
-    const og = (c: Parameters<typeof categoryPageMetadata>[0]) => (categoryPageMetadata(c).openGraph as { images: { url: string }[] }).images[0].url;
+  it("share image: the hero's first photo; plots and commercial use their drawing (opengraph-image.tsx)", () => {
+    const og = (c: Parameters<typeof categoryPageMetadata>[0]) => (categoryPageMetadata(c).openGraph as { images?: { url: string }[] }).images?.[0].url;
     expect(og("apartment")).toBe("/projects/the-prestige-city/1.webp");
-    expect(og("plot")).toBe("/opengraph-image");
+    expect(og("plot")).toBeUndefined();
+    expect(og("commercial")).toBeUndefined();
   });
 
   it("descriptions are computed from the data", () => {
