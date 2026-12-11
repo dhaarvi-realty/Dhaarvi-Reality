@@ -41,7 +41,7 @@ PASS  /contact → Interested in shows “Not sure yet”  — Not sure yet
 PASS  /contact?interest=plot → Interested in shows “Plots”  — Plots
 PASS  /contact?interest=commercial → Interested in shows “Commercial space”  — Commercial space
 PASS  /contact?interest=castle → Interested in shows “Not sure yet”  — Not sure yet
-PASS  Home cards link to /contact?interest= + WhatsApp, never /plots or /commercial  — /contact?interest=plot [category-enquire] · https://wa.me/919160304234?text=Hello%20Dhaarvi%20Realty%2C% · /contact?interest=commercial [category-enquire] · https://wa.me/919160304234?text=Hello%20Dhaarvi%20Realty%2C%
+PASS  Home cards link to /contact?interest= + WhatsApp, never /plots or /commercial  — /contact?interest=plot [category-enquire] · https://wa.me/919581588858?text=Hello%20Dhaarvi%20Realty%2C% · /contact?interest=commercial [category-enquire] · https://wa.me/919581588858?text=Hello%20Dhaarvi%20Realty%2C%
 PASS  Home intro: plots and commercial “on request”, no counts  — 9 apartment projects and 2 with villas across 5 Hyderabad areas, plus plots and commercial spaces on request.
 
 ALL PASS
@@ -81,7 +81,7 @@ this branch:
 <h2>Dev “1 Issue” fixed; intro and launch gate</h2>
 <p><strong>What it was:</strong> “Encountered a script tag while rendering React component.” The intro loader's pre-paint inline script was part of the Home page, so navigating to Home from any other page made React render a &lt;script&gt; in the browser. <strong>Fix:</strong> the script now lives in <code>app/(site)/layout.tsx</code> (never the root layout, so it can't run on /launching, which the gate serves at “/”) as a small client component that emits the script only in the server HTML. It runs only on “/”, and a failsafe removes <code>data-intro</code> at DOMContentLoaded when there is no overlay, and after 3s at the latest.</p>
 <p>Production build, <code>LAUNCH_AT</code> in the future and a preview key, <code>dhaarvirealty.in</code> mapped to the local server:</p>
-<pre>PASS  (a) gated host / → launching page (URL stays /)  — BUILDING TRUST • CREATING LANDMARKS A new address for landmark homes. LAUNCHING SOON CALL +91 91603 04234 WHAT
+<pre>PASS  (a) gated host / → launching page (URL stays /)  — BUILDING TRUST • CREATING LANDMARKS A new address for landmark homes. LAUNCHING SOON CALL +91 95815 88858 WHAT
 PASS  (a) no intro script, never data-intro, no overlay, nothing hidden  — hidden=[] session=null
 PASS  (b) preview key → Home (key dropped from the URL)  — /
 PASS  (b) intro overlay shown, then cleared (data-intro removed by 3s)  — [{"t":6,"attr":false,"overlay":"none"},{"t":67,"attr":true,"overlay":"grid/visible/1.00"},{"t":274,"attr":true,"overlay":"grid/visible/1.00"}]
