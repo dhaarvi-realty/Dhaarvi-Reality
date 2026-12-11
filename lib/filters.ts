@@ -53,8 +53,41 @@ export function availableFilters(list: Property[]) {
 }
 export type AvailableFilters = ReturnType<typeof availableFilters>;
 
+/** Other words people use for a type in a link: plurals are handled separately. */
+const TYPE_ALIASES: Record<string, string> = { flat: "apartment", flats: "apartment", land: "plot", office: "commercial", shop: "commercial" };
+
+/**
+ * A ?type= value as written anywhere (our links, a shared or typed URL, a
+ * profile link): "apartment", "Apartment", "APARTMENTS", "villas", "flats"
+ * → the canonical value ("apartment"). Unknown values → undefined.
+ */
+export function normalizeType(value?: string | null): string | undefined {
+  const v = value?.trim().toLowerCase();
+  if (!v) return undefined;
+  const word = TYPE_ALIASES[v] ?? v;
+  const t = PROPERTY_TYPES.find((t) => t.value === word || `${t.value}s` === word || t.label.toLowerCase() === word);
+  return t?.value;
+}
+
 export function typeFromParam(value?: string) {
-  return PROPERTY_TYPES.find((t) => t.value === value)?.type;
+  const v = normalizeType(value);
+  return PROPERTY_TYPES.find((t) => t.value === v)?.type;
+}
+
+/**
+ * Filters from the URL, normalised: type through normalizeType (an unknown
+ * type is dropped, never "0 results"), area and developer slugs lower-cased.
+ * /properties rewrites the address when this differs from what it was given.
+ */
+export function readFilters(get: (key: string) => string | null): PropertyFilters {
+  const out: PropertyFilters = {};
+  for (const k of FILTER_KEYS) {
+    const raw = get(k)?.trim();
+    if (!raw) continue;
+    const v = k === "type" ? normalizeType(raw) : k === "area" || k === "developer" ? raw.toLowerCase() : raw;
+    if (v) out[k] = v;
+  }
+  return out;
 }
 
 /** Sale bands match the price range; rent bands (value "rent-…") match the monthly rent. */
@@ -170,7 +203,7 @@ export function filterLabel(key: FacetKey, value: string): string {
     case "q":
       return `“${value}”`;
     case "type":
-      return PROPERTY_TYPES.find((t) => t.value === value)?.label ?? value;
+      return PROPERTY_TYPES.find((t) => t.value === normalizeType(value))?.label ?? value;
     case "area":
       return areaBySlug(value)?.name ?? value;
     case "developer":
@@ -193,7 +226,7 @@ export function activeFacets(f: PropertyFilters, on: AvailableFilters): { key: F
 
 /** "4 residences in Rajendra Nagar", "2 villas by Vaishnaoi Group", "1 residence matching “kphb”". */
 export function resultsSummary(n: number, f: PropertyFilters): string {
-  const type = PROPERTY_TYPES.find((t) => t.value === f.type);
+  const type = PROPERTY_TYPES.find((t) => t.value === normalizeType(f.type));
   const noun = type ? type.noun : f.deal === "rent" ? "listing" : "residence";
   let text = `${n} ${noun}${n === 1 ? "" : "s"}`;
   if (f.deal === "rent") text += " for rent";
