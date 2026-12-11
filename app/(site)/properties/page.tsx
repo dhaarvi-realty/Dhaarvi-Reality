@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { Suspense } from "react";
 import { coverOf, properties } from "@/content/properties";
 import { areas } from "@/content/areas";
@@ -9,6 +8,7 @@ import { plural } from "@/lib/format";
 import { PageHero } from "@/components/layout/PageHero";
 import { NextStep } from "@/components/layout/NextStep";
 import { ButtonLink } from "@/components/ui/Button";
+import { HeroThumbs } from "@/components/properties/HeroThumbs";
 import { PropertyBrowser, PropertyBrowserFallback } from "@/components/properties/PropertyBrowser";
 
 export const metadata: Metadata = pageMetadata(PAGES.properties);
@@ -41,14 +41,7 @@ export default function PropertiesPage() {
           <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">
             {[plural(projectCount, "project"), plural(developerCount, "developer"), plural(areas.length, "area")].join(" · ")} · Prices on request
           </p>
-          {/* Decorative: the same projects are listed, with names, just below. */}
-          <div aria-hidden className="flex gap-2 md:gap-3">
-            {thumbs.map((img) => (
-              <div key={img.src} className="relative aspect-[4/3] w-14 shrink-0 overflow-hidden rounded-sm ring-1 ring-champagne/30 sm:w-20 md:w-24">
-                <Image src={img.src} alt="" fill sizes="128px" loading="lazy" className="object-cover" style={{ objectPosition: img.position ?? "center" }} />
-              </div>
-            ))}
-          </div>
+          <HeroThumbs thumbs={thumbs.map(({ src, position }) => ({ src, position }))} />
         </div>
       </PageHero>
       <section aria-labelledby="listings-heading" className="bg-linen pb-24 md:pb-36">
