@@ -2,6 +2,7 @@
 
 import { useEffect, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
+import { EARLY_VIEWPORT } from "./FadeUp";
 import { DURATION, EASE_LUXE, STAGGER } from "./ease";
 
 /**
@@ -53,7 +54,7 @@ export function LineReveal({
           key={i}
           className="block overflow-hidden pb-[0.08em]"
           whileInView="shown"
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={EARLY_VIEWPORT}
         >
           <Line delay={delay + i * STAGGER.lines}>{line}</Line>
         </motion.span>
