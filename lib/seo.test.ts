@@ -11,6 +11,7 @@ import { robotsRules } from "@/app/robots";
 import { jsonLdText } from "@/components/seo/JsonLd";
 import { SITE_URL } from "./site";
 import { founderPerson, realEstateAgent, residence } from "./schema";
+import { CATEGORY_SEO } from "./seo";
 import {
   LAUNCHING,
   NOT_FOUND,
@@ -120,7 +121,9 @@ describe("sitemap.xml and robots.txt", () => {
   it("lists every page and every project on https://dhaarvirealty.in, once each", () => {
     for (const p of Object.values(PAGES)) expect(urls).toContain(canonicalUrl(p.path));
     for (const p of properties) expect(urls).toContain(`${SITE_URL}/properties/${p.slug}`);
-    expect(entries).toHaveLength(Object.keys(PAGES).length + properties.length);
+    for (const path of ["/apartments", "/villas"]) expect(urls).toContain(canonicalUrl(path));
+    expect(urls.some((u) => u.endsWith("/plots") || u.endsWith("/commercial"))).toBe(false);
+    expect(entries).toHaveLength(Object.keys(PAGES).length + 2 + properties.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const u of urls) expect(new URL(u).host).toBe("dhaarvirealty.in");
     expect(urls.some((u) => u.includes("/tokens"))).toBe(false);
@@ -149,7 +152,15 @@ describe("titles and descriptions", () => {
     ...properties.map((p) => ({ id: p.slug, title: projectTitle(p), description: projectDescription(p) })),
     { id: LAUNCHING.path, title: LAUNCHING.title, description: LAUNCHING.description },
     { id: "404", title: NOT_FOUND.title, description: NOT_FOUND.description },
+    ...Object.entries(CATEGORY_SEO).map(([c, v]) => ({ id: `category ${c}`, title: v.title, description: v.description })),
   ];
+
+  it("category descriptions promise only up to booking", () => {
+    for (const v of Object.values(CATEGORY_SEO)) {
+      expect(v.description).toContain("from shortlist to booking");
+      expect(v.description).not.toMatch(/keys|handover|possession of your|registration/i);
+    }
+  });
 
   it("are unique", () => {
     expect(new Set(all.map((a) => a.title)).size).toBe(all.length);

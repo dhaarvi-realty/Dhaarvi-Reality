@@ -261,7 +261,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                     aria-label={`Show slide ${i + 1} of ${count}: ${s.name}`}
                     aria-current={i === active ? "true" : undefined}
                     onClick={() => goTo(i)}
-                    className={`group flex h-8 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none ${
+                    className={`group flex h-11 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none ${
                       reduce ? "w-6 justify-center" : "flex-1 md:w-12 md:flex-none"
                     }`}
                   >
@@ -288,7 +288,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                   type="button"
                   onClick={() => setUserPaused((p) => !p)}
                   aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-                  className="order-first grid size-8 shrink-0 place-items-center md:order-none rounded-sm text-champagne ring-1 ring-champagne/50 transition-colors duration-500 ease-std hover:bg-champagne hover:text-olive focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none"
+                  className="order-first grid size-11 shrink-0 place-items-center md:order-none rounded-sm text-champagne ring-1 ring-champagne/50 transition-colors duration-500 ease-std hover:bg-champagne hover:text-olive focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none"
                 >
                   {userPaused ? (
                     <svg aria-hidden width="10" height="12" viewBox="0 0 10 12" fill="currentColor">

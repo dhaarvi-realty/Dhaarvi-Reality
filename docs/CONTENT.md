@@ -44,6 +44,17 @@ Never generate, edit, upscale or composite an image yourself; only convert and r
 
 **Card-only image.** If the developer's only official images are too small for a cover (under 1600px) but at least 800px wide, set `cardImage: render("<slug>/card.webp", "…")` instead of `images`. It shows on listing cards only (they render ~400px wide); the property page and featured rows keep the branded card. Example: Prestige Spring Heights.
 
+## Category pages: /apartments, /villas, /plots, /commercial
+
+Each category has its own page, with a hero chosen from the data (`lib/category-hero.ts`); nothing needs editing by hand.
+
+- **Photo hero ("project spotlight").** Used when the category has real covers that fill the frame without being stretched beyond 1.25×. It shows up to 3 projects whose main type is that category, featured first. Each slide has a caption with the project name, developer, area, one key fact (its BHK range, else its possession year) and "View project →". Today: Apartments shows The Prestige City, Golden Grove and Brigade Barcelona; Villas shows Southwoods only.
+- **Illustrated hero.** Used when there are no such photos (Plots, Commercial today). It shows an original line drawing with Enquire and WhatsApp buttons.
+- **Choosing images by hand.** To pick a category's hero images yourself, list them in `content/category-heroes.ts`. Images that fail the 1.25× rule are still left out.
+- **Developers and facts.** The line "From Prestige Group, Godrej Properties, Brigade Group and 2 more." names the category's developers, most projects first. The facts are counted from the listings: number of projects, then BHK range · sizes · possession years. Each of those shows only when every listing in the category has it; if one listing lacks it, the fact is left out (same rule for all four categories). Today Apartments shows "9 projects · 2–4 BHK" (sq.ft is missing on 5 projects, possession on Godrej Epoque) and Villas shows "2 projects" (no villa BHK for The Prestige City, no possession year for Southwoods). Filling those fields in brings the facts back by themselves.
+- **Location.** Areas are chosen only in the filter panel below the hero; the hero has no area links.
+- **When a page exists.** A category page, its nav item and its sitemap entry exist only while the category has listings.
+
 ## Plots: `content/properties.ts`
 
 A plot layout is a `project({ ... })` entry with `type: "Plot"`. The site has no plot pages, nav item or filter option until the first real plot entry exists; then `/plots`, the "Plots" nav item and the Type filter option appear by themselves, and the Home "Plots" card switches from "Tell us your size, area and budget" (a link to `/contact?interest=plot`) to the layout count and `/plots`. The enquiry form always offers "Plots" (a requirement, not a listing).
@@ -112,6 +123,10 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 ## Business details: `content/settings.ts`
 
 `email`, `address`, `agentRera` (TS RERA agent registration) and `socials` are optional. Each one appears in the header, footer, contact page and enquiry card as soon as it's set; the office map appears with the address.
+
+`hours` (optional, e.g. "Mon–Sat, 10 AM – 7 PM") shows as "Office hours" in the /contact side panel once it's set; leave it out until the client confirms the hours. On /contact, `email` adds an Email button beside WhatsApp and the phone number in the hero. The panel's "Areas we cover" line comes from `content/areas.ts`.
+
+Every enquiry email now says how the visitor wants to be contacted ("Preferred contact: WhatsApp" or "Call").
 
 ## Homepage and About copy: `content/home.ts`
 

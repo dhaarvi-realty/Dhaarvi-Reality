@@ -76,7 +76,7 @@ export function SearchBar({ overlap = true }: { /** Pull up over the hero edge (
             ))}
             <button
               type="submit"
-              className="group col-span-2 flex items-center justify-center gap-3 rounded-b-sm bg-clay px-10 py-5 text-xs font-semibold tracking-[0.18em] text-linen uppercase transition-colors duration-500 ease-std hover:bg-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 lg:col-span-1 lg:rounded-r-sm lg:rounded-bl-none"
+              className="group col-span-2 flex items-center justify-center gap-3 rounded-b-sm bg-clay px-10 py-5 text-xs font-semibold tracking-[0.12em] text-linen uppercase transition-colors duration-500 ease-std hover:bg-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 lg:col-span-1 lg:rounded-r-sm lg:rounded-bl-none"
             >
               <SearchIcon className="h-4 w-4" />
               Search

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { areas } from "@/content/areas";
 import { PROPERTY_TYPES } from "@/lib/format";
-import { FIELD_ORDER, PHONE_ERROR, type EnquiryField, type FieldErrors } from "./enquiry-fields";
+import { CONTACT_OPTIONS, DEFAULT_CONTACT, FIELD_ORDER, PHONE_ERROR, type ContactBy, type EnquiryField, type FieldErrors } from "./enquiry-fields";
 
 export * from "./enquiry-fields";
 
@@ -53,6 +53,12 @@ export const enquirySchema = z.object({
   // Choices come from our own lists; anything else is dropped, not an error.
   interest: z.string().refine((v) => interestValues.includes(v)).catch(""),
   area: z.string().refine((v) => areaValues.includes(v)).catch(""),
+  // WhatsApp unless the visitor chose Call; anything else falls back to WhatsApp.
+  contactBy: z
+    .string()
+    .refine((v): v is ContactBy => CONTACT_OPTIONS.some((o) => o.value === v))
+    .transform((v) => v as ContactBy)
+    .catch(DEFAULT_CONTACT),
   message: z.string().trim().max(2000, "Please keep your message under 2,000 characters."),
   property: z.string().trim().max(120).catch(""),
 });
@@ -71,6 +77,7 @@ export function readEnquiry(form: FormData) {
     email: get("email"),
     interest: get("interest"),
     area: get("area"),
+    contactBy: get("contactBy"),
     message: get("message"),
     property: get("property"),
   };
@@ -88,3 +95,6 @@ export function parseEnquiry(form: FormData) {
 }
 
 export const firstName = (name: string) => oneLine(name).split(" ")[0] ?? "";
+
+/** The preferred contact from a raw form (for the honeypot path, which skips validation). */
+export const contactByOf = (form: FormData): ContactBy => (form.get("contactBy") === "call" ? "call" : DEFAULT_CONTACT);

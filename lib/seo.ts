@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { Property } from "./types";
 import { SITE_URL } from "./site";
-import { formatRent, placeLine } from "./format";
-import { approvalLabel, CATEGORY_PAGES, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
+import { formatRent, placeLine, plural } from "./format";
+import { approvalLabel, CATEGORY_PAGES, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
+import { heroImages } from "./category-hero";
 import { settings } from "@/content/settings";
 import { clientFacts, hero } from "@/content/home";
 import { areaBySlug } from "@/content/areas";
@@ -231,30 +232,54 @@ export function projectMetadata(p: Property): Metadata {
   };
 }
 
-/* ---------- Category pages (/plots, /commercial) ---------- */
+/* ---------- Category pages (/apartments, /villas, /plots, /commercial) ---------- */
 
-/** Title and description of a category page. It exists only while the category has listings. */
+/** "9 apartment projects by 5 developers across 5 Hyderabad areas", from the listings. */
+function categoryReach(c: "apartment" | "villa"): string {
+  const list = listingsIn(c);
+  const devs = new Set(list.map((p) => p.developer).filter(Boolean)).size;
+  const areaCount = new Set(list.map((p) => p.area)).size;
+  const what = c === "apartment" ? plural(list.length, "apartment project") : `${plural(list.length, "project")} with villas`;
+  return `${what} by ${plural(devs, "developer")} across ${plural(areaCount, "Hyderabad area")}`;
+}
+
+/**
+ * Title and description of each category page. A page exists only while its
+ * category has listings. Every description ends on the same promise, which
+ * stops at booking: "Our team guides you from shortlist to booking."
+ */
 export const CATEGORY_SEO: Record<PageCategory, { title: string; description: string }> = {
+  apartment: {
+    title: "Apartments for sale in Hyderabad",
+    description: `${categoryReach("apartment")}, prices on request. Our team guides you from shortlist to booking.`,
+  },
+  villa: {
+    title: "Villas for sale in Hyderabad",
+    description: `Villas in Hyderabad: ${categoryReach("villa")}, with prices on request. Our team guides you from shortlist to booking.`,
+  },
   plot: {
     title: "Plots for sale in Hyderabad",
     description:
-      "Open plots in approved layouts across Hyderabad, with plot sizes, facing, HMDA or DTCP approval and RERA details for each. Enquire with Dhaarvi Realty.",
+      "Open plots in approved layouts across Hyderabad, with plot size, facing, approval and RERA details for each. Our team guides you from shortlist to booking.",
   },
   commercial: {
     title: "Commercial spaces for rent in Hyderabad",
     description:
-      "Offices, shops and showrooms for rent across Hyderabad, with size, fit-out, rent, deposit and lock-in set out for each space. Enquire with Dhaarvi Realty.",
+      "Offices, shops and showrooms for rent across Hyderabad, with size, fit-out, rent, deposit and lock-in for each. Our team guides you from shortlist to booking.",
   },
 };
 
 export function categoryPageMetadata(c: PageCategory): Metadata {
   const { title, description } = CATEGORY_SEO[c];
   const url = canonicalUrl(CATEGORY_PAGES[c].path);
+  // The hero's first photo when there is one, else the branded card.
+  const first = heroImages(c)[0];
+  const image = first ? { url: first.src, width: first.width, height: first.height, alt: first.alt } : DEFAULT_SHARE_IMAGE;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description, images: [DEFAULT_SHARE_IMAGE] },
-    twitter: { card: "summary_large_image", title, description, images: [DEFAULT_SHARE_IMAGE.url] },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }

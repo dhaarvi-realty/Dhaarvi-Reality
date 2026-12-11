@@ -1,4 +1,5 @@
 import type { Area, Developer, Property, PropertyType } from "./types";
+import { categoryPath } from "./category";
 import { PROPERTY_TYPES } from "./format";
 import { properties as allProperties } from "@/content/properties";
 import { developers as allDevelopers } from "@/content/developers";
@@ -195,7 +196,7 @@ export function suggest(query: string, index: SearchIndex = searchIndex, limit =
     for (const t of PROPERTY_TYPES) {
       const n = count((p) => p.type === t.type || !!p.alsoTypes?.includes(t.type));
       if (n && allTokensIn(tokens, [field(TYPE_WORDS[t.type])]))
-        out.push({ kind: "type", slug: t.value, label: t.label, detail: countLabel(n), href: `/properties?type=${t.value}`, score: 65 });
+        out.push({ kind: "type", slug: t.value, label: t.label, detail: countLabel(n), href: categoryPath(t.value) ?? `/properties?type=${t.value}`, score: 65 });
     }
     const rentals = count((p) => p.listing === "rent");
     if (rentals && allTokensIn(tokens, [field(RENT_WORDS)]))

@@ -12,7 +12,8 @@ import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
  *   faint emblem watermark; the header is transparent over it (heroRoutes).
  * - `tone="linen"` (/about, legal pages): no frame; the header is solid.
  * - `size="sm"`: the small typographic header (legal pages).
- * - `aside`: a right-hand column on desktop (the /contact cards).
+ * - `aside`: under the title on phones, a right-hand column bottom-aligned
+ *   with it on desktop (the /contact intro and actions).
  */
 export function PageHero({
   tone = "olive",
@@ -61,7 +62,7 @@ export function PageHero({
       )}
       <div className="container-site">
         <Breadcrumbs items={crumbs} tone={tone} />
-        <div className={aside ? "grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10" : ""}>
+        <div className={aside ? "grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-end lg:gap-10" : ""}>
           <div className={aside ? "lg:col-span-6" : ""}>
             <FadeUp instant className="mt-8">
               <Eyebrow tone={olive ? "olive" : "linen"}>{eyebrow}</Eyebrow>

@@ -29,30 +29,53 @@ export const listingsIn = (c: Category, list: Property[] = properties) => list.f
 export const hasListings = (c: Category, list: Property[] = properties) => list.some((p) => inCategory(p, c));
 export const hasRentListings = (list: Property[] = properties) => list.some(isRent);
 
-/** The categories with their own browse page. */
+/**
+ * The category pages (/apartments, /villas, /plots, /commercial), each with
+ * its own hero (components/properties/CategoryHero.tsx). A page exists only
+ * while its category has listings. `intro` is the one line of the
+ * illustrated hero (a category without real photos).
+ */
 export const CATEGORY_PAGES = {
+  apartment: {
+    path: "/apartments",
+    nav: "Apartments",
+    eyebrow: "Apartments",
+    title: ["Apartments", "across Hyderabad."],
+    intro: "Tell us the size, area and budget you have in mind, and our team will shortlist apartments with you.",
+  },
+  villa: {
+    path: "/villas",
+    nav: "Villas",
+    eyebrow: "Villas",
+    title: ["Villas", "with room to breathe."],
+    intro: "Tell us the size, area and budget you have in mind, and our team will shortlist villas with you.",
+  },
   plot: {
     path: "/plots",
     nav: "Plots",
     eyebrow: "Plots",
     title: ["Plots", "across Hyderabad."],
-    intro: "Open plots in approved layouts across Hyderabad, with the approval and RERA details for each.",
+    intro: "Tell us the plot size, area and budget you have in mind, and our team will shortlist options with you.",
   },
   commercial: {
     path: "/commercial",
     nav: "Commercial",
     eyebrow: "Commercial",
     title: ["Commercial spaces", "for rent."],
-    intro: "Offices, shops and showrooms for rent across Hyderabad, with the lease terms set out for each.",
+    intro: "Tell us the size, area and budget you have in mind, and our team will shortlist spaces with you.",
   },
-} as const satisfies Partial<Record<Category, { path: string; nav: string; eyebrow: string; title: readonly [string, string]; intro: string }>>;
+} as const satisfies Record<Category, { path: string; nav: string; eyebrow: string; title: readonly [string, string]; intro: string }>;
 export type PageCategory = keyof typeof CATEGORY_PAGES;
 export const PAGE_CATEGORIES = Object.keys(CATEGORY_PAGES) as PageCategory[];
+
+/** The category page for a ?type= value ("apartment" → "/apartments"), only while it has listings (else it's a 404). */
+export const categoryPath = (type?: string, list: Property[] = properties) =>
+  type && type in CATEGORY_PAGES && hasListings(type as PageCategory, list) ? CATEGORY_PAGES[type as PageCategory].path : undefined;
 
 /** Category pages that exist: only those with listings. */
 export const liveCategoryPages = (list: Property[] = properties) => PAGE_CATEGORIES.filter((c) => hasListings(c, list));
 
-/** Nav links for the category pages that exist ("Plots", "Commercial"). */
+/** Nav links for the category pages that exist: "Apartments", "Villas", then "Plots", "Commercial" once they have listings. */
 export const categoryNavLinks = (list: Property[] = properties) =>
   liveCategoryPages(list).map((c) => ({ label: CATEGORY_PAGES[c].nav, href: CATEGORY_PAGES[c].path }));
 
@@ -245,8 +268,11 @@ export function homeCategoriesIntro(list: Property[] = properties): string {
   return `${homes}, ${extra}.`;
 }
 
-/** WhatsApp message from a "Beyond homes" card before that category has listings (a requirement). */
-export const requirementMessage = (c: PageCategory) =>
-  c === "plot"
-    ? "Hello Dhaarvi Realty, I'm looking for a plot. Could your team help?"
-    : "Hello Dhaarvi Realty, I'm looking for a commercial space for rent. Could your team help?";
+/** WhatsApp message for a requirement (a "Beyond homes" card, an illustrated category hero). */
+const REQUIREMENT: Record<PageCategory, string> = {
+  apartment: "Hello Dhaarvi Realty, I'm looking for an apartment. Could your team help?",
+  villa: "Hello Dhaarvi Realty, I'm looking for a villa. Could your team help?",
+  plot: "Hello Dhaarvi Realty, I'm looking for a plot. Could your team help?",
+  commercial: "Hello Dhaarvi Realty, I'm looking for a commercial space for rent. Could your team help?",
+};
+export const requirementMessage = (c: PageCategory) => REQUIREMENT[c];

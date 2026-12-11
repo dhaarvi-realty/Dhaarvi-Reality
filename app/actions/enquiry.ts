@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { buildEnquiryEmail } from "@/lib/enquiry-email";
-import { HONEYPOT_FIELD, TURNSTILE_FIELD, firstName, parseEnquiry, type Enquiry, type EnquiryState } from "@/lib/enquiry";
+import { HONEYPOT_FIELD, TURNSTILE_FIELD, contactByOf, firstName, parseEnquiry, type Enquiry, type EnquiryState } from "@/lib/enquiry";
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -15,7 +15,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   // Bots that fill the hidden field get a quiet "success" and nothing is sent.
   const trap = form.get(HONEYPOT_FIELD);
   if (typeof trap === "string" && trap.trim() !== "") {
-    return { status: "sent", firstName: firstName(String(form.get("name") ?? "")) };
+    return { status: "sent", firstName: firstName(String(form.get("name") ?? "")), contactBy: contactByOf(form) };
   }
 
   const parsed = parseEnquiry(form);
@@ -27,7 +27,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (!verified) return { status: "unverified" };
 
   const sent = await sendEmail(parsed.data);
-  return sent ? { status: "sent", firstName: firstName(parsed.data.name) } : { status: "error" };
+  return sent ? { status: "sent", firstName: firstName(parsed.data.name), contactBy: parsed.data.contactBy } : { status: "error" };
 }
 
 /** true / false, or "config" when the secret key is missing. */

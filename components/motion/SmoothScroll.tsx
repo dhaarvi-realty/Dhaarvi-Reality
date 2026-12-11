@@ -15,6 +15,19 @@ export function startSmoothScroll() {
 }
 
 /**
+ * Scroll to an element, `offset` px above it (the header): through Lenis when
+ * it runs (desktop), else natively (instant with reduced motion).
+ */
+export function smoothScrollTo(el: HTMLElement, offset = 0) {
+  if (lenis) {
+    lenis.scrollTo(el, { offset: -offset });
+    return;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: reduce ? "auto" : "smooth" });
+}
+
+/**
  * Lenis smooth scroll on desktop only: off for touch (pointer: coarse) and
  * for prefers-reduced-motion. Native scroll events still fire, so
  * useScrolled and Framer's whileInView keep working.
