@@ -189,7 +189,7 @@ export function PropertyBrowser({ properties, category }: { properties: Property
             <button
               type="button"
               onClick={clearAll}
-              className="ml-2 rounded-sm border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-linen"
+              className={buttonClass("text", "ml-2")}
             >
               Clear all
             </button>

@@ -124,6 +124,10 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 
 `email`, `address`, `agentRera` (TS RERA agent registration) and `socials` are optional. Each one appears in the header, footer, contact page and enquiry card as soon as it's set; the office map appears with the address.
 
+`hours` (optional, e.g. "Mon–Sat, 10 AM – 7 PM") shows as "Office hours" in the /contact side panel once it's set; leave it out until the client confirms the hours. On /contact, `email` adds an Email button beside WhatsApp and the phone number in the hero. The panel's "Areas we cover" line comes from `content/areas.ts`.
+
+Every enquiry email now says how the visitor wants to be contacted ("Preferred contact: WhatsApp" or "Call").
+
 ## Homepage and About copy: `content/home.ts`
 
 - `clientFacts`: the client's own figures (5+ years of experience, 80+ successful client deals). They feed the stats row, the hero stat line, the About intro and the story. Never add "best" or "No.1" claims.

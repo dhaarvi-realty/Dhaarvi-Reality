@@ -17,14 +17,14 @@ export function MobileEnquiryBar({ property }: { property: Property }) {
       className="fixed inset-x-0 bottom-0 z-30 border-t border-olive/10 bg-linen/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden"
     >
       <div className="mx-auto grid max-w-[640px] grid-cols-2 gap-3">
-        <ButtonLink href={enquireHref(property)} className="w-full px-4">
+        <ButtonLink href={enquireHref(property)} className="w-full px-4!">
           Enquire
         </ButtonLink>
         <a
           href={propertyWhatsApp(property)}
           target="_blank"
           rel="noopener noreferrer"
-          className={buttonClass("outline", "w-full px-4")}
+          className={buttonClass("outline", "w-full px-4!")}
         >
           <WhatsAppMark />
           WhatsApp

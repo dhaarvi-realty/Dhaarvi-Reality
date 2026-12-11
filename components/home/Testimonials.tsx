@@ -99,7 +99,7 @@ export function Testimonials({ items, badge }: TestimonialSet) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="inline-flex items-center gap-3 rounded-sm px-1 py-2 text-xs font-semibold tracking-[0.18em] text-clay uppercase transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-sand motion-reduce:hidden"
+              className="inline-flex min-h-11 items-center gap-3 rounded-sm px-1 py-1 text-xs font-semibold tracking-[0.12em] text-clay uppercase transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-sand motion-reduce:hidden"
             >
               <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full ring-1 ring-clay">
                 {paused ? (

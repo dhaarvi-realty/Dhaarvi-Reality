@@ -169,7 +169,7 @@ export function Gallery({
         <button
           type="button"
           onClick={() => setIndex(0)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-sm text-xs font-semibold tracking-[0.18em] text-clay uppercase transition-colors duration-500 ease-std hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+          className="inline-flex min-h-11 items-center gap-2 rounded-sm text-xs font-semibold tracking-[0.12em] text-clay uppercase transition-colors duration-500 ease-std hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
         >
           View all photos ({n})
         </button>

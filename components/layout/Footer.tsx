@@ -5,6 +5,7 @@ import { FadeUp, LineReveal } from "@/components/motion";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon, WhatsAppMark, socialLabel } from "@/components/ui/icons";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { HideOn } from "./HideOn";
 import { Logo } from "./Logo";
 import { Year } from "./Year";
 
@@ -57,38 +58,40 @@ function ContactLine({
 export function Footer() {
   return (
     <footer data-track-area="footer" className="bg-olive text-linen">
-      {/* CTA */}
-      <div className="container-site pt-24 pb-16 md:pt-36 md:pb-24">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <FadeUp>
-              <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-tagline text-champagne">
-                <span aria-hidden className="h-px w-8 bg-current" />
-                Begin the conversation
-              </p>
+      {/* CTA band: not on /contact, where the form and the contact actions already are. */}
+      <HideOn paths={["/contact"]}>
+        <div className="container-site pt-24 pb-16 md:pt-36 md:pb-24">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <FadeUp>
+                <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-tagline text-champagne">
+                  <span aria-hidden className="h-px w-8 bg-current" />
+                  Begin the conversation
+                </p>
+              </FadeUp>
+              <LineReveal
+                as="h2"
+                className="mt-6 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05] font-normal text-linen"
+                lines={["Let’s find your", <em key="accent" className="text-champagne italic">landmark.</em>]}
+              />
+            </div>
+            <FadeUp delay={0.16} className="flex flex-wrap gap-4">
+              <ButtonLink href="/contact" variant="onDark" arrow>
+                Enquire now
+              </ButtonLink>
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass("outlineOnDark")}
+              >
+                <WhatsAppMark />
+                WhatsApp
+              </a>
             </FadeUp>
-            <LineReveal
-              as="h2"
-              className="mt-6 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05] font-normal text-linen"
-              lines={["Let’s find your", <em key="accent" className="text-champagne italic">landmark.</em>]}
-            />
           </div>
-          <FadeUp delay={0.16} className="flex flex-wrap gap-4">
-            <ButtonLink href="/contact" variant="onDark" arrow>
-              Enquire now
-            </ButtonLink>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass("outlineOnDark")}
-            >
-              <WhatsAppMark />
-              WhatsApp
-            </a>
-          </FadeUp>
         </div>
-      </div>
+      </HideOn>
 
       {/* Columns */}
       <div className="container-site">

@@ -1,3 +1,4 @@
+import { buttonClass } from "@/components/ui/Button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readTokens } from "@/lib/tokens";
@@ -170,12 +171,12 @@ export default function TokensPage() {
               <p className="mt-2 text-sm">{byName.get("shadow-raised")?.value}</p>
               <p className="mt-1 text-sm">radius-sm: {byName.get("radius-sm")?.value}</p>
             </div>
-            <div className="flex gap-3">
-              <span className="inline-flex items-center rounded-sm bg-clay px-6 py-4 text-xs uppercase tracking-[0.18em] text-linen transition-colors duration-500 ease-std hover:bg-clay-hover">
-                Clay button
-              </span>
-              <span className="inline-flex items-center rounded-sm bg-olive px-6 py-4 text-xs uppercase tracking-[0.18em] text-champagne">
-                <span className="rounded-sm bg-champagne px-3 py-1 text-olive">On olive</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className={buttonClass("primary")}>Button md</span>
+              <span className={buttonClass("primary", "", "sm")}>Button sm</span>
+              <span className={buttonClass("text")}>Text link</span>
+              <span className="inline-flex items-center gap-3 rounded-sm bg-olive p-3">
+                <span className={buttonClass("onDark", "", "sm")}>On olive</span>
               </span>
             </div>
           </div>

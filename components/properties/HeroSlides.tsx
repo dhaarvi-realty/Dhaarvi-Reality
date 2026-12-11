@@ -104,7 +104,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
         tabIndex={i === active ? undefined : -1}
         data-track="category-spotlight-project"
         data-project={img.slug}
-        className="group mt-4 inline-flex items-center gap-2 rounded-sm text-xs font-semibold tracking-[0.18em] text-champagne uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-olive"
+        className="group mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-xs font-semibold tracking-[0.12em] text-champagne uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-olive"
       >
         View project
         <span aria-hidden className="transition-transform duration-500 ease-luxe group-hover:translate-x-0.5">
@@ -181,7 +181,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
                 aria-label={`Show project ${i + 1} of ${count}: ${s.name}`}
                 aria-current={i === active ? "true" : undefined}
                 onClick={() => goTo(i)}
-                className={`group flex h-8 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none ${
+                className={`group flex h-11 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none ${
                   reduce ? "w-6 justify-center" : "flex-1 md:w-16 md:flex-none"
                 }`}
               >
@@ -205,7 +205,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-              className="grid size-8 shrink-0 place-items-center rounded-sm text-champagne ring-1 ring-champagne/50 transition-colors duration-500 ease-std hover:bg-champagne hover:text-olive focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none"
+              className="grid size-11 shrink-0 place-items-center rounded-sm text-champagne ring-1 ring-champagne/50 transition-colors duration-500 ease-std hover:bg-champagne hover:text-olive focus-visible:ring-2 focus-visible:ring-champagne focus-visible:outline-none"
             >
               <svg aria-hidden width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
                 {userPaused ? <path d="M0 0l10 6-10 6z" /> : <path d="M0 0h3v12H0zM7 0h3v12H7z" />}

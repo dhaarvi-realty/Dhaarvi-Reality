@@ -91,7 +91,7 @@ function PhotoHero({ category, images }: { category: Category; images: ReturnTyp
                 href={`/contact?interest=${category}`}
                 data-track="category-enquire"
                 data-category={category}
-                className="rounded-sm border-b border-champagne/60 pb-1 text-xs font-semibold tracking-[0.18em] text-champagne uppercase transition-colors duration-500 ease-std hover:border-champagne hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-olive"
+                className={buttonClass("textOnDark")}
               >
                 Enquire
               </a>
