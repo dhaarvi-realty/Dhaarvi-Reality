@@ -109,7 +109,7 @@ describe("/launching", () => {
   it("is not in the sitemap and is disallowed in robots.txt", () => {
     expect(sitemap().some((e) => e.url.includes(LAUNCHING.path))).toBe(false);
     const rules = robotsRules(true).rules;
-    expect(Array.isArray(rules) ? rules : [rules]).toContainEqual(expect.objectContaining({ disallow: expect.arrayContaining([LAUNCHING.path, "/properties-by-type/"]) }));
+    expect(Array.isArray(rules) ? rules : [rules]).toContainEqual(expect.objectContaining({ disallow: expect.arrayContaining([LAUNCHING.path]) }));
   });
 });
 

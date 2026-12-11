@@ -3,6 +3,8 @@ import { properties } from "@/content/properties";
 import { sampleProperties } from "@/content/properties.sample";
 import { imageSizes } from "@/content/image-sizes";
 import { DENSITIES, MAX_SCALE, scaleIn } from "./gallery";
+import { listingsIn } from "./category";
+import type { Property } from "./types";
 import { developerLine, fitsHero, HERO_FRAMES, heroFacts, heroImages, seeAllLabel } from "./category-hero";
 import { categoryPageMetadata, CATEGORY_SEO } from "./seo";
 
@@ -68,11 +70,33 @@ describe("headline block, from the data only", () => {
     expect(developerLine("plot")).toBeUndefined();
   });
 
-  it("three facts: project count · BHK range · possession years", () => {
-    expect(heroFacts("apartment")).toEqual(["9 projects", "2–4 BHK", "Possession 2028–2031"]);
-    // BHK from projects whose main type is villas (The Prestige City's villa configurations aren't listed).
-    expect(heroFacts("villa")).toEqual(["2 projects", "4–5 BHK", "Possession 2028"]);
+  it("today's data: a fact shows only when every listing in the category has it", () => {
+    // 5 of 9 apartments have no sq.ft and Godrej Epoque has no possession year: both left out.
+    expect(heroFacts("apartment")).toEqual(["9 projects", "2–4 BHK"]);
+    // The Prestige City's BHKs are its apartments; Southwoods has no possession year.
+    expect(heroFacts("villa")).toEqual(["2 projects"]);
     expect(heroFacts("plot")).toEqual([]);
+    expect(heroFacts("commercial")).toEqual([]);
+    // Dev samples: one plot has sizes, the other doesn't; same for the spaces.
+    expect(heroFacts("plot", withSamples)).toEqual(["2 layouts"]);
+    expect(heroFacts("commercial", withSamples)).toEqual(["2 spaces"]);
+  });
+
+  it("shows BHK, sizes and possession once every listing has them, in all four categories", () => {
+    const full = (p: Property, i: number): Property => ({ ...p, areaSqft: { min: 1000 + i, max: 2000 + i }, possession: `${2028 + (i % 3)}` });
+    const apartments = listingsIn("apartment", properties).map(full);
+    expect(heroFacts("apartment", apartments)).toEqual(["9 projects", "2–4 BHK", "1,000 – 2,008 sq.ft", "Possession 2028–2030"]);
+
+    const villas = listingsIn("villa", properties).filter((p) => p.type === "Villa").map(full);
+    expect(heroFacts("villa", villas)).toEqual(["1 project", "4–5 BHK", "1,000 – 2,000 sq.ft", "Possession 2028"]);
+    // Add a listing that is mainly an apartment: its BHKs aren't villa BHKs, so BHK drops out.
+    expect(heroFacts("villa", [...villas, full(properties.find((p) => p.slug === "the-prestige-city")!, 1)])).toEqual(["2 projects", "1,000 – 2,001 sq.ft", "Possession 2028–2029"]);
+
+    const plots = listingsIn("plot", sampleProperties).map((p, i) => ({ ...p, plot: { ...p.plot, plotSizeSqYd: { min: 150 + i * 50, max: 300 + i * 100 } } }));
+    expect(heroFacts("plot", plots)).toEqual(["2 layouts", "150 – 400 sq.yd"]);
+
+    const spaces = listingsIn("commercial", sampleProperties).map((p) => ({ ...p, areaSqft: { min: 1200, max: 2400 } }));
+    expect(heroFacts("commercial", spaces)).toEqual(["2 spaces", "1,200 – 2,400 sq.ft"]);
   });
 
   it("'See all' counts the category", () => {

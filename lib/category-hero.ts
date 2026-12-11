@@ -1,6 +1,6 @@
 import type { Category, ImageRef, Property } from "./types";
 import { CATEGORY_TYPE, listingsIn } from "./category";
-import { possessionYear } from "./format";
+import { formatSqft, formatSqYd, possessionYear } from "./format";
 import { DENSITIES, MAX_SCALE, scaleIn } from "./gallery";
 import { coverOf, properties } from "@/content/properties";
 import { areaBySlug } from "@/content/areas";
@@ -112,21 +112,31 @@ export function developerLine(c: Category, list: Property[] = properties): strin
 }
 
 /**
- * The three spotlight facts, from the data: project count · BHK range ·
- * possession years. BHK counts only projects whose main type is the
- * category (The Prestige City's villa configurations aren't listed);
- * possession spans the projects that have a year. A fact with no data is
- * left out.
+ * The category facts under the headline, from the data: the count, then
+ * BHK range · sizes · possession years. Each of those shows only when every
+ * listing in the category has it, otherwise it is left out (same rule for
+ * all four categories). BHK counts only when every listing's main type is
+ * the category (The Prestige City's BHKs are its apartments, not its
+ * villas). Sizes: sq.yd for plots, sq.ft otherwise.
  */
 export function heroFacts(c: Category, list: Property[] = properties): string[] {
   const items = listingsIn(c, list);
   if (items.length === 0) return [];
   const noun = c === "plot" ? "layout" : c === "commercial" ? "space" : "project";
   const facts = [`${items.length} ${noun}${items.length === 1 ? "" : "s"}`];
-  const bhk = bhkSpan(items.filter((p) => isMain(p, c)).flatMap((p) => p.bhk));
-  if (bhk) facts.push(bhk);
-  const years = items.map((p) => Number(possessionYear(p.possession))).filter((y) => Number.isInteger(y) && y > 2000);
-  if (years.length) facts.push(`Possession ${span(Math.min(...years), Math.max(...years))}`);
+
+  if (items.every((p) => isMain(p, c) && p.bhk.length)) facts.push(bhkSpan(items.flatMap((p) => p.bhk))!);
+
+  const sizes = items.map((p) => (c === "plot" ? p.plot?.plotSizeSqYd : p.areaSqft));
+  if (sizes.every(Boolean)) {
+    const all = sizes as { min: number; max: number }[];
+    const r = { min: Math.min(...all.map((s) => s.min)), max: Math.max(...all.map((s) => s.max)) };
+    facts.push((c === "plot" ? formatSqYd : formatSqft)(r)!);
+  }
+
+  const years = items.map((p) => Number(possessionYear(p.possession)));
+  if (years.every((y) => Number.isInteger(y) && y > 2000)) facts.push(`Possession ${span(Math.min(...years), Math.max(...years))}`);
+
   return facts;
 }
 

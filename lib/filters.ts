@@ -1,9 +1,7 @@
 import type { Property, PropertyFilters } from "./types";
 import { BUDGETS, budgetBand, PROPERTY_TYPES, possessionYear as possessionLabel } from "./format";
-import { categoryPath, isRent, liveCategoryPages } from "./category";
+import { categoryPath, isRent } from "./category";
 import { searchProperties } from "./search";
-import { TYPE_TWIN_PREFIX } from "./site";
-import { properties } from "@/content/properties";
 import { areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 
@@ -265,15 +263,4 @@ export function propertiesHref(f: PropertyFilters): string {
   const qs = new URLSearchParams(rest).toString();
   const base = page ?? "/properties";
   return qs ? `${base}?${qs}` : base;
-}
-
-/**
- * /properties?type=<category with a page> → the prerendered twin in
- * app/(site)/properties-by-type (same page, canonical = the category page);
- * used by proxy.ts. Any other address: undefined (no rewrite).
- */
-export function propertiesTypeRewrite(pathname: string, search: URLSearchParams, list: Property[] = properties): string | undefined {
-  if (pathname !== "/properties" && pathname !== "/properties/") return undefined;
-  const type = normalizeType(search.get("type"));
-  return type && (liveCategoryPages(list) as string[]).includes(type) ? `${TYPE_TWIN_PREFIX}${type}` : undefined;
 }

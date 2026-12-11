@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { publicPath } from "@/lib/site";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Category, Property, PropertyFilters } from "@/lib/types";
@@ -44,8 +43,7 @@ function filtersOn(properties: Property[], category?: Category) {
 export function PropertyBrowser({ properties, category }: { properties: Property[]; category?: Category }) {
   const params = useSearchParams();
   const router = useRouter();
-  const routePath = usePathname();
-  const pathname = publicPath(routePath);
+  const pathname = usePathname();
 
   // Normalised (?type=Apartment → apartment); the address is corrected below.
   // On a category page (/apartments …) the type comes from the page, not the URL.

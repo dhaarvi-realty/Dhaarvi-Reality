@@ -3,10 +3,9 @@ import { describe, expect, it } from "vitest";
 import { properties } from "@/content/properties";
 import { footerNav, mainNav } from "@/content/navigation";
 import { PROPERTY_TYPES } from "./format";
-import { filterLabel, filterOptions, filterProperties, normalizeType, propertiesHref, propertiesTypeRewrite, readFilters, resultsSummary } from "./filters";
+import { filterLabel, filterOptions, filterProperties, normalizeType, propertiesHref, readFilters, resultsSummary } from "./filters";
 import { CATEGORY_PAGES, type PageCategory } from "./category";
 import { suggest } from "./search";
-import { publicPath } from "./site";
 import type { PropertyType } from "./types";
 
 /**
@@ -117,27 +116,5 @@ describe("?type= as written elsewhere (shared, typed, profile links)", () => {
     expect(open(`/properties?area=${area.toUpperCase()}`).count).toBe(open(`/properties?area=${area}`).count);
     expect(open(`/properties?developer=${dev.toUpperCase()}`).count).toBe(open(`/properties?developer=${dev}`).count);
     expect(open(`/properties?area=${area}`).count).toBeGreaterThan(0);
-  });
-});
-
-describe("/properties?type= canonical twin (proxy rewrite)", () => {
-  const q = (s: string) => new URLSearchParams(s);
-  it("rewrites a type with its own page, in any spelling, keeping /properties in the address bar", () => {
-    for (const t of ["apartment", "Apartment", "apartments", "APARTMENTS"]) expect(propertiesTypeRewrite("/properties", q(`type=${t}&area=kokapet`))).toBe("/properties-by-type/apartment");
-    expect(propertiesTypeRewrite("/properties/", q("type=Villa"))).toBe("/properties-by-type/villa");
-  });
-  it("leaves everything else alone", () => {
-    expect(propertiesTypeRewrite("/properties", q(""))).toBeUndefined();
-    expect(propertiesTypeRewrite("/properties", q("type=plot"))).toBeUndefined(); // no /plots page yet
-    expect(propertiesTypeRewrite("/properties", q("type=castle"))).toBeUndefined();
-    expect(propertiesTypeRewrite("/properties/the-prestige-city", q("type=apartment"))).toBeUndefined();
-    expect(propertiesTypeRewrite("/apartments", q("type=apartment"))).toBeUndefined();
-  });
-});
-
-describe("the twin always shows as /properties", () => {
-  it("maps the internal path for path-based UI, and leaves real paths alone", () => {
-    expect(publicPath("/properties-by-type/apartment")).toBe("/properties");
-    for (const p of ["/properties", "/apartments", "/properties/the-prestige-city", "/"]) expect(publicPath(p)).toBe(p);
   });
 });

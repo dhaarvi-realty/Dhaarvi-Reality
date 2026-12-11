@@ -2,11 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { GATED_HOSTS, GATE_HEADER, LAUNCH_PATH, PREVIEW_COOKIE, PREVIEW_PARAM, launchTime, previewToken } from "@/lib/launch";
 import { properties } from "@/content/properties";
 import { robotsHeaderFor } from "@/lib/seo";
-import { propertiesTypeRewrite } from "@/lib/filters";
-import { TYPE_TWIN_PREFIX } from "@/lib/site";
 
 const PROPERTY_SLUGS = new Set(properties.map((p) => p.slug));
 const PROPERTY_PATH = /^\/properties\/([^/]+)\/?$/;
+
 /**
  * Unknown /properties/<slug> → real 404. With Cache Components the page's
  * notFound() runs after the shell has streamed with a 200, so the check has
@@ -23,15 +22,8 @@ function safeDecode(s: string) {
 
 function pageResponse(request: NextRequest, init?: Parameters<typeof NextResponse.next>[0]) {
   const m = PROPERTY_PATH.exec(request.nextUrl.pathname);
-  // Unknown property slug, or a direct visit to the internal /properties?type= twin.
-  if ((m && !PROPERTY_SLUGS.has(safeDecode(m[1]))) || request.nextUrl.pathname.startsWith(TYPE_TWIN_PREFIX)) {
+  if (m && !PROPERTY_SLUGS.has(safeDecode(m[1]))) {
     return NextResponse.rewrite(new URL("/__not-found", request.url), { status: 404 });
-  }
-  const twin = propertiesTypeRewrite(request.nextUrl.pathname, request.nextUrl.searchParams);
-  if (twin) {
-    const url = request.nextUrl.clone();
-    url.pathname = twin;
-    return NextResponse.rewrite(url, init);
   }
   return NextResponse.next(init);
 }
