@@ -129,7 +129,7 @@ function DealToggle({ value, onChange }: { value: string; onChange: (v: string) 
               role="radio"
               aria-checked={on}
               onClick={() => onChange(c.value)}
-              className={`min-h-8 rounded-sm px-2.5 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-500 ease-std focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+              className={`min-h-11 rounded-sm px-3 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors duration-500 ease-std focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
                 on ? "bg-olive text-linen" : "text-espresso hover:bg-sand"
               }`}
             >

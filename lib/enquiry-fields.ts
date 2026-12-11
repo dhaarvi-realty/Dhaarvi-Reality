@@ -13,6 +13,23 @@ export const PHONE_ERROR = "Enter a mobile number, with country code if outside 
 export const PHONE_HINT = "98765 43210 or +971 50 123 4567";
 
 export type EnquiryField = "name" | "phone" | "email" | "message";
+
+/** How the visitor would like our team to reach them. WhatsApp is the default. */
+export const CONTACT_OPTIONS = [
+  { value: "whatsapp", label: "WhatsApp" },
+  { value: "call", label: "Call" },
+] as const;
+export type ContactBy = (typeof CONTACT_OPTIONS)[number]["value"];
+export const DEFAULT_CONTACT: ContactBy = "whatsapp";
+
+/**
+ * The success message: "Thanks, Priya. Our team will reach you on WhatsApp
+ * shortly." / "… will call you shortly." No time promise beyond "shortly".
+ */
+export function successLines(firstName: string, contactBy: ContactBy): [string, string] {
+  const thanks = firstName ? `Thanks, ${firstName}.` : "Thanks.";
+  return [thanks, contactBy === "call" ? "Our team will call you shortly." : "Our team will reach you on WhatsApp shortly."];
+}
 export type FieldErrors = Partial<Record<EnquiryField, string>>;
 
 /** Order used to move focus to the first invalid field. */
@@ -25,4 +42,4 @@ export type EnquiryState =
   | { status: "unverified" }
   /** Email could not be sent (or the server is not configured). */
   | { status: "error" }
-  | { status: "sent"; firstName: string };
+  | { status: "sent"; firstName: string; contactBy: ContactBy };

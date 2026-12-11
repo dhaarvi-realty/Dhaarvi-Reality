@@ -44,7 +44,12 @@ export function buildEnquiryEmail(e: Enquiry) {
   );
   const interest = PROPERTY_TYPES.find((t) => t.value === e.interest)?.enquiryLabel ?? "Not sure yet";
   const area = areaBySlug(e.area)?.name ?? "Open to suggestions";
-  rows.push({ label: "Interested in", text: interest, html: esc(interest) }, { label: "Preferred area", text: area, html: esc(area) });
+  const contact = e.contactBy === "call" ? "Call" : "WhatsApp";
+  rows.push(
+    { label: "Preferred contact", text: contact, html: esc(contact) },
+    { label: "Interested in", text: interest, html: esc(interest) },
+    { label: "Preferred area", text: area, html: esc(area) },
+  );
 
   const subject = `New enquiry: ${e.name}${property ? ` · ${property.name}` : ""}`;
   const text = [

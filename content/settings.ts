@@ -12,6 +12,8 @@ export type Settings = {
   email?: string;
   /** Office address. Shows the office block and map on /contact once set. */
   address?: string;
+  /** Office hours, e.g. "Mon–Sat, 10am–7pm". Shown on /contact once set. */
+  hours?: string;
   /** Telangana RERA real-estate agent registration number. Shown in the footer once set. */
   agentRera?: string;
   socials: { network: SocialNetwork; url: string }[];

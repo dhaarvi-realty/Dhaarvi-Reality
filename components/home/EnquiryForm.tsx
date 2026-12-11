@@ -4,13 +4,24 @@ import { Suspense, useCallback, useId, useRef, useState, useTransition, type For
 import { sendEnquiry } from "@/app/actions/enquiry";
 import { areas } from "@/content/areas";
 import { track } from "@/lib/analytics";
-import { FIELD_ORDER, HONEYPOT_FIELD, PHONE_HINT, type EnquiryField, type EnquiryState, type FieldErrors } from "@/lib/enquiry-fields";
+import {
+  CONTACT_OPTIONS,
+  DEFAULT_CONTACT,
+  FIELD_ORDER,
+  HONEYPOT_FIELD,
+  PHONE_HINT,
+  successLines,
+  type ContactBy,
+  type EnquiryField,
+  type EnquiryState,
+  type FieldErrors,
+} from "@/lib/enquiry-fields";
 
 import type * as EnquiryRules from "@/lib/enquiry";
 
 /** The zod validator loads on first focus or submit, keeping zod out of the page's initial JS. */
 const loadValidator = () => import("@/lib/enquiry").then((m) => m.parseEnquiry);
-import { interestOptions } from "@/lib/category";
+import { PROPERTY_TYPES } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Select } from "@/components/ui/Select";
 import { buttonClass } from "@/components/ui/Button";
@@ -35,6 +46,59 @@ function ErrorText({ id, children }: { id: string; children?: string }) {
 }
 
 const label = "block text-[11px] font-medium tracking-tagline text-tagline-light uppercase";
+
+/** "Interested in" chips: the four types, then "Not sure" (empty value). */
+const INTEREST_CHIPS = [...PROPERTY_TYPES.map((t) => ({ value: t.value, label: t.label })), { value: "", label: "Not sure" }];
+
+/**
+ * A single-choice row of tap chips: real radio inputs (arrow keys, form
+ * value, screen readers), drawn as 44px chips.
+ */
+function Chips({
+  legend,
+  name,
+  options,
+  value,
+  onChange,
+}: {
+  legend: string;
+  name: string;
+  options: readonly { value: string; label: string }[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <fieldset>
+      <legend className={label}>{legend}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o.value || "none"} className="relative">
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="peer sr-only" />
+            <span className="inline-flex min-h-11 cursor-pointer items-center rounded-sm px-4 text-sm text-espresso ring-1 ring-espresso/20 transition-colors duration-500 ease-std select-none hover:ring-espresso/45 peer-checked:bg-olive peer-checked:text-linen peer-checked:ring-olive peer-focus-visible:ring-2 peer-focus-visible:ring-clay peer-focus-visible:ring-offset-2">
+              {o.label}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** "+ Add email" / "+ Add a note": reveals an optional field. */
+function AddField({ onClick, controls, children }: { onClick: () => void; controls: string; children: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={false}
+      aria-controls={controls}
+      className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-clay transition-colors duration-500 ease-std hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+    >
+      <span aria-hidden className="text-base leading-none">+</span>
+      {children}
+    </button>
+  );
+}
 const input = (invalid: boolean) =>
   `mt-1.5 w-full border-b bg-transparent py-3 text-base text-espresso placeholder:text-taupe/70 transition-colors duration-500 focus:border-clay focus:outline-none ${
     invalid ? "border-clay" : "border-espresso/20 hover:border-espresso/40"
@@ -73,6 +137,9 @@ export function EnquiryForm({
   const [about, setAbout] = useState<EnquiryProperty>();
   const [interest, setInterest] = useState("");
   const [area, setArea] = useState("");
+  const [contactBy, setContactBy] = useState<ContactBy>(DEFAULT_CONTACT);
+  const [addEmail, setAddEmail] = useState(false);
+  const [addNote, setAddNote] = useState(false);
   const picked = useRef({ interest: false, area: false });
 
   // Stable, so PropertyFromUrl's effect only re-runs when the slug changes.
@@ -163,6 +230,7 @@ export function EnquiryForm({
   }
 
   if (result.status === "sent") {
+    const [thanks, next] = successLines(result.firstName, result.contactBy);
     return (
       <div
         role="status"
@@ -170,17 +238,15 @@ export function EnquiryForm({
         ref={(el) => el?.focus()}
         data-track-area="enquiry-success"
         data-property={about?.name}
-        className="flex h-full flex-col justify-center py-10 focus:outline-none"
+        className="flex h-full flex-col justify-center py-6 focus:outline-none md:py-10"
       >
         <p className="text-[11px] font-medium tracking-tagline text-tagline-light uppercase">Enquiry received</p>
-        <p className="mt-5 font-display text-4xl leading-tight text-olive md:text-5xl">
-          Thank you{result.firstName ? `, ${result.firstName}` : ""}.<br />
-          <em className="text-clay italic">We&apos;ll be in touch.</em>
+        <p className="mt-5 font-display text-[clamp(2rem,4vw,2.75rem)] leading-[1.1] text-olive">
+          {thanks}
+          <br />
+          <em className="text-clay italic">{next}</em>
         </p>
-        <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-taupe">
-          Prefer to talk now? Message us on WhatsApp and we&apos;ll pick up from there.
-        </p>
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "mt-8 self-start")}>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "mt-8 self-start", "sm")}>
           <WhatsAppMark />
           Chat on WhatsApp
         </a>
@@ -195,6 +261,14 @@ export function EnquiryForm({
         ? "We couldn't send your enquiry just now. Please try again, or message us on WhatsApp."
         : null;
 
+  // Optional fields open by themselves when they hold an error.
+  const showEmail = addEmail || !!errors.email;
+  const showNote = addNote || !!errors.message;
+  const reveal = (set: (v: boolean) => void, field: string) => {
+    set(true);
+    requestAnimationFrame(() => form.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus());
+  };
+
   return (
     <form
       ref={form}
@@ -206,7 +280,7 @@ export function EnquiryForm({
       aria-busy={busy}
       data-track-area="enquiry-form"
       data-property={about?.name}
-      className="relative grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2"
+      className="relative grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 md:gap-y-8"
     >
       {fromUrl && (
         <Suspense fallback={null}>
@@ -225,14 +299,14 @@ export function EnquiryForm({
       {about && (
         <div className="md:col-span-2">
           <input type="hidden" name="property" value={about.slug} />
-          <p className="inline-flex max-w-full items-center gap-3 rounded-sm bg-sage-tint py-2 pr-2 pl-4 text-sm text-olive">
+          <p className="inline-flex max-w-full items-center gap-2 rounded-sm bg-sage-tint pl-4 text-sm text-olive">
             <span className="shrink-0 text-[10px] font-medium tracking-[0.2em] uppercase">Enquiring about</span>
             <span className="min-w-0 truncate font-medium">{about.name}</span>
             <button
               type="button"
               onClick={clearProperty}
               aria-label={`Remove ${about.name} from this enquiry`}
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-sm transition-colors duration-500 hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+              className="grid size-11 shrink-0 place-items-center rounded-sm transition-colors duration-500 hover:bg-olive hover:text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
             >
               <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="m3 3 6 6M9 3 3 9" />
@@ -280,35 +354,18 @@ export function EnquiryForm({
       </div>
 
       <div className="md:col-span-2">
-        <label htmlFor={`${id}-email`} className={label}>
-          Email <span className="tracking-normal normal-case text-taupe">(optional)</span>
-        </label>
-        <input
-          id={`${id}-email`}
-          name="email"
-          type="email"
-          autoComplete="email"
-          maxLength={200}
-          aria-invalid={!!errors.email || undefined}
-          aria-describedby={errors.email ? err("email") : undefined}
-          className={input(!!errors.email)}
+        <Chips
+          legend="Interested in"
+          name="interest"
+          options={INTEREST_CHIPS}
+          value={interest}
+          onChange={(v) => {
+            picked.current.interest = true;
+            setInterest(v);
+          }}
         />
-        <ErrorText id={err("email")}>{errors.email}</ErrorText>
       </div>
 
-      <Select
-        name="interest"
-        label="Interested in"
-        variant="field"
-        anyLabel="Not sure yet"
-        value={interest}
-        onChange={(v) => {
-          picked.current.interest = true;
-          setInterest(v);
-        }}
-        // Only types with listings ("Plots", "Commercial space" appear with the first listing).
-        options={interestOptions()}
-      />
       <Select
         name="area"
         label="Preferred area"
@@ -322,21 +379,59 @@ export function EnquiryForm({
         options={areas.map((a) => ({ value: a.slug, label: a.name }))}
       />
 
-      <div className="md:col-span-2">
-        <label htmlFor={`${id}-message`} className={label}>
-          Message
-        </label>
-        <textarea
-          id={`${id}-message`}
-          name="message"
-          rows={3}
-          maxLength={2000}
-          aria-invalid={!!errors.message || undefined}
-          aria-describedby={errors.message ? err("message") : undefined}
-          className={`${input(!!errors.message)} resize-none`}
-        />
-        <ErrorText id={err("message")}>{errors.message}</ErrorText>
-      </div>
+      <Chips legend="Preferred contact" name="contactBy" options={CONTACT_OPTIONS} value={contactBy} onChange={(v) => setContactBy(v as ContactBy)} />
+
+      {showEmail && (
+        <div id={`${id}-email-row`} className="md:col-span-2">
+          <label htmlFor={`${id}-email`} className={label}>
+            Email <span className="tracking-normal normal-case text-taupe">(optional)</span>
+          </label>
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            autoComplete="email"
+            maxLength={200}
+            aria-invalid={!!errors.email || undefined}
+            aria-describedby={errors.email ? err("email") : undefined}
+            className={input(!!errors.email)}
+          />
+          <ErrorText id={err("email")}>{errors.email}</ErrorText>
+        </div>
+      )}
+
+      {showNote && (
+        <div id={`${id}-note-row`} className="md:col-span-2">
+          <label htmlFor={`${id}-message`} className={label}>
+            Note <span className="tracking-normal normal-case text-taupe">(optional)</span>
+          </label>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            rows={3}
+            maxLength={2000}
+            aria-invalid={!!errors.message || undefined}
+            aria-describedby={errors.message ? err("message") : undefined}
+            className={`${input(!!errors.message)} resize-none`}
+          />
+          <ErrorText id={err("message")}>{errors.message}</ErrorText>
+        </div>
+      )}
+
+      {(!showEmail || !showNote) && (
+        <div className="-my-2 flex flex-wrap gap-x-6 md:col-span-2 md:-my-3">
+          {!showEmail && (
+            <AddField controls={`${id}-email-row`} onClick={() => reveal(setAddEmail, "email")}>
+              Add email
+            </AddField>
+          )}
+          {!showNote && (
+            <AddField controls={`${id}-note-row`} onClick={() => reveal(setAddNote, "message")}>
+              Add a note
+            </AddField>
+          )}
+        </div>
+      )}
 
       {failure && (
         <div role="alert" className="rounded-sm border-l-2 border-clay bg-linen px-5 py-4 md:col-span-2">
@@ -345,7 +440,7 @@ export function EnquiryForm({
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-clay underline underline-offset-4 transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+            className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-clay underline underline-offset-4 transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
           >
             <WhatsAppMark />
             Message us on WhatsApp
@@ -353,40 +448,39 @@ export function EnquiryForm({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-6 md:col-span-2">
-        <p className="max-w-[40ch] text-xs leading-relaxed text-taupe">
-          We use your details only to reply to this enquiry.
-        </p>
-        <button type="submit" aria-disabled={busy || undefined} className={buttonClass("primary", busy ? "cursor-wait opacity-80" : "")}>
-          {busy ? "Sending…" : "Send enquiry"}
-        </button>
+      <div className="md:col-span-2">
+        {/* Above Send; takes no space unless Cloudflare needs the visitor to click. */}
+        <Turnstile
+          ref={turnstile}
+          className="mb-5"
+          onToken={(t) => {
+            token.current = t;
+            if (tokenTimer.current) {
+              stopWaiting();
+              if (form.current) submit(form.current);
+            }
+          }}
+          onExpire={() => {
+            token.current = null;
+          }}
+          onError={() => {
+            token.current = null;
+            if (tokenTimer.current) {
+              stopWaiting();
+              setResult({ status: "unverified" });
+            }
+          }}
+        />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <p className="max-w-[40ch] text-xs leading-relaxed text-taupe">We use your details only to reply to this enquiry.</p>
+          <button type="submit" aria-disabled={busy || undefined} className={buttonClass("primary", `w-full sm:w-auto ${busy ? "cursor-wait opacity-80" : ""}`)}>
+            {busy ? "Sending…" : "Send enquiry"}
+          </button>
+        </div>
       </div>
       <p role="status" className="sr-only">
         {busy ? "Sending your enquiry…" : ""}
       </p>
-
-      {/* Last row: zero height unless Cloudflare needs the visitor to click. */}
-      <Turnstile
-        ref={turnstile}
-        className="md:col-span-2"
-        onToken={(t) => {
-          token.current = t;
-          if (tokenTimer.current) {
-            stopWaiting();
-            if (form.current) submit(form.current);
-          }
-        }}
-        onExpire={() => {
-          token.current = null;
-        }}
-        onError={() => {
-          token.current = null;
-          if (tokenTimer.current) {
-            stopWaiting();
-            setResult({ status: "unverified" });
-          }
-        }}
-      />
     </form>
   );
 }

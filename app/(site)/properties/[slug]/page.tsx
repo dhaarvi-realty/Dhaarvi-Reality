@@ -249,7 +249,7 @@ async function PropertyDetail({ params }: Props) {
                       href={mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                      className={buttonClass("text")}
                     >
                       Search on Google Maps
                     </a>
@@ -273,7 +273,7 @@ async function PropertyDetail({ params }: Props) {
                 )}
                 <div className="mt-6 flex flex-wrap gap-4">
                   {p.brochure ? (
-                    <a href={p.brochure} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-clay py-1 text-xs font-semibold tracking-[0.18em] text-clay uppercase hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay">
+                    <a href={p.brochure} target="_blank" rel="noopener noreferrer" className={buttonClass("text")}>
                       Download brochure
                     </a>
                   ) : (

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact redesign review · Dhaarvi Realty</title><meta name="robots" content="noindex">
+<style>body{font:15px/1.6 system-ui,sans-serif;color:#2b2420;background:#f8f5f0;margin:0;padding:32px;max-width:1300px}h1,h2{font-family:Georgia,serif;font-weight:400;color:#3f4a40}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}img{width:100%;border:1px solid #ddd}figure{margin:0}figcaption{font-size:13px;color:#6b5e50}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3dccf;padding:6px 10px;text-align:left;vertical-align:top;font-size:14px}th{background:#efe6d8}pre{background:#fff;padding:12px;overflow:auto;border:1px solid #e3dccf}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style></head><body>
+<h1>Contact page redesign + button system</h1>
+<p>Branch <code>feat/contact-redesign</code> (draft PR into dev, not for the 12 Dec launch). Production build with Cloudflare's always-pass test Turnstile keys and an invalid Resend key; success screenshots use the honeypot path, so no email was sent.</p>
+<h2>What changed</h2><ul>
+<li><b>Hero:</b> "Talk to / <i>our team.</i>", "WhatsApp or call our team." (no area claim); one row: WhatsApp button (official glyph on an olive circle), the phone number as a plain tel: link, Email button only once <code>settings.email</code> is set. The big WhatsApp card and the stray label are gone. On desktop the intro and actions sit beside the headline.</li>
+<li><b>Body:</b> form card (7 columns) beside a sticky sand "What happens next" panel: 1 Our team contacts you · 2 Shortlist and site visits · 3 Guidance through to booking; "Areas we cover" from content/areas.ts; office hours only once <code>settings.hours</code> is set (it isn't). Tablet: panel below with steps in three columns; phone: condensed.</li>
+<li><b>Form (also on Home):</b> Name + Phone side by side; "Interested in" chips (Apartment, Villa, Plot, Commercial, Not sure; ?interest= and ?property= still pre-select); Preferred area (one optional dropdown); Preferred contact WhatsApp / Call (in the enquiry email); "+ Add email" / "+ Add a note" (open by themselves on an error); Turnstile above Send and zero height unless Cloudflare asks for a click; full-width Send on phones. Validation, honeypot, Turnstile wait, server action and GA4 <code>generate_lead</code> unchanged.</li>
+<li><b>Success:</b> "Thanks, Priya. / <i>Our team will reach you on WhatsApp shortly.</i>" or "… will call you shortly." with a Chat on WhatsApp button. No time promise.</li>
+<li><b>Footer CTA band</b> hidden on /contact only (still on every other page).</li></ul>
+<h2>Before / after (first screen)</h2>
+<table><tr><th></th><th>Before (dev)</th><th>After</th></tr>
+<tr><td>Hero height 390 / 1440</td><td>706 / 618 px</td><td>445 / 385 px</td></tr>
+<tr><td>Form starts 390 / 1440</td><td>670 / 586 px</td><td>497 / 481 px</td></tr>
+<tr><td>Send button top 390 / 1440</td><td>1389 / 1054 px</td><td>1116 / 845 px (in the first 900px screen on desktop)</td></tr>
+<tr><td>Page height 390 / 1440</td><td>2939 / 2101 px</td><td>2534 / 1428 px</td></tr></table>
+<div class="two" style="margin-top:16px"><figure><a href="contact-qa/before-1440-first-screen.png"><img src="contact-qa/before-1440-first-screen.png" alt="Before · 1440" loading="lazy"></a><figcaption>Before · 1440</figcaption></figure><figure><a href="contact-qa/after-1440-first-screen.png"><img src="contact-qa/after-1440-first-screen.png" alt="After · 1440" loading="lazy"></a><figcaption>After · 1440</figcaption></figure></div>
+<div class="g" style="margin-top:16px"><figure><a href="contact-qa/before-390-first-screen.png"><img src="contact-qa/before-390-first-screen.png" alt="Before · 390" loading="lazy"></a><figcaption>Before · 390</figcaption></figure><figure><a href="contact-qa/after-390-first-screen.png"><img src="contact-qa/after-390-first-screen.png" alt="After · 390" loading="lazy"></a><figcaption>After · 390</figcaption></figure></div>
+<h2>Screenshots: empty, filled, error, success</h2><h3>390px</h3><div class='g'><figure><a href="contact-qa/contact-390-empty.png"><img src="contact-qa/contact-390-empty.png" alt="390 · empty" loading="lazy"></a><figcaption>390 · empty</figcaption></figure><figure><a href="contact-qa/contact-390-filled.png"><img src="contact-qa/contact-390-filled.png" alt="390 · filled" loading="lazy"></a><figcaption>390 · filled</figcaption></figure><figure><a href="contact-qa/contact-390-error.png"><img src="contact-qa/contact-390-error.png" alt="390 · error" loading="lazy"></a><figcaption>390 · error</figcaption></figure><figure><a href="contact-qa/contact-390-success.png"><img src="contact-qa/contact-390-success.png" alt="390 · success" loading="lazy"></a><figcaption>390 · success</figcaption></figure></div><h3>768px</h3><div class='g'><figure><a href="contact-qa/contact-768-empty.png"><img src="contact-qa/contact-768-empty.png" alt="768 · empty" loading="lazy"></a><figcaption>768 · empty</figcaption></figure><figure><a href="contact-qa/contact-768-filled.png"><img src="contact-qa/contact-768-filled.png" alt="768 · filled" loading="lazy"></a><figcaption>768 · filled</figcaption></figure><figure><a href="contact-qa/contact-768-error.png"><img src="contact-qa/contact-768-error.png" alt="768 · error" loading="lazy"></a><figcaption>768 · error</figcaption></figure><figure><a href="contact-qa/contact-768-success.png"><img src="contact-qa/contact-768-success.png" alt="768 · success" loading="lazy"></a><figcaption>768 · success</figcaption></figure></div><h3>1440px</h3><div class='g'><figure><a href="contact-qa/contact-1440-empty.png"><img src="contact-qa/contact-1440-empty.png" alt="1440 · empty" loading="lazy"></a><figcaption>1440 · empty</figcaption></figure><figure><a href="contact-qa/contact-1440-filled.png"><img src="contact-qa/contact-1440-filled.png" alt="1440 · filled" loading="lazy"></a><figcaption>1440 · filled</figcaption></figure><figure><a href="contact-qa/contact-1440-error.png"><img src="contact-qa/contact-1440-error.png" alt="1440 · error" loading="lazy"></a><figcaption>1440 · error</figcaption></figure><figure><a href="contact-qa/contact-1440-success.png"><img src="contact-qa/contact-1440-success.png" alt="1440 · success" loading="lazy"></a><figcaption>1440 · success</figcaption></figure></div>
+<h3>Home (same form)</h3><div class="two"><figure><a href="contact-qa/home-390-form.png"><img src="contact-qa/home-390-form.png" alt="Home · 390" loading="lazy"></a><figcaption>Home · 390</figcaption></figure><figure><a href="contact-qa/home-1440-form.png"><img src="contact-qa/home-1440-form.png" alt="Home · 1440" loading="lazy"></a><figcaption>Home · 1440</figcaption></figure></div>
+<h2>Checks</h2><ul>
+<li>Timed phone test (390px, touch): load → name → phone → Apartment chip → Send → success in about 3.1 s of scripted typing, 4 taps; Send is full width.</li>
+<li>Empty submit: 2 errors (name, phone), focus moves to Name. ?interest=villa pre-selects the Villa chip.</li>
+<li>Every button and toggle on /contact at least 44px tall (desktop nav links excepted); no horizontal overflow at 390/768/1440.</li>
+<li>CLS 0 on /contact at 390 and 1440 (layout-shift observer), Turnstile slot 0px while invisible.</li>
+<li>AA contrast for the new pairs: espresso/white 14.2, linen/olive 8.7 (chip on), clay/white 5.8, taupe/sand 5.4, tagline/sand 5.0, espresso/sand 11.5, olive/champagne 6.3, champagne/olive 6.3; step numbers clay/sand 4.7 (large display).</li></ul>
+<h3>Lighthouse mobile (median of 3, dev vs branch, production builds)</h3><pre>dev /contact     runs 3: perf 100 (98/100/100)  a11y 100  bp 100  seo 69  LCP 1062ms  TBT 36ms  CLS 0.000
+branch /contact  runs 3: perf 100 (97/100/100)  a11y 100  bp 100  seo 69  LCP 1516ms  TBT 31ms  CLS 0.000
+dev /            runs 3: perf 97 (94/97/97)  a11y 97  bp 100  seo 69  LCP 2560ms  TBT 30ms  CLS 0.000
+branch /         runs 2: perf 97 (97/97)  a11y 97  bp 100  seo 69  LCP 2524ms  TBT 31ms  CLS 0.000
+
+SEO 69 on both: localhost gets the X-Robots-Tag noindex every non-production host gets. Branch / has 2 runs: the third was stopped when the machine ran low on memory.</pre>
+<h2>Button audit</h2><table><tr><th>Kind</th><th>Where</th><th>Before</th><th>After</th></tr><tr><td>Shared</td><td>Button.tsx: all buttons</td><td>px-6 py-4, tracking 0.18em, one size (~48px)</td><td>md: min-h 48px, px-6 py-3; sm: min-h 44px, px-4; tracking 0.12em; 2px corners kept</td></tr>
+<tr><td>Shared</td><td>Button.tsx: text variant</td><td>border-b underline, ~26px tall</td><td>text underline (offset 6px), min-h 44px</td></tr>
+<tr><td>Shared</td><td>Button.tsx: textOnDark (new)</td><td>-</td><td>champagne underlined text link for olive, min-h 44px</td></tr>
+<tr><td>Inherited</td><td>Home hero: Explore properties / Talk to us</td><td>md (old)</td><td>md</td></tr>
+<tr><td>Inherited</td><td>Featured: View details, See all, Enquire</td><td>md / text</td><td>md / text (44px)</td></tr>
+<tr><td>Inherited</td><td>Our story: About links</td><td>text</td><td>text (44px)</td></tr>
+<tr><td>Inherited</td><td>Footer CTA: Enquire, WhatsApp</td><td>md</td><td>md; whole band hidden on /contact</td></tr>
+<tr><td>Inherited</td><td>Mobile menu: Enquire, Search</td><td>md</td><td>md</td></tr>
+<tr><td>Inherited</td><td>404: Home, Browse</td><td>md</td><td>md</td></tr>
+<tr><td>Inherited (PR #18)</td><td>CategoryHero: See all &lt;n&gt; …</td><td>md</td><td>md</td></tr>
+<tr><td>Inherited (PR #18)</td><td>CategoryHero illustrated: Enquire, WhatsApp</td><td>md</td><td>md</td></tr>
+<tr><td>Inherited</td><td>CategoryPage / properties / about: Enquire, Browse, Contact</td><td>md</td><td>md</td></tr>
+<tr><td>Inherited</td><td>Property page: Enquire, WhatsApp, back links; InfoCard; launching page</td><td>md / text</td><td>md / text</td></tr>
+<tr><td>Converted (PR #18)</td><td>CategoryHero quiet Enquire</td><td>hand-made border-b link, ~22px</td><td>textOnDark, 44px</td></tr>
+<tr><td>Converted (PR #18)</td><td>Spotlight: View project →</td><td>0.18em, ~16px tall</td><td>0.12em, min-h 44px</td></tr>
+<tr><td>Converted (PR #18)</td><td>Spotlight: pause button</td><td>32px</td><td>44px</td></tr>
+<tr><td>Converted (PR #18)</td><td>Spotlight: progress lines</td><td>32px hit area</td><td>44px hit area (line unchanged)</td></tr>
+<tr><td>Converted</td><td>Home hero: pause button, progress lines</td><td>32px</td><td>44px</td></tr>
+<tr><td>Converted</td><td>Header: Enquire</td><td>px-5 py-3 override</td><td>sm (44px)</td></tr>
+<tr><td>Converted</td><td>Header: skip link</td><td>0.18em</td><td>0.12em</td></tr>
+<tr><td>Converted</td><td>Home search bar: Search</td><td>0.18em</td><td>0.12em (size kept: it is part of the bar)</td></tr>
+<tr><td>Converted</td><td>Testimonials: pause</td><td>~36px</td><td>min-h 44px, 0.12em</td></tr>
+<tr><td>Converted</td><td>Properties: Clear all</td><td>hand-made border-b, ~26px</td><td>text variant, 44px</td></tr>
+<tr><td>Converted</td><td>Property page: Search on Google Maps, Download brochure</td><td>hand-made border-b, ~26px</td><td>text variant, 44px</td></tr>
+<tr><td>Converted</td><td>Gallery: View all photos</td><td>0.18em</td><td>0.12em (already 44px)</td></tr>
+<tr><td>Converted</td><td>Filters: Buy / Rent toggle</td><td>32px, 0.16em</td><td>44px, 0.12em</td></tr>
+<tr><td>Converted</td><td>Mobile enquiry bar</td><td>px-4</td><td>px-4! (wins over the size padding)</td></tr>
+<tr><td>Converted</td><td>Enquiry form: remove property ×</td><td>28px</td><td>44px (chip stays 44px tall)</td></tr>
+<tr><td>Converted</td><td>Enquiry success: WhatsApp</td><td>md</td><td>sm</td></tr>
+<tr><td>Converted</td><td>Tokens page specimens</td><td>hand-made spans</td><td>buttonClass md / sm / text / onDark sm</td></tr>
+<tr><td>Left alone</td><td>Desktop nav links</td><td>31px</td><td>unchanged: desktop only, mouse pointer, text nav</td></tr>
+<tr><td>Left alone</td><td>TypeCards label, PropertyCard 'View' span</td><td>-</td><td>inside a whole-card link (the card is the target)</td></tr>
+<tr><td>Left alone</td><td>WhatsApp tooltip, photo / area labels</td><td>-</td><td>not buttons</td></tr></table>
+<h2>Turnstile mode</h2><p>The widget mode is set in the Cloudflare dashboard (Turnstile → the site → Widget Mode): <b>Managed</b> (recommended: most visitors never see it; a checkbox only when Cloudflare is unsure) or <b>Invisible</b>. No code change is needed; the form already renders it above Send and keeps that slot at zero height until a check is needed.</p>
+</body></html>

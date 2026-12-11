@@ -180,7 +180,7 @@ describe("cards, facts and wording", () => {
   });
 
   it("enquiry email shows the listing's category", () => {
-    const mail = buildEnquiryEmail({ name: "Test", phone: "+919876543210", email: "", interest: "", area: "", message: "", property: properties[0].slug });
+    const mail = buildEnquiryEmail({ name: "Test", phone: "+919876543210", email: "", interest: "", area: "", contactBy: "whatsapp", message: "", property: properties[0].slug });
     expect(mail.text).toContain("Category: Apartment (for sale)");
   });
 });

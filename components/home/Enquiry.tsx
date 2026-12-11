@@ -3,6 +3,7 @@ import { settings } from "@/content/settings";
 import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { NextSteps } from "@/components/contact/NextSteps";
 import { EnquiryForm } from "./EnquiryForm";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
@@ -33,18 +34,21 @@ function Contact({ href, icon, children, external }: { href?: string; icon: Reac
 
 /**
  * Section 12: olive block behind a split card (photo + contact | form).
- * `variant="contact"`: the form card only (the /contact hero has the heading
- * and the direct-contact cards), overlapping the hero's bottom edge, with the
- * form pre-filled from ?property=<slug>.
+ * `variant="contact"`: the form card (pre-filled from ?property=<slug> and
+ * ?interest=) beside the "What happens next" panel; the /contact hero has
+ * the heading and the WhatsApp / phone / email actions.
  */
 export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" | "contact"; /** Homepage section number (08 when Testimonials shows). */ number?: string }) {
   const home = variant === "home";
   if (!home)
     return (
-      <section id="enquiry" aria-label="Enquiry form" className="relative z-10 scroll-mt-24 bg-linen pb-24 md:pb-36">
-        <div className="container-site relative -mt-16 md:-mt-24">
-          <FadeUp instant className="mx-auto max-w-[880px] rounded-sm bg-white p-7 shadow-raised md:p-12 lg:p-16">
+      <section id="enquiry" aria-label="Enquiry form" className="scroll-mt-24 bg-linen pt-8 pb-20 md:pt-12 md:pb-28">
+        <div className="container-site grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <FadeUp instant className="rounded-sm bg-white p-5 ring-1 ring-espresso/8 sm:p-7 md:p-10 lg:col-span-7 lg:p-12">
             <EnquiryForm fromUrl placement="contact" />
+          </FadeUp>
+          <FadeUp instant delay={0.1} className="lg:sticky lg:top-32 lg:col-span-5">
+            <NextSteps />
           </FadeUp>
         </div>
       </section>
