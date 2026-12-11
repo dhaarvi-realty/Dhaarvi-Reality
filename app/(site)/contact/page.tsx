@@ -59,7 +59,7 @@ export default function ContactPage() {
       {/* Office block: hidden until the client confirms the address. */}
       {settings.address && (
       <section aria-label="Office" className="bg-sand py-24 md:py-32">
-        <div className="container-site grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-4">
             <FadeUp>
               <Eyebrow tone="sand">Visit us</Eyebrow>

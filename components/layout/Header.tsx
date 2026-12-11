@@ -78,7 +78,7 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,padding] duration-700 ease-luxe motion-reduce:duration-200 ${
           solid
-            ? "border-olive/10 bg-linen/90 py-3 backdrop-blur-xl"
+            ? "border-olive/10 bg-linen py-3 md:bg-linen/90 md:backdrop-blur-xl"
             : "border-transparent bg-transparent pt-9 pb-5" /* clears the hero's 28px frame */
         }`}
       >

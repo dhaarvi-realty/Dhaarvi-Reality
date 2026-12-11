@@ -3,47 +3,32 @@
 import { useEffect, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { DURATION, EASE_LUXE } from "./ease";
-
-const HIDDEN = "inset(12% 0% 0% 0%)";
-const SHOWN = "inset(0% 0% 0% 0%)";
+import { EARLY_VIEWPORT } from "./FadeUp";
 
 /**
- * Photo reveal: clip-path opens from the top while the image settles from
- * 1.08 to 1. Reduced motion: 0.2s opacity only.
+ * Photo settle: the image is fully visible from the first paint (no clip,
+ * no fade) and eases from 1.05 to 1 inside its frame, starting before it
+ * scrolls into view. Reduced motion: no movement.
  */
 export function Unmask({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion();
-  const clipPath = useMotionValue(HIDDEN);
-  const scale = useMotionValue(1.08);
-  const opacity = useMotionValue(1);
+  const scale = useMotionValue(1.05);
 
   useEffect(() => {
-    if (reduce) {
-      clipPath.set(SHOWN);
-      scale.set(1);
-      opacity.set(0);
-    }
-  }, [reduce, clipPath, scale, opacity]);
-
-  const transition = { duration: reduce ? DURATION.reduced : DURATION.unmask, ease: EASE_LUXE };
+    if (reduce) scale.set(1);
+  }, [reduce, scale]);
 
   return (
-    <motion.div
-      className={`overflow-hidden ${className ?? ""}`}
-      style={{ clipPath, opacity }}
-      whileInView={{ clipPath: SHOWN, opacity: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={transition}
-    >
+    <div className={`overflow-hidden ${className ?? ""}`}>
       <motion.div
         className="relative h-full w-full"
         style={{ scale }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={transition}
+        whileInView={reduce ? undefined : { scale: 1 }}
+        viewport={EARLY_VIEWPORT}
+        transition={{ duration: DURATION.unmask, ease: EASE_LUXE }}
       >
         {children}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

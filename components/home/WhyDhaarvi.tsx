@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 export function WhyDhaarvi({ numbered = true }: { numbered?: boolean }) {
   return (
     <section aria-label="Why Dhaarvi" className="overflow-hidden bg-olive py-24 text-linen md:py-36">
-      <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeading number={numbered ? "05" : undefined} tone="olive" eyebrow="Why Dhaarvi" title={["Why choose", "Dhaarvi."]} />
           {whyDhaarvi.quote && (

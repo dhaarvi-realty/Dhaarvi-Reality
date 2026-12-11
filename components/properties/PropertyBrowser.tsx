@@ -216,11 +216,16 @@ export function PropertyBrowser({ properties, category }: { properties: Property
   );
 }
 
-/** Filter re-layout (dhaarvi-motion recipe). Reduced motion: 0.2s fade, no re-flow or scale. */
+/**
+ * Filter re-layout (dhaarvi-motion recipe): cards that arrive are visible at
+ * once and settle from 0.97 (never opacity 0); leaving cards fade and shrink.
+ * Reduced motion: no re-flow or scale, leaving cards fade in 0.2s.
+ */
 function AnimatedGrid({ items }: { items: Property[] }) {
   const reduce = useReducedMotion();
   const transition = { duration: reduce ? DURATION.reduced : 0.5, ease: EASE_LUXE };
-  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 };
+  const leaving = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 };
+  const arriving = reduce ? false : { scale: 0.97 };
   return (
     <motion.ul layout={!reduce} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       <AnimatePresence mode="popLayout" initial={false}>
@@ -228,9 +233,9 @@ function AnimatedGrid({ items }: { items: Property[] }) {
           <motion.li
             key={p.slug}
             layout={!reduce}
-            initial={hidden}
+            initial={arriving}
             animate={{ opacity: 1, scale: 1 }}
-            exit={hidden}
+            exit={leaving}
             transition={transition}
           >
             <PropertyCard property={p} />

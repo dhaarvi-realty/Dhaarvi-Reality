@@ -162,7 +162,7 @@ export function Lightbox({
  */
 function LightboxPhoto({ image, source }: { image: ImageRef; source: [number, number] | undefined }) {
   const [w, h] = source ?? [0, 0];
-  if (!w || !h) return <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-contain" />;
+  if (!w || !h) return <Image src={image.src} alt={image.alt} fill sizes="100vw" className="bg-olive object-contain" />;
   const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
   const cssW = Math.floor(w / dpr);
   return (

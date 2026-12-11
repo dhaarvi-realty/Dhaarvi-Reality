@@ -1,19 +1,14 @@
 import { CATEGORY_PAGES, categoryNavLinks } from "@/lib/category";
-import type { Property } from "@/lib/types";
 
 export type NavLink = { label: string; href: string };
 
-/**
- * Main navigation (SPEC section 3). Each category page (Apartments, Villas,
- * Plots, Commercial) appears only when that category has listings (lib/category.ts).
- */
-export const mainNavFor = (list?: Property[]): NavLink[] => [
+/** Main navigation: Home, About, Apartments, Villas, Plots, Commercial, Contact. */
+export const mainNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  ...categoryNavLinks(list),
+  ...categoryNavLinks(),
   { label: "Contact", href: "/contact" },
 ];
-export const mainNav: NavLink[] = mainNavFor();
 
 export const enquireLink: NavLink = { label: "Enquire", href: "/contact" };
 

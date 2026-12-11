@@ -40,7 +40,7 @@ export function InfoCard({ property: p }: { property: Property }) {
         ))}
       </dl>
 
-      <div className="mt-7 grid gap-3">
+      <div className="mt-7 grid grid-cols-1 gap-3">
         <ButtonLink href={enquireHref(p)} arrow className="w-full">
           Enquire about this {listingNoun(p)}
         </ButtonLink>

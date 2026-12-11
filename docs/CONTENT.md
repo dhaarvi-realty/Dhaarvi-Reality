@@ -128,6 +128,10 @@ By default a logo appears in a muted taupe silhouette and comes to full colour o
 
 Every enquiry email now says how the visitor wants to be contacted ("Preferred contact: WhatsApp" or "Call").
 
+## Plots and Commercial guides: `content/category-guides.ts`
+
+/plots and /commercial are always live: until there are listings they show the illustrated hero, "Tell us what you need" (the enquiry form set to the category, plus WhatsApp), a short guide and the areas we cover. The guides ("What to check before buying a plot", "Understanding a commercial lease") are marked CLIENT REVIEW. Keep them general: add a threshold, rate, price or legal number only when it is verified from an official source, and cite the source in a comment beside it. When the first plot or commercial listing is added, the listings appear above "Tell us what you need" and the page description switches to the listing version (lib/seo.ts).
+
 ## Homepage and About copy: `content/home.ts`
 
 - `clientFacts`: the client's own figures (5+ years of experience, 80+ successful client deals). They feed the stats row, the hero stat line, the About intro and the story. Never add "best" or "No.1" claims.

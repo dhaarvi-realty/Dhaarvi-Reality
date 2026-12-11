@@ -148,7 +148,7 @@ async function PropertyDetail({ params }: Props) {
             )}
           </div>
 
-          <header className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <header className="mt-10 grid grid-cols-1 gap-8 md:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="min-w-0 lg:col-span-8">
               <FadeUp instant>
                 <Eyebrow>{[developer?.name, p.type, isRent(p) && "For rent"].filter(Boolean).join(" · ")}</Eyebrow>
@@ -173,7 +173,7 @@ async function PropertyDetail({ params }: Props) {
           </header>
           <KeyFacts property={p} />
 
-          <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-10">
+          <div className="mt-14 grid grid-cols-1 gap-14 md:mt-20 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1">
               <div className="lg:sticky lg:top-28">
                 <InfoCard property={p} />
@@ -308,7 +308,7 @@ async function PropertyDetail({ params }: Props) {
                 </ButtonLink>
               </FadeUp>
             </div>
-            <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <ul className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {similar.map((s, i) => (
                 <FadeUp key={s.slug} as="li" delay={i * 0.08}>
                   <PropertyCard property={s} />

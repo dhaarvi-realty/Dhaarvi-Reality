@@ -159,7 +159,7 @@ export function Hero({ slides, intro, stat }: { slides: HeroSlide[]; intro: stri
                     loading={i === 0 ? undefined : "eager"}
                     onLoad={(e) => onImageLoad(i, e.currentTarget)}
                     style={{ "--fp": s.focus.portrait, "--fl": s.focus.landscape } as CSSProperties}
-                    className="object-cover [object-position:var(--fp)] landscape:[object-position:var(--fl)]"
+                    className="bg-olive object-cover [object-position:var(--fp)] landscape:[object-position:var(--fl)]"
                   />
                 </div>
               </div>

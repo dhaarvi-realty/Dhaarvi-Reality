@@ -121,9 +121,8 @@ describe("sitemap.xml and robots.txt", () => {
   it("lists every page and every project on https://dhaarvirealty.in, once each", () => {
     for (const p of Object.values(PAGES)) expect(urls).toContain(canonicalUrl(p.path));
     for (const p of properties) expect(urls).toContain(`${SITE_URL}/properties/${p.slug}`);
-    for (const path of ["/apartments", "/villas"]) expect(urls).toContain(canonicalUrl(path));
-    expect(urls.some((u) => u.endsWith("/plots") || u.endsWith("/commercial"))).toBe(false);
-    expect(entries).toHaveLength(Object.keys(PAGES).length + 2 + properties.length);
+    for (const path of ["/apartments", "/villas", "/plots", "/commercial"]) expect(urls).toContain(canonicalUrl(path));
+    expect(entries).toHaveLength(Object.keys(PAGES).length + 4 + properties.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const u of urls) expect(new URL(u).host).toBe("dhaarvirealty.in");
     expect(urls.some((u) => u.includes("/tokens"))).toBe(false);
@@ -156,10 +155,11 @@ describe("titles and descriptions", () => {
   ];
 
   it("category descriptions promise only up to booking", () => {
-    for (const v of Object.values(CATEGORY_SEO)) {
-      expect(v.description).toContain("from shortlist to booking");
-      expect(v.description).not.toMatch(/keys|handover|possession of your|registration/i);
-    }
+    for (const v of Object.values(CATEGORY_SEO)) expect(v.description).not.toMatch(/keys|handover|possession of your|registration/i);
+    // Categories with listings end on the shortlist-to-booking promise; plots and
+    // commercial (requirement pages for now) offer a shortlist on request.
+    for (const c of ["apartment", "villa"] as const) expect(CATEGORY_SEO[c].description).toContain("from shortlist to booking");
+    for (const c of ["plot", "commercial"] as const) expect(CATEGORY_SEO[c].description).toMatch(/size, area and budget/);
   });
 
   it("are unique", () => {

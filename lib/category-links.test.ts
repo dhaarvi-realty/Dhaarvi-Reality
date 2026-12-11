@@ -26,6 +26,8 @@ function open(href: string) {
 const inData = (t: PropertyType) => properties.filter((p) => p.type === t || p.alsoTypes?.includes(t)).length;
 
 const isCategoryLink = (href: string) => href.includes("type=") || Object.values(CATEGORY_PAGES).some((c) => href === c.path);
+/** Plots and commercial have no listings yet: their links open requirement pages, tested separately. */
+const isRequirementPage = (href: string) => href === CATEGORY_PAGES.plot.path || href === CATEGORY_PAGES.commercial.path;
 
 /** Every category link in the site: header, footer, Home "Two ways" cards, search suggestions, the Home search bar. */
 function categoryLinks() {
@@ -48,7 +50,17 @@ function categoryLinks() {
 }
 
 describe("category links → /properties", () => {
-  const links = categoryLinks();
+  const all = categoryLinks();
+  const links = all.filter((l) => !isRequirementPage(l.href));
+
+  it("Plots and Commercial: header and footer open their requirement pages", () => {
+    expect(all.filter((l) => isRequirementPage(l.href)).map((l) => `${l.where} ${l.href}`)).toEqual([
+      "header /plots",
+      "header /commercial",
+      "footer /plots",
+      "footer /commercial",
+    ]);
+  });
 
   it("finds the header, footer, Home and search links", () => {
     const where = new Set(links.map((l) => l.where));

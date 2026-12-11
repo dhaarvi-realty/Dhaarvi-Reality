@@ -43,7 +43,7 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
   if (!home)
     return (
       <section id="enquiry" aria-label="Enquiry form" className="scroll-mt-24 bg-linen pt-8 pb-20 md:pt-12 md:pb-28">
-        <div className="container-site grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="container-site grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           <FadeUp instant className="rounded-sm bg-white p-5 ring-1 ring-espresso/8 sm:p-7 md:p-10 lg:col-span-7 lg:p-12">
             <EnquiryForm fromUrl placement="contact" />
           </FadeUp>
@@ -59,7 +59,7 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
       <div className="container-site relative pt-24 md:pt-36">
         <SectionHeading number={number} tone="olive" eyebrow="Enquire" title={["Tell us what", "you're looking for."]} />
 
-        <FadeUp className="mt-14 grid rounded-sm bg-white shadow-raised md:mt-20 lg:grid-cols-12">
+        <FadeUp className="mt-14 grid grid-cols-1 rounded-sm bg-white shadow-raised md:mt-20 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
             <Unmask className="relative aspect-[4/3] rounded-t-sm lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-l-sm lg:rounded-tr-none">
               <Photo image={enquiryImage} sizes="(min-width: 1024px) 40vw, 100vw" />

@@ -59,25 +59,27 @@ const BEYOND: { category: Beyond; title: string }[] = [
 ];
 
 /**
- * "Beyond homes" card: compact, white, a small branded thumbnail. With
- * listings it shows the count and opens /plots or /commercial; without, it
- * asks for the visitor's requirement (/contact?interest=…, pre-selected in the
- * form) with a secondary WhatsApp link. The main link covers the card; the
- * WhatsApp link sits above it (never nested). data-track* name the links for
- * GA4; WhatsApp clicks already send whatsapp_click with this placement.
+ * "Beyond homes" card: compact, white, a small branded thumbnail. It always
+ * opens /plots or /commercial ("Explore plots →"): the listings once they
+ * exist, else the requirement page. The line shows the count with listings,
+ * else asks for the visitor's requirement, with a small WhatsApp link. The
+ * main link covers the card; the WhatsApp link sits above it (never nested).
+ * data-track* name the links for GA4; WhatsApp clicks already send
+ * whatsapp_click with this placement.
  */
 function BeyondCard({ category, title }: { category: Beyond; title: string }) {
   const count = categoryCountLine(category);
   const line = count ?? "Tell us your size, area and budget";
+  const explore = category === "plot" ? "Explore plots" : "Explore commercial";
   return (
     <div data-category={category} className="group relative flex h-full items-center gap-5 rounded-sm bg-white p-4 md:gap-6 md:p-5">
       <CategoryArt kind={category} zoom className="size-24 shrink-0 lg:size-[120px]" />
       <div className="min-w-0 flex-1">
         <p className="font-display text-[2rem] leading-none text-olive lg:text-[2.5rem]">
           <Link
-            href={count ? CATEGORY_PAGES[category].path : `/contact?interest=${category}`}
-            aria-label={`${title}: ${count ? `${count}, view listings` : "tell us your size, area and budget"}`}
-            data-track={count ? "category-browse" : "category-enquire"}
+            href={CATEGORY_PAGES[category].path}
+            aria-label={`${title}: ${count ? `${count}, ` : ""}${explore.toLowerCase()}`}
+            data-track={count ? "category-browse" : "category-explore"}
             data-category={category}
             className="after:absolute after:inset-0 after:rounded-sm focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-clay focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-sand"
           >
@@ -85,21 +87,27 @@ function BeyondCard({ category, title }: { category: Beyond; title: string }) {
           </Link>
         </p>
         <p className="mt-2 text-[15px] leading-snug text-espresso">{line}</p>
-        {!count && (
-          <a
-            href={whatsappHref(requirementMessage(category))}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="category-whatsapp"
-            data-category={category}
-            className="relative z-10 mt-3 inline-flex items-center gap-2 rounded-sm py-1 text-[11px] whitespace-nowrap font-semibold tracking-[0.16em] text-clay uppercase transition-colors duration-500 ease-std hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-          >
-            <WhatsAppMark />
-            WhatsApp us
-          </a>
-        )}
+        <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          <span aria-hidden className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-clay transition-colors duration-500 ease-std group-hover:text-clay-hover">
+            {explore}
+            <span className="transition-transform duration-500 ease-luxe group-hover:translate-x-0.5">→</span>
+          </span>
+          {!count && (
+            <a
+              href={whatsappHref(requirementMessage(category))}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="category-whatsapp"
+              data-category={category}
+              aria-label={`WhatsApp us about ${title.toLowerCase()}`}
+              className="relative z-10 inline-flex min-h-11 items-center gap-2 rounded-sm text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-clay uppercase transition-colors duration-500 ease-std hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            >
+              <WhatsAppMark />
+              WhatsApp
+            </a>
+          )}
+        </div>
       </div>
-      <ArrowIcon className="mr-1 shrink-0 self-center text-clay" />
     </div>
   );
 }
@@ -111,7 +119,7 @@ function BeyondCard({ category, title }: { category: Beyond; title: string }) {
 export function TypeCards() {
   return (
     <section aria-label="Homes, land and spaces to work" className="bg-sand py-24 md:py-36">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <SectionHeading
             number="02"
@@ -147,7 +155,7 @@ export function TypeCards() {
           <FadeUp>
             <Eyebrow tone="sand">Beyond homes</Eyebrow>
           </FadeUp>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-10">
+          <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:gap-10">
             {BEYOND.map((b, i) => (
               <FadeUp key={b.category} as="li" delay={0.08 * (i + 1)}>
                 <BeyondCard {...b} />

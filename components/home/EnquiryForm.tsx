@@ -119,10 +119,13 @@ export type EnquiryProperty = { slug: string; name: string; type: string; area: 
 export function EnquiryForm({
   fromUrl = false,
   placement = "home",
+  interest: presetInterest = "",
 }: {
   fromUrl?: boolean;
   /** GA4 `form_location` for generate_lead. */
   placement?: string;
+  /** "Interested in" pre-selected (a category's requirement page). */
+  interest?: string;
 }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -135,7 +138,7 @@ export function EnquiryForm({
   const [waiting, setWaiting] = useState(false);
   const [sending, startSending] = useTransition();
   const [about, setAbout] = useState<EnquiryProperty>();
-  const [interest, setInterest] = useState("");
+  const [interest, setInterest] = useState(presetInterest);
   const [area, setArea] = useState("");
   const [contactBy, setContactBy] = useState<ContactBy>(DEFAULT_CONTACT);
   const [addEmail, setAddEmail] = useState(false);

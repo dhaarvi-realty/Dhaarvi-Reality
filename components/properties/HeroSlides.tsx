@@ -149,7 +149,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
                 fetchPriority={i === 0 ? "high" : "low"}
                 loading="eager"
                 onLoad={() => setReady((r) => (r[i] ? r : r.map((v, j) => (j === i ? true : v))))}
-                className="object-cover"
+                className="bg-olive object-cover"
                 style={{ objectPosition: img.position ?? "center" }}
               />
               {img.imageKind && <ImageKindLabel kind={img.imageKind} className="absolute top-3 right-3 md:top-5 md:right-5" />}
@@ -163,7 +163,7 @@ export function HeroSlides({ images, children }: { images: HeroImage[]; children
       {/* Caption: under the image on phones and tablets, over its lower right on desktop. */}
       <div
         aria-live={autoplay && !paused ? "off" : "polite"}
-        className="relative z-10 grid lg:m-8 lg:w-[340px] lg:self-end lg:justify-self-end lg:[grid-area:stack] lg:ring-1 lg:ring-champagne/30"
+        className="relative z-10 grid grid-cols-1 lg:m-8 lg:w-[340px] lg:self-end lg:justify-self-end lg:[grid-area:stack] lg:ring-1 lg:ring-champagne/30"
       >
         {images.map(caption)}
       </div>

@@ -4,15 +4,19 @@ import { Children, createElement, useEffect, type CSSProperties, type ReactNode 
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { DURATION, EASE_LUXE, STAGGER } from "./ease";
 
+/** Settle distance: small, so a late trigger never looks like a gap. */
+const RISE = { desktop: 16, mobile: 10 } as const;
+
 type FadeTag = "div" | "li" | "p" | "span" | "section" | "article";
 
 /**
- * Opacity 0→1 with a short rise (28px desktop, 16px mobile), once at 20% in
- * view. Reduced motion: 0.2s opacity only.
+ * Block entrance. Content is visible from the first paint (never opacity 0,
+ * so a fast fling on a slow phone never shows a blank gap): it only settles
+ * a few pixels upward (transform only), starting well before it scrolls
+ * into view. Reduced motion: no movement at all.
  *
- * The rise lives in a motion value so the server HTML and first client render
- * match; the mobile / reduced values are applied after mount, before the
- * element can enter view.
+ * The offset lives in a motion value so the server HTML and first client
+ * render match; the mobile / reduced values are applied after mount.
  */
 export function FadeUp({
   children,
@@ -27,7 +31,7 @@ export function FadeUp({
   as?: FadeTag;
   /**
    * Above the fold: run on first paint with the CSS twin of this animation
-   * (globals.css .enter-fade) instead of waiting for hydration and in-view.
+   * (globals.css .enter-fade) instead of waiting for hydration.
    */
   instant?: boolean;
 }) {
@@ -41,6 +45,9 @@ export function FadeUp({
   return <FadeUpInView delay={delay} className={className} as={as}>{children}</FadeUpInView>;
 }
 
+/** Starts the settle while the block is still up to 30% of a screen below the fold. */
+export const EARLY_VIEWPORT = { once: true, amount: 0, margin: "0px 0px 30% 0px" } as const;
+
 function FadeUpInView({
   children,
   delay,
@@ -53,11 +60,11 @@ function FadeUpInView({
   as: FadeTag;
 }) {
   const reduce = useReducedMotion();
-  const y = useMotionValue(28);
+  const y = useMotionValue<number>(RISE.desktop);
 
   useEffect(() => {
     if (reduce) y.set(0);
-    else if (window.matchMedia("(max-width: 767px)").matches) y.set(16);
+    else if (window.matchMedia("(max-width: 767px)").matches) y.set(RISE.mobile);
   }, [reduce, y]);
 
   const Comp = motion[as];
@@ -65,14 +72,9 @@ function FadeUpInView({
     <Comp
       className={className}
       style={{ y }}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: reduce ? DURATION.reduced : DURATION.fadeUp,
-        ease: EASE_LUXE,
-        delay: reduce ? 0 : delay,
-      }}
+      whileInView={reduce ? undefined : { y: 0 }}
+      viewport={EARLY_VIEWPORT}
+      transition={{ duration: DURATION.fadeUp, ease: EASE_LUXE, delay }}
     >
       {children}
     </Comp>

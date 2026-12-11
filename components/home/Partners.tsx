@@ -38,7 +38,7 @@ export function Partners() {
   if (listed.length === 0) return null;
   return (
     <section aria-label="Developer partners" className="bg-linen pt-24 pb-16 md:pt-32 md:pb-20">
-      <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-3">
           <Eyebrow>Authorised sales partner for</Eyebrow>
         </div>
