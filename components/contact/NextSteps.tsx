@@ -21,7 +21,7 @@ export function NextSteps() {
       <h2 id="next-steps" className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-normal text-olive">
         What happens next
       </h2>
-      <ol className="mt-5 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-6 lg:grid-cols-1">
+      <ol className="mt-5 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-3 md:gap-6 lg:grid-cols-1">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-4">
             <span aria-hidden className="font-display text-xl leading-none text-clay md:text-2xl">

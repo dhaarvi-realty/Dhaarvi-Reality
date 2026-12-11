@@ -27,7 +27,7 @@ export function IntroFounder({
   if (!founderBlock || !founder?.photo) return <StoryOnly numbered={numbered} aboutLink={aboutLink} founderLine={!founderBlock && showFounderOnHome} />;
   return (
     <section aria-label="Our story" className="isolate overflow-hidden bg-linen py-24 md:py-36">
-      <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Portrait */}
         <div className="order-2 lg:order-1 lg:col-span-5">
           {/* The sand block is sized by the portrait (not the column), so it ends
@@ -73,7 +73,7 @@ export function IntroFounder({
 function StoryOnly({ numbered, aboutLink, founderLine }: { numbered: boolean; aboutLink: boolean; founderLine: boolean }) {
   return (
     <section aria-label="Our story" className="relative overflow-hidden bg-linen py-24 md:py-36">
-      <div className="container-site relative grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <SectionHeading number={numbered ? "01" : undefined} eyebrow="Our story" title={["A personal approach", "to landmark homes."]} />
         </div>

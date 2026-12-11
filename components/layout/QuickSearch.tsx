@@ -107,7 +107,7 @@ function Panel({ onClose }: { onClose: () => void }) {
         </form>
 
         {!q.trim() && (
-          <div className="mt-14 grid max-w-4xl gap-12 md:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 max-w-4xl gap-12 md:grid-cols-2">
             <nav aria-label="Areas">
               <p className="text-[11px] font-medium tracking-tagline text-champagne uppercase">Areas</p>
               <ul className="mt-4">

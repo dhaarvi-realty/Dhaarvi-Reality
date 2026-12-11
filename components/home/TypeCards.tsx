@@ -111,7 +111,7 @@ function BeyondCard({ category, title }: { category: Beyond; title: string }) {
 export function TypeCards() {
   return (
     <section aria-label="Homes, land and spaces to work" className="bg-sand py-24 md:py-36">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <SectionHeading
             number="02"
@@ -147,7 +147,7 @@ export function TypeCards() {
           <FadeUp>
             <Eyebrow tone="sand">Beyond homes</Eyebrow>
           </FadeUp>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-10">
+          <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:gap-10">
             {BEYOND.map((b, i) => (
               <FadeUp key={b.category} as="li" delay={0.08 * (i + 1)}>
                 <BeyondCard {...b} />

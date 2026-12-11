@@ -111,7 +111,7 @@ function IllustratedHero({ category }: { category: Category }) {
       <Frame />
       <div className="container-site">
         <Breadcrumbs items={[{ name: page.nav, href: page.path }]} tone="olive" />
-        <div className="mt-8 grid items-center gap-10 md:grid-cols-12 md:gap-10 lg:mt-10">
+        <div className="mt-8 grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10 lg:mt-10">
           <div className="md:order-last md:col-span-6 lg:col-span-5 lg:col-start-8">
             <div className="relative mx-auto aspect-square w-full max-w-[240px] border border-champagne/25 p-4 md:max-w-[360px] md:p-6 lg:max-w-[460px] lg:p-8">
               <CategoryIllustration kind={kind} className="h-full w-full" />
