@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { launchingMetadata } from "@/lib/seo";
 import Image from "next/image";
+import { EMBLEM_SIZES } from "@/lib/emblem";
 import { settings } from "@/content/settings";
 import { formatLaunch, launchTime } from "@/lib/launch";
 import { telHref, whatsappHref } from "@/lib/whatsapp";
@@ -28,14 +29,14 @@ export default function LaunchingPage() {
       {/* Champagne frame, inset 28px (12px on small screens), as in the hero. */}
       <div aria-hidden className="pointer-events-none absolute inset-3 z-20 border border-champagne/50 md:inset-7" />
       {/* Emblem watermark */}
-      <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[14%] -z-10 w-[90vw] max-w-[880px] opacity-[0.06]">
+      <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[14%] -z-10 w-[90vw] max-w-[min(880px,var(--emblem-max))] opacity-[0.06]">
         {/* Largest image on the page, so it's the LCP: eager, not lazy. */}
-        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes="(min-width: 978px) 880px, 90vw" loading="eager" className="h-auto w-full" />
+        <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes={EMBLEM_SIZES} loading="eager" className="h-auto w-full" />
       </div>
 
       <main id="main" className="container-site flex flex-1 flex-col items-center justify-center py-20 text-center md:py-24">
         <FadeUp>
-          <Logo tone="light" eager className="h-20 w-auto md:h-28" />
+          <Logo tone="light" eager placement="launching" />
         </FadeUp>
         <FadeUp delay={0.1}>
           <p className="mt-6 text-[10px] tracking-tagline text-tagline-dark uppercase md:text-[11px]">{TAGLINE}</p>

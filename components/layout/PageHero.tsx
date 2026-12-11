@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EMBLEM_SIZES } from "@/lib/emblem";
 import type { ReactNode } from "react";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
@@ -53,10 +54,10 @@ export function PageHero({
       {olive && (
         <>
           <div aria-hidden className="pointer-events-none absolute inset-3 z-20 border border-champagne/50 md:inset-7" />
-          <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[30%] -z-10 w-[70vw] max-w-[640px] opacity-[0.06]">
+          <div aria-hidden className="pointer-events-none absolute -right-[10%] -bottom-[30%] -z-10 w-[70vw] max-w-[min(640px,var(--emblem-max))] opacity-[0.06]">
             {/* Decorative, but often the largest image in the hero, so the
                 browser may pick it as LCP: load it eagerly. */}
-            <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes="(min-width: 915px) 640px, 70vw" loading="eager" className="h-auto w-full" />
+            <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes={EMBLEM_SIZES} loading="eager" className="h-auto w-full" />
           </div>
         </>
       )}

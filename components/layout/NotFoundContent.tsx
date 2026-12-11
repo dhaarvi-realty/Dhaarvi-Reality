@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EMBLEM_SIZES } from "@/lib/emblem";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { SearchBar } from "@/components/home/SearchBar";
@@ -8,8 +9,8 @@ import { ButtonLink } from "@/components/ui/Button";
 export function NotFoundContent() {
   return (
     <section className="relative isolate overflow-hidden bg-linen py-24 md:py-36">
-      <div aria-hidden className="pointer-events-none absolute -right-[12%] -bottom-[20%] -z-10 w-[80vw] max-w-[760px] opacity-[0.07]">
-        <Image src="/brand/emblem-gold.png" alt="" width={565} height={424} className="h-auto w-full" />
+      <div aria-hidden className="pointer-events-none absolute -right-[12%] -bottom-[20%] -z-10 w-[80vw] max-w-[min(760px,var(--emblem-max))] opacity-[0.07]">
+        <Image src="/brand/emblem-gold.png" alt="" width={565} height={424} sizes={EMBLEM_SIZES} className="h-auto w-full" />
       </div>
 
       <div className="container-site">

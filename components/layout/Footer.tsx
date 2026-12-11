@@ -98,7 +98,7 @@ export function Footer() {
         <div className="grid gap-12 border-t border-champagne/20 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] lg:gap-10">
           <div>
             <Link href="/" aria-label="Dhaarvi Realty, home" className={`inline-block ${focus}`}>
-              <Logo tone="light" className="h-24 w-auto" />
+              <Logo tone="light" placement="footer" />
             </Link>
             {settings.socials.length > 0 && (
             <ul className="mt-8 flex gap-3" aria-label="Social media">

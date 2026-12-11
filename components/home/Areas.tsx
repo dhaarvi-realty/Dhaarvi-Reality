@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EMBLEM_SIZES } from "@/lib/emblem";
 import Link from "next/link";
 import type { Area } from "@/lib/types";
 import { areas } from "@/content/areas";
@@ -60,9 +61,9 @@ function Tile({ area, index }: { area: Area; index: number }) {
           ) : dark ? (
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-[10%] -bottom-[20%] w-[70%] max-w-[520px] opacity-[0.07] transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="pointer-events-none absolute -right-[10%] -bottom-[20%] w-[70%] max-w-[min(520px,var(--emblem-max))] opacity-[0.07] transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             >
-              <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes="40vw" className="h-auto w-full" />
+              <Image src="/brand/emblem-light.png" alt="" width={566} height={426} sizes={EMBLEM_SIZES} className="h-auto w-full" />
             </div>
           ) : (
             <div aria-hidden className="pointer-events-none absolute inset-2 border border-olive/10 transition-colors duration-700 ease-luxe group-hover:border-clay/40 md:inset-3" />
