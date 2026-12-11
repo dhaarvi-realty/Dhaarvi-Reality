@@ -56,7 +56,7 @@ Check each item at **phone size (390)** and **desktop (1440)**:
   - RERA numbers
   - info card and mobile bottom bar
 - [ ] **Enquiry form:** validation messages. Don't send yet; the real test is at 10 AM.
-- [ ] **WhatsApp:** tap it on a phone. It opens WhatsApp with the prefilled message to +91 91603 04234.
+- [ ] **WhatsApp:** tap it on a phone. It opens WhatsApp with the prefilled message to +91 95815 88858.
 - [ ] **Launch time:** `LAUNCH_AT` in Vercel is exactly `2026-12-12T10:00:00+05:30`. The holding page (without the preview cookie, e.g. in a private window) shows the same date and time.
 - [ ] **Email settings:** `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set for Production.
   - Without the Resend keys, the form can't email anyone.
