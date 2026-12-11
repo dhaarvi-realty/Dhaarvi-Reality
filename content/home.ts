@@ -12,7 +12,7 @@ import { properties } from "./properties";
 // should confirm they match how Dhaarvi works before launch.
 
 export const hero: { intro: string } = {
-  intro: "Homes by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa across Hyderabad, with one point of contact from the first call to the keys.",
+  intro: "Homes by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa across Hyderabad, with one point of contact from the first call to booking.",
 };
 
 /**
@@ -86,7 +86,7 @@ export const founder: (TeamMember & { story: string[]; shortName: string }) | nu
 /** Brand-led company story: Home "Our story" (and About while there's no founder block). */
 export const story: string[] = [
   `Dhaarvi Realty is a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals, working with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
-  "We help buyers compare projects in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, and stay with them from the first call to the keys.",
+  "We help buyers compare projects in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, and stay with them from the first call to booking.",
 ];
 
 /** Real numbers only (SPEC 4.5): the client's facts plus counts from the data. Shown on Home and About ("Our story"). */
