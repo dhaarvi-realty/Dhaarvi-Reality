@@ -87,7 +87,8 @@
 
 /* ---------- Intro loader (homepage, first visit per session) ----------
    <html data-intro> is set by an inline script before first paint
-   (components/home/IntroLoader.tsx). Pure CSS so it never waits on JS.
+   (components/layout/IntroScript.tsx, in app/(site)/layout.tsx; removed
+   after 3s at the latest). Pure CSS so it never waits on JS.
    An overlay only: the page renders underneath from the first frame.
    0.6s in total: emblem 0–0.3s, line 0.1–0.4s, fade out 0.35–0.6s.
    Never shown with reduced motion or to crawlers. */

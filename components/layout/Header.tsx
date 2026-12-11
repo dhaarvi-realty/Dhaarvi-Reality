@@ -104,8 +104,9 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
-            <ul className="flex items-center gap-8">
+          <nav aria-label="Main" className={`hidden items-center lg:flex ${mainNav.length > 5 ? "gap-6 xl:gap-10" : "gap-10"}`}>
+            {/* Seven links (with Plots and Commercial) need tighter spacing below 1280px. */}
+            <ul className={`flex items-center ${mainNav.length > 5 ? "gap-5 xl:gap-8" : "gap-8"}`}>
               {mainNav.map((link) => {
                 const current = link.href === pathname;
                 return (

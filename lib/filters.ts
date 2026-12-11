@@ -1,23 +1,19 @@
 import type { Property, PropertyFilters } from "./types";
-import { BUDGET_BANDS, PROPERTY_TYPES, possessionYear as possessionLabel } from "./format";
+import { BUDGETS, budgetBand, PROPERTY_TYPES, possessionYear as possessionLabel } from "./format";
+import { isRent } from "./category";
 import { searchProperties } from "./search";
 import { areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 
-export const FILTER_KEYS = ["q", "type", "area", "developer", "budget", "beds", "possession", "sort"] as const satisfies readonly (keyof PropertyFilters)[];
+export const FILTER_KEYS = ["q", "deal", "type", "area", "developer", "budget", "beds", "possession", "sort"] as const satisfies readonly (keyof PropertyFilters)[];
 /** Filters that narrow the list (everything but sort). */
 export type FacetKey = Exclude<keyof PropertyFilters, "sort">;
 
-const CRORE = 10_000_000;
-
-/** Rupee range for each budget band value (min inclusive, max exclusive). */
-const BUDGET_RANGES: Record<string, [number, number]> = {
-  "under-1": [0, 1 * CRORE],
-  "1-2": [1 * CRORE, 2 * CRORE],
-  "2-5": [2 * CRORE, 5 * CRORE],
-  "5-10": [5 * CRORE, 10 * CRORE],
-  "10-plus": [10 * CRORE, Infinity],
-};
+/** Buy / Rent choices (`deal`), offered only when a rent listing exists. */
+export const DEAL_OPTIONS = [
+  { value: "buy", label: "Buy" },
+  { value: "rent", label: "Rent" },
+];
 
 /** "" = Recommended: best search match first, otherwise the site's own order. */
 export const SORT_DEFAULT_LABEL = "Recommended";
@@ -34,7 +30,8 @@ export const sortOptions = (on: AvailableFilters) => (on.budget ? [...SORT_OPTIO
 
 /** A value counts as real data only if it is set and isn't a [PLACEHOLDER]. */
 export const isReal = (v?: string) => !!v && !v.includes("[PLACEHOLDER]");
-const hasPrice = (p: Property) => !!(p.priceMin || p.priceMax);
+const hasPrice = (p: Property) => !isRent(p) && !!(p.priceMin || p.priceMax);
+const hasRent = (p: Property) => isRent(p) && !!p.commercial?.rentPerMonth;
 
 /**
  * Which filters have data behind them. A filter is offered only when at least
@@ -46,7 +43,8 @@ export function availableFilters(list: Property[]) {
     type: list.length > 0,
     area: list.length > 0,
     developer: list.length > 0,
-    budget: list.some(hasPrice),
+    budget: list.some(hasPrice) || list.some(hasRent),
+    deal: list.some(isRent),
     beds: list.some((p) => p.bhk.length > 0),
     possession: list.some((p) => isReal(p.possession)),
     q: true,
@@ -55,19 +53,61 @@ export function availableFilters(list: Property[]) {
 }
 export type AvailableFilters = ReturnType<typeof availableFilters>;
 
-export function typeFromParam(value?: string) {
-  return PROPERTY_TYPES.find((t) => t.value === value)?.type;
+/** Other words people use for a type in a link: plurals are handled separately. */
+const TYPE_ALIASES: Record<string, string> = { flat: "apartment", flats: "apartment", land: "plot", office: "commercial", shop: "commercial" };
+
+/**
+ * A ?type= value as written anywhere (our links, a shared or typed URL, a
+ * profile link): "apartment", "Apartment", "APARTMENTS", "villas", "flats"
+ * → the canonical value ("apartment"). Unknown values → undefined.
+ */
+export function normalizeType(value?: string | null): string | undefined {
+  const v = value?.trim().toLowerCase();
+  if (!v) return undefined;
+  const word = TYPE_ALIASES[v] ?? v;
+  const t = PROPERTY_TYPES.find((t) => t.value === word || `${t.value}s` === word || t.label.toLowerCase() === word);
+  return t?.value;
 }
 
-function inBudget(p: Property, band: string) {
-  const range = BUDGET_RANGES[band];
-  if (!range || !hasPrice(p)) return false;
+export function typeFromParam(value?: string) {
+  const v = normalizeType(value);
+  return PROPERTY_TYPES.find((t) => t.value === v)?.type;
+}
+
+/**
+ * Filters from the URL, normalised: type through normalizeType (an unknown
+ * type is dropped, never "0 results"), area and developer slugs lower-cased.
+ * /properties rewrites the address when this differs from what it was given.
+ */
+export function readFilters(get: (key: string) => string | null): PropertyFilters {
+  const out: PropertyFilters = {};
+  for (const k of FILTER_KEYS) {
+    const raw = get(k)?.trim();
+    if (!raw) continue;
+    const v = k === "type" ? normalizeType(raw) : k === "area" || k === "developer" ? raw.toLowerCase() : raw;
+    if (v) out[k] = v;
+  }
+  return out;
+}
+
+/** Sale bands match the price range; rent bands (value "rent-…") match the monthly rent. */
+function inBudget(p: Property, value: string) {
+  const band = budgetBand(value);
+  if (!band) return false;
+  if (value.startsWith("rent-")) {
+    const rent = hasRent(p) ? p.commercial!.rentPerMonth! : undefined;
+    return rent !== undefined && rent >= band.min && rent < band.max;
+  }
+  if (!hasPrice(p)) return false;
   const lo = p.priceMin ?? p.priceMax!;
   const hi = p.priceMax ?? p.priceMin!;
-  return lo < range[1] && hi >= range[0];
+  return lo < band.max && hi >= band.min;
 }
 
-const priceKey = (p: Property) => p.priceMin ?? p.priceMax;
+const inDeal = (p: Property, deal: string) => (deal === "rent" ? isRent(p) : deal === "buy" ? !isRent(p) : true);
+
+/** Sorting key: the monthly rent for rent listings, else the price. */
+const priceKey = (p: Property) => (isRent(p) ? p.commercial?.rentPerMonth : (p.priceMin ?? p.priceMax));
 const possessionYear = (p: Property) => Number(p.possession?.match(/\d{4}/)?.[0] ?? Infinity);
 
 /**
@@ -85,6 +125,7 @@ export function filterProperties(list: Property[], f: PropertyFilters): Property
   const result = list.filter(
     (p) =>
       (!q || rank.has(p.slug)) &&
+      (!f.deal || !on.deal || inDeal(p, f.deal)) &&
       (!f.type || (!!type && (p.type === type || !!p.alsoTypes?.includes(type)))) &&
       (!f.area || p.area === f.area) &&
       (!f.developer || p.developer === f.developer) &&
@@ -134,14 +175,18 @@ export function withCounts<O extends { value: string; label: string }>(
   return options.map((o) => ({ ...o, count: counts[o.value] })).filter((o) => o.count > 0 || o.value === f[key]);
 }
 
-/** Distinct option lists drawn from the data itself. */
-export function filterOptions(list: Property[]) {
+/**
+ * Distinct option lists drawn from the data itself. Budget bands are the
+ * monthly rent bands while Rent is selected, else the sale bands.
+ */
+export function filterOptions(list: Property[], deal?: string) {
   const types = PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type || p.alsoTypes?.includes(t.type)));
   const beds = [...new Set(list.flatMap((p) => p.bhk))].sort((a, b) => a - b);
   const possession = [...new Set(list.map((p) => possessionLabel(p.possession)).filter((v): v is string => isReal(v)))].sort();
   return {
     types: types.map(({ value, label }) => ({ value, label })),
-    budget: BUDGET_BANDS.map(({ value, label }) => ({ value, label })),
+    budget: (deal === "rent" ? BUDGETS.rent : BUDGETS.sale).map(({ value, label }) => ({ value, label })),
+    deal: DEAL_OPTIONS,
     beds: beds.map((b) => ({ value: String(b), label: `${b} BHK` })),
     possession: possession.map((v) => ({ value: v, label: v })),
   };
@@ -158,7 +203,7 @@ export function filterLabel(key: FacetKey, value: string): string {
     case "q":
       return `“${value}”`;
     case "type":
-      return PROPERTY_TYPES.find((t) => t.value === value)?.label ?? value;
+      return PROPERTY_TYPES.find((t) => t.value === normalizeType(value))?.label ?? value;
     case "area":
       return areaBySlug(value)?.name ?? value;
     case "developer":
@@ -168,7 +213,9 @@ export function filterLabel(key: FacetKey, value: string): string {
     case "possession":
       return `Possession ${value}`;
     case "budget":
-      return BUDGET_BANDS.find((b) => b.value === value)?.label ?? value;
+      return budgetBand(value)?.label ?? value;
+    case "deal":
+      return value === "rent" ? "For rent" : "For sale";
   }
 }
 
@@ -179,9 +226,10 @@ export function activeFacets(f: PropertyFilters, on: AvailableFilters): { key: F
 
 /** "4 residences in Rajendra Nagar", "2 villas by Vaishnaoi Group", "1 residence matching “kphb”". */
 export function resultsSummary(n: number, f: PropertyFilters): string {
-  const type = PROPERTY_TYPES.find((t) => t.value === f.type);
-  const noun = type ? type.label.toLowerCase() : "residence";
+  const type = PROPERTY_TYPES.find((t) => t.value === normalizeType(f.type));
+  const noun = type ? type.noun : f.deal === "rent" ? "listing" : "residence";
   let text = `${n} ${noun}${n === 1 ? "" : "s"}`;
+  if (f.deal === "rent") text += " for rent";
   if (f.beds) text += ` with ${f.beds} BHK`;
   if (f.developer) text += ` by ${filterLabel("developer", f.developer)}`;
   if (f.area) text += ` in ${filterLabel("area", f.area)}`;

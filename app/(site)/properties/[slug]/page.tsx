@@ -8,14 +8,15 @@ import { developerBySlug } from "@/content/developers";
 import { placeLine } from "@/lib/format";
 import { ProjectArt } from "@/components/properties/ProjectArt";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { residence } from "@/lib/schema";
+import { listingSchema } from "@/lib/schema";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { PinIcon, WhatsAppMark } from "@/components/ui/icons";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { NextStep } from "@/components/layout/NextStep";
-import { formatSqft } from "@/lib/format";
+import { heroFacts, isCommercial, isLand, isRent, leaseTerms, listingNoun } from "@/lib/category";
+import { LayoutPlan } from "@/components/properties/LayoutPlan";
 import { Gallery } from "@/components/properties/Gallery";
 import { galleryPlan, sourceSizes } from "@/lib/gallery";
 import { enquireHref, InfoCard, propertyWhatsApp } from "@/components/properties/InfoCard";
@@ -46,21 +47,18 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-/** The hero's key-facts bar: only the facts this project has. */
+/** Facts that take a full row on phones (long values). */
+const WIDE_FACTS = new Set(["Configuration", "TS RERA", "Approval"]);
+
+/** The hero's key-facts bar, per category (lib/category heroFacts): only the facts this listing has. */
 function KeyFacts({ property: p }: { property: NonNullable<ReturnType<typeof propertyBySlug>> }) {
-  const facts = [
-    { label: "Configuration", value: p.configuration },
-    { label: "Size", value: formatSqft(p.areaSqft) },
-    { label: "Possession", value: p.possession },
-    { label: "TS RERA", value: p.rera.map((r) => r.number).join(" · ") || undefined },
-    { label: "Status", value: p.status },
-  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+  const facts = heroFacts(p);
   if (facts.length === 0) return null;
   return (
     <FadeUp instant delay={0.3}>
       <dl className="mt-10 grid grid-cols-2 gap-x-6 border-y border-espresso/10 md:mt-12 md:flex md:flex-wrap md:gap-x-12">
         {facts.map((f) => (
-          <div key={f.label} className={`min-w-0 py-4 md:py-5 ${f.label === "Configuration" || f.label === "TS RERA" ? "col-span-2 md:col-span-1" : ""}`}>
+          <div key={f.label} className={`min-w-0 py-4 md:py-5 ${WIDE_FACTS.has(f.label) ? "col-span-2 md:col-span-1" : ""}`}>
             <dt className="text-[10px] font-medium tracking-[0.2em] text-taupe uppercase">{f.label}</dt>
             <dd className="mt-1.5 text-sm break-words text-espresso md:text-base">{f.value}</dd>
           </div>
@@ -126,7 +124,7 @@ async function PropertyDetail({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={residence(p)} />
+      <JsonLd data={listingSchema(p)} />
       <article className="bg-linen pt-6 pb-24 md:pt-8 md:pb-36">
         <div className="container-site">
           <Breadcrumbs
@@ -135,6 +133,9 @@ async function PropertyDetail({ params }: Props) {
               { name: p.name, href: `/properties/${p.slug}` },
             ]}
           />
+          {p.devSample && (
+            <p className="mt-4 inline-block rounded-sm bg-clay px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-linen uppercase">{p.devSample}</p>
+          )}
 
           {/* Hero: mosaic (desktop) / swipeable strip (phones), then name, place, key facts, actions. */}
           <div className="mt-6 md:mt-8">
@@ -150,7 +151,7 @@ async function PropertyDetail({ params }: Props) {
           <header className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="min-w-0 lg:col-span-8">
               <FadeUp instant>
-                <Eyebrow>{[developer?.name, p.type].filter(Boolean).join(" · ")}</Eyebrow>
+                <Eyebrow>{[developer?.name, p.type, isRent(p) && "For rent"].filter(Boolean).join(" · ")}</Eyebrow>
               </FadeUp>
               <LineReveal
                 instant
@@ -184,6 +185,33 @@ async function PropertyDetail({ params }: Props) {
                 <p className="max-w-[62ch] text-base leading-relaxed text-espresso md:text-[17px]">{p.overview}</p>
               </Block>
 
+              {isLand(p) && (
+                <Block title="Layout plan">
+                  {p.plot?.layoutPlan ? (
+                    <LayoutPlan plan={p.plot.layoutPlan} title={p.name} source={sourceSizes([p.plot.layoutPlan])[0]} />
+                  ) : (
+                    <Empty>The layout plan is shared on request.</Empty>
+                  )}
+                </Block>
+              )}
+
+              {isCommercial(p) && (
+                <Block title="Lease terms">
+                  {leaseTerms(p).length > 0 ? (
+                    <dl className="divide-y divide-espresso/10 border-y border-espresso/10">
+                      {leaseTerms(p).map((t) => (
+                        <div key={t.label} className="grid grid-cols-2 gap-6 py-3.5">
+                          <dt className="text-[10px] font-medium tracking-[0.2em] text-taupe uppercase">{t.label}</dt>
+                          <dd className="min-w-0 text-base break-words text-espresso">{t.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <Empty>Lease terms are shared on request.</Empty>
+                  )}
+                </Block>
+              )}
+
               {p.amenities.length > 0 && (
               <Block title="Amenities">
                   <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -199,7 +227,8 @@ async function PropertyDetail({ params }: Props) {
 
               <Block title="Location">
                 {p.location ? (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-sand">
+                  // Plots get a taller map: the surroundings matter more than for a building.
+                  <div className={`relative overflow-hidden rounded-sm bg-sand ${isLand(p) ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[16/10]"}`}>
                     <iframe
                       title={`Map showing ${p.name}`}
                       src={`https://www.google.com/maps?q=${p.location.lat},${p.location.lng}&z=15&output=embed`}
@@ -228,6 +257,7 @@ async function PropertyDetail({ params }: Props) {
                 )}
               </Block>
 
+              {!isLand(p) && (
               <Block title="Floor plans & brochure">
                 {p.floorPlans.length ? (
                   <ul className="grid gap-4 sm:grid-cols-2">
@@ -253,13 +283,14 @@ async function PropertyDetail({ params }: Props) {
                   )}
                 </div>
               </Block>
+              )}
             </div>
           </div>
         </div>
       </article>
 
       {similar.length > 0 && (
-        <section aria-label="Similar homes" className="bg-sand py-24 md:py-36">
+        <section aria-label={isLand(p) || isCommercial(p) ? "Similar listings" : "Similar homes"} className="bg-sand py-24 md:py-36">
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -268,7 +299,7 @@ async function PropertyDetail({ params }: Props) {
                 </FadeUp>
                 <LineReveal
                   className="mt-6 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[1.05] font-normal text-olive"
-                  lines={["Similar", <em key="accent" className="text-clay italic">homes.</em>]}
+                  lines={["Similar", <em key="accent" className="text-clay italic">{isLand(p) || isCommercial(p) ? "listings." : "homes."}</em>]}
                 />
               </div>
               <FadeUp>
@@ -293,11 +324,17 @@ async function PropertyDetail({ params }: Props) {
         eyebrow="Enquire"
         tone={similar.length > 0 ? "linen" : "sand"}
         title={["Interested in", `${p.name}?`]}
-        text="Ask us for prices, floor plans or a site visit."
+        text={
+          isLand(p)
+            ? "Ask us for the layout plan, prices or a site visit."
+            : isCommercial(p)
+              ? `Ask us for the ${isRent(p) ? "lease terms" : "price"}, floor plans or a viewing.`
+              : "Ask us for prices, floor plans or a site visit."
+        }
         actions={
           <>
             <ButtonLink href={enquireHref(p)} arrow>
-              Enquire about this home
+              Enquire about this {listingNoun(p)}
             </ButtonLink>
             <a href={propertyWhatsApp(p)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline")}>
               <WhatsAppMark />

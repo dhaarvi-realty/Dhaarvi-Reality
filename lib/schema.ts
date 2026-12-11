@@ -1,10 +1,11 @@
-import type { Graph, Person, RealEstateAgent, WithContext } from "schema-dts";
+import type { Graph, Person, RealEstateAgent, Thing, WithContext } from "schema-dts";
 import type { Property } from "./types";
 import { settings } from "@/content/settings";
 import { founder } from "@/content/home";
 import { areas, areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 import { SITE_URL } from "./site";
+import { heroFacts, isCommercial, isLand, isRent, leaseTerms } from "./category";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const telephone = settings.phone.replace(/\s/g, "");
@@ -84,6 +85,68 @@ export function residence(p: Property): Graph {
           ...p.rera.map((r) => ({ "@type": "PropertyValue" as const, name: r.label ? `TS RERA (${r.label})` : "TS RERA", value: r.number })),
         ],
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Properties", item: `${SITE_URL}/properties` },
+          { "@type": "ListItem", position: 3, name: p.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Plots and commercial spaces: a Place with only the facts on file
+ * (lib/category heroFacts and lease terms), and an OfferForLease (monthly
+ * rent) or OfferForPurchase (price) only when that figure is given. Apartments and villas keep
+ * residence().
+ */
+export function listingSchema(p: Property): Graph {
+  if (!isLand(p) && !isCommercial(p)) return residence(p);
+  const area = areaBySlug(p.area);
+  const url = `${SITE_URL}/properties/${p.slug}`;
+  const placeId = `${url}#place`;
+  const seen = new Set<string>();
+  const props = [...heroFacts(p), ...leaseTerms(p)].filter((f) => !seen.has(f.label) && seen.add(f.label));
+  const rent = isRent(p) ? p.commercial?.rentPerMonth : undefined;
+  const sale = !isRent(p) && (p.priceMin || p.priceMax) ? { min: p.priceMin ?? p.priceMax!, max: p.priceMax ?? p.priceMin! } : undefined;
+  const offer: Thing[] =
+    rent || sale
+      ? [
+          {
+            "@type": rent ? "OfferForLease" : "OfferForPurchase",
+            "@id": `${url}#offer`,
+            itemOffered: { "@id": placeId },
+            offeredBy: { "@id": ORG_ID },
+            priceSpecification: rent
+              ? { "@type": "UnitPriceSpecification", price: rent, priceCurrency: "INR", unitCode: "MON" }
+              : { "@type": "PriceSpecification", minPrice: sale!.min, maxPrice: sale!.max, priceCurrency: "INR" },
+          },
+        ]
+      : [];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Place",
+        "@id": placeId,
+        name: p.name,
+        description: p.overview,
+        url,
+        ...(p.images?.length ? { image: p.images.map((i) => `${SITE_URL}${i.src}`) } : {}),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: p.locality,
+          addressLocality: area ? `${area.name}, ${area.city}` : settings.city,
+          addressRegion: "Telangana",
+          addressCountry: "IN",
+        },
+        ...(p.location ? { geo: { "@type": "GeoCoordinates", latitude: p.location.lat, longitude: p.location.lng } } : {}),
+        ...(props.length ? { additionalProperty: props.map((f) => ({ "@type": "PropertyValue" as const, name: f.label, value: f.value })) } : {}),
+      },
+      ...offer,
       {
         "@type": "BreadcrumbList",
         itemListElement: [

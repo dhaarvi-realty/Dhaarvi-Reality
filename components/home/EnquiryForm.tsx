@@ -10,7 +10,7 @@ import type * as EnquiryRules from "@/lib/enquiry";
 
 /** The zod validator loads on first focus or submit, keeping zod out of the page's initial JS. */
 const loadValidator = () => import("@/lib/enquiry").then((m) => m.parseEnquiry);
-import { PROPERTY_TYPES } from "@/lib/format";
+import { interestOptions } from "@/lib/category";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Select } from "@/components/ui/Select";
 import { buttonClass } from "@/components/ui/Button";
@@ -81,6 +81,11 @@ export function EnquiryForm({
     if (!p) return;
     if (!picked.current.interest) setInterest(p.type);
     if (!picked.current.area) setArea(p.area);
+  }, []);
+
+  // ?interest= pre-selects "Interested in", unless the visitor has already chosen.
+  const applyInterest = useCallback((value: string) => {
+    if (!picked.current.interest) setInterest(value);
   }, []);
 
   function clearProperty() {
@@ -205,7 +210,7 @@ export function EnquiryForm({
     >
       {fromUrl && (
         <Suspense fallback={null}>
-          <PropertyFromUrl onChange={applyProperty} />
+          <PropertyFromUrl onChange={applyProperty} onInterest={applyInterest} />
         </Suspense>
       )}
 
@@ -301,7 +306,8 @@ export function EnquiryForm({
           picked.current.interest = true;
           setInterest(v);
         }}
-        options={PROPERTY_TYPES.map(({ value, label }) => ({ value, label }))}
+        // Only types with listings ("Plots", "Commercial space" appear with the first listing).
+        options={interestOptions()}
       />
       <Select
         name="area"

@@ -1,13 +1,21 @@
+import { CATEGORY_PAGES, categoryNavLinks } from "@/lib/category";
+import type { Property } from "@/lib/types";
+
 export type NavLink = { label: string; href: string };
 
-/** Main navigation (SPEC section 3). */
-export const mainNav: NavLink[] = [
+/**
+ * Main navigation (SPEC section 3). "Plots" and "Commercial" appear only
+ * when that category has listings (lib/category.ts).
+ */
+export const mainNavFor = (list?: Property[]): NavLink[] => [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Apartments", href: "/properties?type=apartment" },
   { label: "Villas", href: "/properties?type=villa" },
+  ...categoryNavLinks(list),
   { label: "Contact", href: "/contact" },
 ];
+export const mainNav: NavLink[] = mainNavFor();
 
 export const enquireLink: NavLink = { label: "Enquire", href: "/contact" };
 
@@ -26,6 +34,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: "Apartments", href: "/properties?type=apartment" },
       { label: "Villas", href: "/properties?type=villa" },
+      ...categoryNavLinks(),
     ],
   },
 ];
@@ -37,4 +46,4 @@ export const legalNav: NavLink[] = [
 ];
 
 /** Routes that open on an olive hero, where the header starts transparent. */
-export const heroRoutes = ["/", "/contact", "/properties"];
+export const heroRoutes = ["/", "/contact", "/properties", ...Object.values(CATEGORY_PAGES).map((c) => c.path)];

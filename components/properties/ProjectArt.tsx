@@ -12,6 +12,8 @@ import { Photo } from "@/components/home/Photo";
  * and the project name in Cormorant. Fills its positioned parent and scales
  * its type with the container, so one component serves cards, featured rows
  * and the gallery. `zoom` adds the slow card-hover zoom to the watermark.
+ * Plots add a fine plot-grid motif, commercial spaces a row of building
+ * lines, in champagne hairlines above the text.
  */
 export function ProjectArt({
   property: p,
@@ -32,6 +34,7 @@ export function ProjectArt({
   className?: string;
 }) {
   const developer = developerBySlug(p.developer)?.name;
+  const motif = p.type === "Plot" ? "plot" : p.type === "Commercial" ? "commercial" : undefined;
   const area = areaBySlug(p.area)?.name;
   const eyebrow = [developer, area].filter(Boolean).join(" · ");
   // Last word in italic champagne, like the accent line of the big headings.
@@ -69,6 +72,7 @@ export function ProjectArt({
           className="h-auto w-full"
         />
       </div>
+      {motif && <Motif kind={motif} />}
       {/* Soft light from the top left so the field isn't flat */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,var(--olive-deep)_0%,transparent_60%)] opacity-60" />
       {/* Champagne inset frame */}
@@ -124,5 +128,71 @@ export function ProjectCover({
     <Photo image={cover} sizes={sizes} zoom={zoom} preload={preload} labelClass={labelClass} label={label} />
   ) : (
     <ProjectArt property={p} zoom={zoom} place={place} align={align} />
+  );
+}
+
+/**
+ * Small square category thumbnail (Home "Beyond homes" cards): olive field,
+ * champagne inset frame and the category motif, centred. Decorative. `zoom`
+ * adds the slow card-hover zoom to the motif (off with reduced motion).
+ */
+export function CategoryArt({ kind, zoom = false, className = "" }: { kind: "plot" | "commercial"; zoom?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={`relative isolate overflow-hidden rounded-sm bg-olive ${className}`}>
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,var(--olive-deep)_0%,transparent_60%)] opacity-60" />
+      <div
+        className={`absolute inset-0 grid place-items-center ${
+          zoom
+            ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-within:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-within:scale-100"
+            : ""
+        }`}
+      >
+        <Motif kind={kind} className="w-[62%] text-champagne opacity-70" />
+      </div>
+      <div className="pointer-events-none absolute inset-[6px] border border-champagne/35" />
+    </div>
+  );
+}
+
+/**
+ * Category motif in champagne hairlines, upper right inside the frame (the
+ * text sits at the bottom left). Plot: a layout of plots either side of a
+ * road. Commercial: building outlines with floor lines on a baseline.
+ */
+function Motif({ kind, className }: { kind: "plot" | "commercial"; className?: string }) {
+  const common =
+    className ??
+    "pointer-events-none absolute top-[clamp(1.25rem,7cqw,3.5rem)] right-[clamp(1.25rem,7cqw,3.5rem)] -z-[5] w-[52%] text-champagne opacity-40";
+  if (kind === "plot") {
+    const plots: { x: number; y: number }[] = [];
+    for (let c = 0; c < 6; c++) for (const y of [0, 42, 104, 146]) plots.push({ x: c * 40, y });
+    return (
+      <svg aria-hidden viewBox="-1 -1 242 190" className={common} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke">
+        {plots.map((r) => (
+          <rect key={`${r.x}-${r.y}`} x={r.x} y={r.y} width="36" height="38" vectorEffect="non-scaling-stroke" />
+        ))}
+        <path d="M0 88h240M0 98h240" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+      </svg>
+    );
+  }
+  const towers = [
+    { x: 0, w: 44, h: 110 },
+    { x: 52, w: 36, h: 170 },
+    { x: 96, w: 52, h: 140 },
+    { x: 156, w: 34, h: 186 },
+    { x: 198, w: 42, h: 96 },
+  ];
+  return (
+    <svg aria-hidden viewBox="-1 -1 242 192" className={common} fill="none" stroke="currentColor" strokeWidth="1">
+      {towers.map((t) => (
+        <g key={t.x}>
+          <rect x={t.x} y={190 - t.h} width={t.w} height={t.h} vectorEffect="non-scaling-stroke" />
+          {Array.from({ length: Math.floor(t.h / 16) - 1 }, (_, i) => (
+            <path key={i} d={`M${t.x + 6} ${190 - t.h + 14 + i * 16}h${t.w - 12}`} strokeOpacity="0.6" vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+      ))}
+      <path d="M-1 190h242" vectorEffect="non-scaling-stroke" />
+    </svg>
   );
 }

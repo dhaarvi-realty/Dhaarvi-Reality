@@ -10,7 +10,7 @@ import {
   type FacetKey,
   filterLabel,
   filterProperties,
-  FILTER_KEYS,
+  readFilters,
   nearestAlternatives,
   resultsSummary,
 } from "@/lib/filters";
@@ -35,9 +35,8 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const filters: PropertyFilters = Object.fromEntries(
-    FILTER_KEYS.map((k) => [k, params.get(k) ?? undefined]).filter(([, v]) => v),
-  );
+  // Normalised (?type=Apartment → apartment); the address is corrected below.
+  const filters: PropertyFilters = readFilters((k) => params.get(k));
   const on = availableFilters(properties);
   const results = filterProperties(properties, filters);
   const active = activeFacets(filters, on);
@@ -59,6 +58,25 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
     },
     [params, replace],
   );
+
+  // A link with ?type=Apartment, ?type=villas or ?area=Kokapet: rewrite the
+  // address to the canonical values (an unknown type is dropped), so the URL,
+  // the chips and the dropdowns agree.
+  useEffect(() => {
+    const clean = readFilters((k) => params.get(k));
+    const next = new URLSearchParams(params.toString());
+    let changed = false;
+    for (const k of ["type", "area", "developer"] as const) {
+      const raw = params.get(k);
+      if (raw === null) continue;
+      const v = clean[k];
+      if (v === raw) continue;
+      changed = true;
+      if (v) next.set(k, v);
+      else next.delete(k);
+    }
+    if (changed) replace(next);
+  }, [params, replace]);
 
   // Search text: typed into local state, written to the URL after a pause.
   // `sentQ` is the last value this component wrote, so a URL change from
@@ -88,10 +106,17 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
 
   const setFilter = useCallback(
     (key: keyof PropertyFilters, value: string) => {
-      setParam(key, value);
+      if (key === "deal") {
+        // Sale and rent budgets are different bands: a change of deal clears the budget.
+        const next = new URLSearchParams(params.toString());
+        if (value) next.set("deal", value);
+        else next.delete("deal");
+        next.delete("budget");
+        replace(next);
+      } else setParam(key, value);
       track("filter_change", { filter: key, value: value || "any" });
     },
-    [setParam],
+    [params, replace, setParam],
   );
 
   const remove = (key: FacetKey) => {
