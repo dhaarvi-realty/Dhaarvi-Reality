@@ -18,8 +18,8 @@ export type Settings = {
 };
 
 export const settings: Settings = {
-  phone: "+91 91603 04234",
-  whatsapp: "919160304234",
+  phone: "+91 95815 88858",
+  whatsapp: "919581588858",
   city: "Hyderabad",
   socials: [],
 };
