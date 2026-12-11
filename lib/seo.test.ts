@@ -10,8 +10,8 @@ import sitemap from "@/app/sitemap";
 import { robotsRules } from "@/app/robots";
 import { jsonLdText } from "@/components/seo/JsonLd";
 import { SITE_URL } from "./site";
-import { founderPerson, realEstateAgent, residence } from "./schema";
-import { CATEGORY_SEO } from "./seo";
+import { founderPerson, realEstateAgent, residence, webSite } from "./schema";
+import { CATEGORY_SEO, CONTENT_UPDATED } from "./seo";
 import {
   LAUNCHING,
   NOT_FOUND,
@@ -128,6 +128,12 @@ describe("sitemap.xml and robots.txt", () => {
     expect(urls.some((u) => u.includes("/tokens"))).toBe(false);
   });
 
+  it("21 URLs on the apex, every lastmod 2026-12-12 or later", () => {
+    expect(CONTENT_UPDATED).toBe("2026-12-12");
+    expect(entries).toHaveLength(21);
+    for (const e of entries) expect(new Date(e.lastModified!).getTime()).toBeGreaterThanOrEqual(Date.parse("2026-12-12"));
+  });
+
   it("gives every entry a valid lastModified", () => {
     for (const e of entries) expect(Number.isNaN(new Date(e.lastModified!).getTime())).toBe(false);
   });
@@ -176,8 +182,13 @@ describe("titles and descriptions", () => {
     expect(PAGES.about.description).toMatch(/Dhaarvi Realty.*Hyderabad.*5\+ years.*80\+ client deals/);
   });
 
-  it("Home: brand, Hyderabad and what we do", () => {
-    expect(PAGES.home.title).toMatch(/^Dhaarvi Realty .*apartments and villas.*Hyderabad/i);
+  it("Home: brand, Hyderabad and all four categories; title ≤ 60, description 120–160, from the data", () => {
+    expect(PAGES.home.title).toBe("Dhaarvi Realty · Hyderabad Flats, Villas, Plots, Commercial");
+    expect(PAGES.home.title.length).toBeLessThanOrEqual(60);
+    const d = PAGES.home.description;
+    expect(d.length).toBeGreaterThanOrEqual(120);
+    expect(d.length).toBeLessThanOrEqual(160);
+    expect(d).toMatch(/^Dhaarvi Realty, authorised sales partner: \d+ apartment projects and \d+ with villas across 5 Hyderabad areas, plus plots and commercial spaces/);
   });
 
   it.each(properties.map((p) => [p.slug, p] as const))("%s: title format and facts from content", (_, p) => {
@@ -206,6 +217,18 @@ describe("JSON-LD", () => {
   const options = { documentLoader, safe: true } as unknown as Options.Expand;
   const parse = async (data: object) => (await jsonld.expand(JSON.parse(jsonLdText(data)), options)) as Node[];
   const S = (term: string) => `https://schema.org/${term}`;
+
+  it("Home WebSite parses: name, alternateName, url, published by the agent", async () => {
+    const [site] = await parse(webSite());
+    expect(site["@type"]).toEqual([S("WebSite")]);
+    expect(site["@id"]).toBe("https://dhaarvirealty.in/#website");
+    expect(site[S("name")]).toEqual([{ "@value": "Dhaarvi Realty" }]);
+    expect(site[S("alternateName")]).toEqual([{ "@value": "Dhaarvi Realty Hyderabad" }]);
+    expect(site[S("url")]).toEqual([{ "@value": "https://dhaarvirealty.in" }]);
+    expect(site[S("publisher")]).toEqual([{ "@id": "https://dhaarvirealty.in/#organization" }]);
+    const [agent] = await parse(realEstateAgent());
+    expect(agent["@id"]).toBe("https://dhaarvirealty.in/#organization");
+  });
 
   it("Home RealEstateAgent parses and carries only the agreed fields", async () => {
     const [agent] = await parse(realEstateAgent());

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import type { Property } from "./types";
 import { SITE_URL } from "./site";
 import { formatRent, placeLine, plural } from "./format";
-import { approvalLabel, CATEGORY_PAGES, hasListings, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory } from "./category";
+import { approvalLabel, CATEGORY_PAGES, hasListings, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory, homeCategoriesIntro } from "./category";
 import { heroImages } from "./category-hero";
 import { settings } from "@/content/settings";
-import { clientFacts, hero } from "@/content/home";
+import { clientFacts } from "@/content/home";
 import { areaBySlug } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 
@@ -34,7 +34,7 @@ export function canonicalUrl(path: string): string {
 }
 
 /** Date the listed content last changed. Bump it when pages or projects change (sitemap lastModified). */
-export const CONTENT_UPDATED = "2026-12-10";
+export const CONTENT_UPDATED = "2026-12-12";
 
 type PageSeo = { path: string; title: string; description: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
@@ -44,8 +44,11 @@ const phone = settings.phone;
 export const PAGES = {
   home: {
     path: "/",
-    title: `${SITE_NAME} · Apartments and villas in Hyderabad`,
-    description: `${SITE_NAME}: ${hero.intro}`,
+    // ≤ 60 characters: "Flats" (the usual Indian word for apartments) leaves room for all four.
+    title: `${SITE_NAME} · Hyderabad Flats, Villas, Plots, Commercial`,
+    // From the listings: "Dhaarvi Realty, authorised sales partner: 9 apartment projects and 2 with
+    // villas across 5 Hyderabad areas, plus plots and commercial spaces on request."
+    description: `${SITE_NAME}, authorised sales partner: ${homeCategoriesIntro()}`,
     priority: 1,
     changeFrequency: "weekly",
   },

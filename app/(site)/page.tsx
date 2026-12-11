@@ -15,7 +15,7 @@ import { Process } from "@/components/home/Process";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Enquiry } from "@/components/home/Enquiry";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { realEstateAgent } from "@/lib/schema";
+import { realEstateAgent, webSite } from "@/lib/schema";
 import { getTestimonials } from "@/lib/testimonials";
 
 export const metadata: Metadata = pageMetadata(PAGES.home);
@@ -25,6 +25,7 @@ export default async function HomePage() {
   const testimonials = await getTestimonials();
   return (
     <>
+      <JsonLd data={webSite()} />
       <JsonLd data={realEstateAgent()} />
       <IntroLoader />
       <Hero slides={heroSlides} intro={hero.intro} stat={heroStat} />
