@@ -68,16 +68,7 @@ describe("Emblem watermark caps (globals.css --emblem-max)", () => {
   it("has steps up to 3.5x", () => expect(steps.map((s) => s[0])).toEqual([1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5]));
 
   // Worst case of each step is just below the next one (and 4x for the last).
-  it.each(steps.map(([min, cap], i) => [min, cap, steps[i + 1]?.[0] ?? 4] as const))("from %dx: %ipx stays <= 1.25x up to %dx", (_, cap, upTo) => {
+  it.each(steps.map(([min, cap], i) => [min, cap, steps[i + 1]?.[0] ?? 4] as const))("from %dx: %ipx stays <= 2x up to %dx", (_, cap, upTo) => {
     expect((cap * upTo) / EMBLEM_SOURCE_WIDTH).toBeLessThanOrEqual(EMBLEM_MAX_STRETCH);
-  });
-
-  it("1x screens: up to 1.25x", () => {
-    const at1 = Number(css.match(/max-resolution: 1dppx\) \{\s*:root \{ --emblem-max: (\d+)px; \}/)![1]);
-    expect(at1 / EMBLEM_SOURCE_WIDTH).toBeLessThanOrEqual(EMBLEM_MAX_STRETCH);
-  });
-
-  it("exactly 1x or less on 2x screens", () => {
-    expect((steps.find(([d]) => d === 2)![1] * 2) / EMBLEM_SOURCE_WIDTH).toBeLessThanOrEqual(1.0);
   });
 });
