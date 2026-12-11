@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Category heroes + project spotlight — review</title>
+<style>
+body{margin:0;background:#FAF7F2;color:#2F2A26;font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:48px 24px 96px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#3E4A42}
+h1{font-size:48px;line-height:1.05;margin:0 0 8px}h2{font-size:32px;margin:64px 0 8px}h3{font-size:24px;margin:32px 0 8px}
+.note{background:#EFE6D8;padding:16px 20px;border-radius:2px}
+.shots{display:grid;grid-template-columns:1fr 1.4fr 2.4fr;gap:16px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 2.4fr;gap:16px;align-items:start}
+figure{margin:0}figure img{width:100%;display:block;border:1px solid rgba(47,42,38,.12)}figcaption{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B5950;margin-top:6px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{padding:4px 10px;border-bottom:1px solid rgba(47,42,38,.12);text-align:left;vertical-align:top}
+pre{background:#fff;padding:16px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+ul li{margin:4px 0}
+@media(max-width:800px){.shots,.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Category heroes: /apartments, /villas + project spotlight</h1>
+<p class="note">Branch <code>feat/category-heroes</code>, draft PR into dev. Not for Saturday's launch. Production data: Apartments and Villas get pages; Plots and Commercial stay 404 until a real listing exists (their illustrated heroes are shown below with dev-only samples). Nothing here invents a listing, price, size, approval number or image: every caption, developer name and fact is read from <code>content/properties.ts</code>.</p>
+
+<h2>What changed</h2>
+<ul>
+<li><strong>Project spotlight</strong> (photo hero, Apartments and Villas): each slide is a real project with a caption on a solid olive panel: project name, developer, area, one key fact (BHK range, else possession year) and “View project →” to its page. The caption changes with the slide; all captions share one grid cell, so nothing shifts.</li>
+<li>Clickable <strong>progress lines</strong> under the frame (as on Home), pause button, ← → keys. Paused on hover, keyboard focus, hidden tab and when the frame is off screen. <strong>Reduced motion</strong>: no autoplay or timer, first project shown, captions visible, dots to switch.</li>
+<li>Lower left (desktop) / below (phone, tablet): eyebrow, two-line headline, developer line from the data (“From Prestige Group, Godrej Properties, Brigade Group and 2 more.”), the facts (project count, then BHK range · sizes · possession years, each only when <em>every</em> listing in the category has it, same rule for all four categories; today “9 projects · 2–4 BHK” and “2 projects”), primary <strong>“See all 9 apartments ↓”</strong> (smooth-scrolls to the filter panel and grid) and a quiet <strong>Enquire</strong> link. No other buttons.</li>
+<li><strong>Phone order</strong>: image, caption, progress lines, headline, developer line, facts, button.</li>
+<li><strong>Area chips removed</strong> from both heroes; location lives only in the filter panel.</li>
+<li>Descriptions say “from shortlist to booking” (test-enforced: no keys, handover or registration claims).</li>
+<li><strong>/properties?type=</strong>: stays an in-page filter with /properties as its own static canonical (the same as dev). /apartments and /villas are found through the internal links (header, footer, Home cards, search) and the sitemap. <code>proxy.ts</code> is identical to dev.</li>
+</ul>
+
+<h2>/apartments (production data)</h2>
+<div class="shots"><figure><a href="category-heroes-qa/prod-apartments-390.webp"><img src="category-heroes-qa/prod-apartments-390.webp" alt="/apartments production at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="category-heroes-qa/prod-apartments-768.webp"><img src="category-heroes-qa/prod-apartments-768.webp" alt="/apartments production at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="category-heroes-qa/prod-apartments-1440.webp"><img src="category-heroes-qa/prod-apartments-1440.webp" alt="/apartments production at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<h3>Each slide (paused via its progress line)</h3>
+<div class="two"><figure><a href="category-heroes-qa/spot-slide2-390.webp"><img src="category-heroes-qa/spot-slide2-390.webp" alt="Spotlight slide 2 at 390px" loading="lazy"></a><figcaption>Slide 2 · 390px</figcaption></figure><figure><a href="category-heroes-qa/spot-slide2-1440.webp"><img src="category-heroes-qa/spot-slide2-1440.webp" alt="Spotlight slide 2 at 1440px" loading="lazy"></a><figcaption>Slide 2 · 1440px</figcaption></figure></div>
+<div class="two" style="margin-top:16px"><figure><a href="category-heroes-qa/spot-slide3-390.webp"><img src="category-heroes-qa/spot-slide3-390.webp" alt="Spotlight slide 3 at 390px" loading="lazy"></a><figcaption>Slide 3 · 390px</figcaption></figure><figure><a href="category-heroes-qa/spot-slide3-1440.webp"><img src="category-heroes-qa/spot-slide3-1440.webp" alt="Spotlight slide 3 at 1440px" loading="lazy"></a><figcaption>Slide 3 · 1440px</figcaption></figure></div>
+<h3>Reduced motion: dots, keyboard focus, second project chosen with →</h3><figure><img src="category-heroes-qa/spot-reduced-1440.webp" alt="Reduced motion spotlight at 1440px" loading="lazy"></figure>
+
+<h2>/villas (production data)</h2>
+<p>One slide: only Southwoods has a villa render that fits the frame within 1.25× (no villa-only Prestige City render exists; Southwoods 2 is the clubhouse and 3 is too short). With one slide there are no progress lines.</p>
+<div class="shots"><figure><a href="category-heroes-qa/prod-villas-390.webp"><img src="category-heroes-qa/prod-villas-390.webp" alt="/villas production at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="category-heroes-qa/prod-villas-768.webp"><img src="category-heroes-qa/prod-villas-768.webp" alt="/villas production at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="category-heroes-qa/prod-villas-1440.webp"><img src="category-heroes-qa/prod-villas-1440.webp" alt="/villas production at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+
+<h2>/plots and /commercial: dev samples only</h2>
+<p>Illustrated hero (original line drawing, Enquire + WhatsApp), now without area chips. In production both are 404.</p>
+<div class="shots"><figure><a href="category-heroes-qa/dev-plots-390.webp"><img src="category-heroes-qa/dev-plots-390.webp" alt="/plots dev sample at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="category-heroes-qa/dev-plots-768.webp"><img src="category-heroes-qa/dev-plots-768.webp" alt="/plots dev sample at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="category-heroes-qa/dev-plots-1440.webp"><img src="category-heroes-qa/dev-plots-1440.webp" alt="/plots dev sample at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+<div class="shots"><figure><a href="category-heroes-qa/dev-commercial-390.webp"><img src="category-heroes-qa/dev-commercial-390.webp" alt="/commercial dev sample at 390px" loading="lazy"></a><figcaption>390px</figcaption></figure><figure><a href="category-heroes-qa/dev-commercial-768.webp"><img src="category-heroes-qa/dev-commercial-768.webp" alt="/commercial dev sample at 768px" loading="lazy"></a><figcaption>768px</figcaption></figure><figure><a href="category-heroes-qa/dev-commercial-1440.webp"><img src="category-heroes-qa/dev-commercial-1440.webp" alt="/commercial dev sample at 1440px" loading="lazy"></a><figcaption>1440px</figcaption></figure></div>
+
+<h2>Behaviour (production build)</h2>
+<pre>PASS  390: autoplay after 7s, caption follows (The Prestige City → Prestige Golden Grove)
+PASS  390: "View project" links the shown project (/properties/prestige-golden-grove)
+PASS  390: progress line 3 → Brigade Barcelona
+PASS  390: only slide 3 visible after the fade (0,0,1)
+PASS  390: hover pauses (still Brigade Barcelona after 8s)
+PASS  390: data-paused while hovered
+PASS  390: paused when scrolled off screen
+PASS  390: "See all" scrolls to the listings (section top at 96px)
+PASS  1440: autoplay after 7s, caption follows (The Prestige City → Prestige Golden Grove)
+PASS  1440: "View project" links the shown project (/properties/prestige-golden-grove)
+PASS  1440: progress line 3 → Brigade Barcelona
+PASS  1440: only slide 3 visible after the fade (0,0,1)
+PASS  1440: hover pauses (still Brigade Barcelona after 8s)
+PASS  1440: data-paused while hovered
+PASS  1440: paused when scrolled off screen
+PASS  1440: "See all" scrolls to the listings (section top at 97px)
+PASS  reduced motion: no autoplay (first project after 8.5s)
+PASS  reduced motion: 3 dots, no timers
+PASS  reduced motion: no pause button (nothing moves)
+PASS  reduced motion: a dot switches project, caption shown
+
+ALL PASS</pre>
+
+<h2>Stretch rule: device pixels per source pixel (≤ 1.25)</h2>
+<table><tr><th>Route</th><th>Width</th><th>Image</th><th>Frame</th><th>1×</th><th>2×</th></tr><tr><td>/apartments</td><td>390</td><td>the-prestige-city/1.webp</td><td>366×422</td><td>0.391</td><td>0.781</td></tr><tr><td>/apartments</td><td>390</td><td>prestige-golden-grove/1.webp</td><td>366×422</td><td>0.391</td><td>0.781</td></tr><tr><td>/apartments</td><td>390</td><td>brigade-barcelona/1.webp</td><td>366×422</td><td>0.303</td><td>0.605</td></tr><tr><td>/apartments</td><td>768</td><td>the-prestige-city/1.webp</td><td>688×520</td><td>0.481</td><td>0.963</td></tr><tr><td>/apartments</td><td>768</td><td>prestige-golden-grove/1.webp</td><td>688×520</td><td>0.481</td><td>0.963</td></tr><tr><td>/apartments</td><td>768</td><td>brigade-barcelona/1.webp</td><td>688×520</td><td>0.382</td><td>0.764</td></tr><tr><td>/apartments</td><td>1440</td><td>the-prestige-city/1.webp</td><td>1112×672</td><td>0.622</td><td>1.244</td></tr><tr><td>/apartments</td><td>1440</td><td>prestige-golden-grove/1.webp</td><td>1112×672</td><td>0.622</td><td>1.244</td></tr><tr><td>/apartments</td><td>1440</td><td>brigade-barcelona/1.webp</td><td>1112×672</td><td>0.618</td><td>1.236</td></tr><tr><td>/villas</td><td>390</td><td>vaishnaoi-southwoods/1.webp</td><td>366×422</td><td>0.391</td><td>0.781</td></tr><tr><td>/villas</td><td>768</td><td>vaishnaoi-southwoods/1.webp</td><td>688×520</td><td>0.481</td><td>0.963</td></tr><tr><td>/villas</td><td>1440</td><td>vaishnaoi-southwoods/1.webp</td><td>1112×672</td><td>0.622</td><td>1.244</td></tr></table>
+
+<h2>Contrast over every slide (WCAG ratio, lightest pixel behind the text)</h2>
+<p>Below 1024px the text sits on solid olive (no photo behind it); the caption is always on a solid olive panel (linen 8.68, champagne 6.32, sand 7.5 on olive).</p>
+<table><tr><th>Route</th><th>Width</th><th>Slide</th><th>Headline</th><th>Accent</th><th>Eyebrow</th><th>Developers</th><th>Facts</th><th>Enquire</th></tr><tr><td>/apartments</td><td>390</td><td>the-prestige-city/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>390</td><td>prestige-golden-grove/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>390</td><td>brigade-barcelona/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>768</td><td>the-prestige-city/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>768</td><td>prestige-golden-grove/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>768</td><td>brigade-barcelona/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/apartments</td><td>1440</td><td>the-prestige-city/1.webp</td><td>5.73</td><td>5.29</td><td>5.17</td><td>7.16</td><td>6.22</td><td>6.22</td></tr><tr><td>/apartments</td><td>1440</td><td>prestige-golden-grove/1.webp</td><td>5.84</td><td>5.65</td><td>5.7</td><td>7.17</td><td>6.22</td><td>6.22</td></tr><tr><td>/apartments</td><td>1440</td><td>brigade-barcelona/1.webp</td><td>6.9</td><td>5.62</td><td>5.27</td><td>7.26</td><td>6.22</td><td>6.22</td></tr><tr><td>/villas</td><td>390</td><td>vaishnaoi-southwoods/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/villas</td><td>768</td><td>vaishnaoi-southwoods/1.webp</td><td>8.68</td><td>6.32</td><td>6.32</td><td>7.5</td><td>6.32</td><td>6.32</td></tr><tr><td>/villas</td><td>1440</td><td>vaishnaoi-southwoods/1.webp</td><td>5.03</td><td>5.37</td><td>5.8</td><td>7.39</td><td>6.23</td><td>6.22</td></tr></table>
+
+<h2>Page checks</h2>
+<table><tr><th>Data</th><th>Route</th><th>Width</th><th>Status</th><th>Hero</th><th>CLS (scripted run)</th><th>Overflow px</th><th>LCP element</th></tr><tr><td>production</td><td>/apartments</td><td>390</td><td>200</td><td>photo</td><td>0.001</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>production</td><td>/apartments</td><td>768</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>production</td><td>/apartments</td><td>1440</td><td>200</td><td>photo</td><td>0.001</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>production</td><td>/villas</td><td>390</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>production</td><td>/villas</td><td>768</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>production</td><td>/villas</td><td>1440</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>production</td><td>/plots</td><td>390</td><td>404</td><td>none</td><td>0</td><td>–</td><td>P The page you were lookin</td></tr><tr><td>production</td><td>/plots</td><td>768</td><td>404</td><td>none</td><td>0</td><td>–</td><td>IMG  /brand/emblem-gold.png</td></tr><tr><td>production</td><td>/plots</td><td>1440</td><td>404</td><td>none</td><td>0</td><td>–</td><td>IMG  /brand/emblem-gold.png</td></tr><tr><td>production</td><td>/commercial</td><td>390</td><td>404</td><td>none</td><td>0</td><td>–</td><td>P The page you were lookin</td></tr><tr><td>production</td><td>/commercial</td><td>768</td><td>404</td><td>none</td><td>0</td><td>–</td><td>IMG  /brand/emblem-gold.png</td></tr><tr><td>production</td><td>/commercial</td><td>1440</td><td>404</td><td>none</td><td>0</td><td>–</td><td>IMG  /brand/emblem-gold.png</td></tr><tr><td>dev samples</td><td>/apartments</td><td>390</td><td>200</td><td>photo</td><td>0.001</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>dev samples</td><td>/apartments</td><td>768</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>dev samples</td><td>/apartments</td><td>1440</td><td>200</td><td>photo</td><td>0.001</td><td>0</td><td>IMG  /projects/the-prestige-city/1.webp</td></tr><tr><td>dev samples</td><td>/villas</td><td>390</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>dev samples</td><td>/villas</td><td>768</td><td>200</td><td>photo</td><td>0.001</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>dev samples</td><td>/villas</td><td>1440</td><td>200</td><td>photo</td><td>0</td><td>0</td><td>IMG  /projects/vaishnaoi-southwoods/1.webp</td></tr><tr><td>dev samples</td><td>/plots</td><td>390</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>P Tell us the plot size, a</td></tr><tr><td>dev samples</td><td>/plots</td><td>768</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>P Tell us the plot size, a</td></tr><tr><td>dev samples</td><td>/plots</td><td>1440</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>SPAN across Hyderabad.</td></tr><tr><td>dev samples</td><td>/commercial</td><td>390</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>P Tell us the size, area a</td></tr><tr><td>dev samples</td><td>/commercial</td><td>768</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>P Tell us the size, area a</td></tr><tr><td>dev samples</td><td>/commercial</td><td>1440</td><td>200</td><td>illustrated</td><td>0</td><td>0</td><td>SPAN Commercial spaces</td></tr></table>
+<p>The scripted run scrolls and clicks for its contrast passes; CLS on clean loads (3 per width, staying through a slide change):</p>
+<pre>/apartments 390: 0 0 0
+/apartments 768: 0 0 0
+/apartments 1440: 0 0 0
+/villas 390: 0 0 0
+/villas 768: 0 0 0
+/villas 1440: 0 0 0</pre>
+
+<h2>SEO: canonical and description in &lt;head&gt;, and the sitemap</h2>
+<pre>/properties                                Mozilla/5 200 | head: desc=1 canonical=/properties
+/properties                                Googlebot 200 | head: desc=1 canonical=/properties
+/properties?type=apartment                 Mozilla/5 200 | head: desc=1 canonical=/properties
+/properties?type=apartment                 Googlebot 200 | head: desc=1 canonical=/properties
+/properties?type=Villa&amp;area=mamidipally    Mozilla/5 200 | head: desc=1 canonical=/properties
+/properties?type=Villa&amp;area=mamidipally    Googlebot 200 | head: desc=1 canonical=/properties
+/apartments                                Mozilla/5 200 | head: desc=1 canonical=/apartments
+/apartments                                Googlebot 200 | head: desc=1 canonical=/apartments
+/villas                                    Mozilla/5 200 | head: desc=1 canonical=/villas
+/villas                                    Googlebot 200 | head: desc=1 canonical=/villas
+/properties-by-type/apartment              Mozilla/5 404 | head: desc=1 canonical=
+/properties-by-type/apartment              Googlebot 404 | head: desc=1 canonical=
+/plots                                     Mozilla/5 404 | head: desc=0 canonical=
+/plots                                     Googlebot 404 | head: desc=0 canonical=
+
+&lt;loc>https://dhaarvirealty.in/properties&lt;/loc>
+&lt;loc>https://dhaarvirealty.in/apartments&lt;/loc>
+&lt;loc>https://dhaarvirealty.in/villas&lt;/loc></pre>
+<h3>/properties?type= in a browser (header, results, canonical, in-page Type changes)</h3>
+<pre>390 /properties                                {"url":"/properties","header":"bg-transparent","summary":"10 residences","canonical":"/properties"}
+390 /properties?type=apartment                 {"url":"/properties?type=apartment","header":"bg-transparent","summary":"9 apartments","canonical":"/properties"}
+390 /properties?type=Villa&amp;area=mamidipally    {"url":"/properties?type=villa&amp;area=mamidipally","header":"bg-transparent","summary":"1 villa in Mamidipally – RGIA Road","canonical":"/properties"}
+390 console errors: none
+1440 /properties                                {"url":"/properties","header":"bg-transparent","summary":"10 residences","canonical":"/properties"}
+1440 /properties?type=apartment                 {"url":"/properties?type=apartment","header":"bg-transparent","summary":"9 apartments","canonical":"/properties"}
+1440 /properties?type=Villa&amp;area=mamidipally    {"url":"/properties?type=villa&amp;area=mamidipally","header":"bg-transparent","summary":"1 villa in Mamidipally – RGIA Road","canonical":"/properties"}
+1440 console errors: none
+in-page Type: /properties → Apartment                ["/properties?type=apartment","9 apartments","/properties"]
+in-page Type: /properties?type=apartment → Villa     ["/properties?type=villa","2 villas","/properties"]
+in-page Type: /properties?type=apartment → Any       ["/properties","10 residences","/properties"]
+console errors: none</pre>
+
+<h2>Lighthouse (mobile), median of 3: dev vs this branch</h2>
+<p>Both production builds on localhost. SEO is capped on both because every non-production host sends <code>X-Robots-Tag: noindex</code> on purpose (is-crawlable); no other SEO audit fails.</p>
+<pre>dev /properties?type=apartment   perf 99 (runs 99/100/97)  a11y 100  bp 100  seo 69  LCP 1665ms  TBT 112ms  CLS 0.000
+branch /apartments               perf 99 (runs 99/99/99)  a11y 100  bp 100  seo 69  LCP 1962ms  TBT 44ms  CLS 0.000
+dev /properties?type=villa       perf 100 (runs 100/100/100)  a11y 100  bp 100  seo 69  LCP 1668ms  TBT 35ms  CLS 0.000
+branch /villas                   perf 97 (runs 97/97/97)  a11y 100  bp 100  seo 69  LCP 2634ms  TBT 26ms  CLS 0.000
+dev /properties                  perf 100 (runs 100/100/96)  a11y 100  bp 100  seo 69  LCP 1666ms  TBT 39ms  CLS 0.000
+branch /properties               perf 100 (runs 100/100/100)  a11y 100  bp 100  seo 69  LCP 1665ms  TBT 47ms  CLS 0.000
+failing SEO audits br-props-1: is-crawlable
+failing SEO audits br-apt-1: is-crawlable
+failing SEO audits br-villa-1: is-crawlable
+failing SEO audits dev-props-1: is-crawlable</pre>
+
+<h2>Facts left out today, and why</h2>
+<ul>
+<li><strong>Apartments</strong>: sizes are missing on 5 of 9 projects (The Prestige City, Godrej Regal Pavilion, Godrej Epoque, Godrej Brooklyn Avenue, Brigade Barcelona), and Godrej Epoque has no possession year, so only “9 projects · 2–4 BHK” shows.</li>
+<li><strong>Villas</strong>: The Prestige City's BHKs are its apartments (its villa configurations aren't listed), and neither villa project has sizes; Vaishnaoi Southwoods has no possession year. Only “2 projects” shows.</li>
+<li>Filling in those fields in <code>content/properties.ts</code> brings the facts back without code changes. Each slide's caption still shows that project's own BHK range or possession year.</li>
+</ul>
+</main></body></html>

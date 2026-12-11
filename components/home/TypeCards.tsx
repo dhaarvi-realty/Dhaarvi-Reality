@@ -51,7 +51,9 @@ function TypeCard({
   );
 }
 
-const BEYOND: { category: PageCategory; title: string }[] = [
+type Beyond = Extract<PageCategory, "plot" | "commercial">;
+
+const BEYOND: { category: Beyond; title: string }[] = [
   { category: "plot", title: "Plots" },
   { category: "commercial", title: "Commercial" },
 ];
@@ -64,7 +66,7 @@ const BEYOND: { category: PageCategory; title: string }[] = [
  * WhatsApp link sits above it (never nested). data-track* name the links for
  * GA4; WhatsApp clicks already send whatsapp_click with this placement.
  */
-function BeyondCard({ category, title }: { category: PageCategory; title: string }) {
+function BeyondCard({ category, title }: { category: Beyond; title: string }) {
   const count = categoryCountLine(category);
   const line = count ?? "Tell us your size, area and budget";
   return (
@@ -123,7 +125,7 @@ export function TypeCards() {
         </div>
         <div className="lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <TypeCard
-            href="/properties?type=apartment"
+            href={CATEGORY_PAGES.apartment.path}
             title="Apartments"
             count={countByType("Apartment")}
             image={homeTypes.apartments}
@@ -133,7 +135,7 @@ export function TypeCards() {
         </div>
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-6">
           <TypeCard
-            href="/properties?type=villa"
+            href={CATEGORY_PAGES.villa.path}
             title="Villas"
             count={countByType("Villa")}
             image={homeTypes.villas}

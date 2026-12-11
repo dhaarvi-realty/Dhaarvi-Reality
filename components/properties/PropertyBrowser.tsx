@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { Property, PropertyFilters } from "@/lib/types";
+import type { Category, Property, PropertyFilters } from "@/lib/types";
+import { categoryPath, listingsIn } from "@/lib/category";
 import {
   activeFacets,
   availableFilters,
@@ -30,16 +31,28 @@ const DEBOUNCE_MS = 300;
  * grid re-flows with Framer `layout`. Reads useSearchParams, so the page
  * renders it inside <Suspense> with <PropertyBrowserFallback> (all listings).
  */
-export function PropertyBrowser({ properties }: { properties: Property[] }) {
+/**
+ * Which filters show. On a category page: those with data in that category
+ * (no Buy/Rent on /plots, where everything is for sale), plus Type, which
+ * switches page.
+ */
+function filtersOn(properties: Property[], category?: Category) {
+  return category ? { ...availableFilters(listingsIn(category, properties)), type: true } : availableFilters(properties);
+}
+
+export function PropertyBrowser({ properties, category }: { properties: Property[]; category?: Category }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   // Normalised (?type=Apartment → apartment); the address is corrected below.
-  const filters: PropertyFilters = readFilters((k) => params.get(k));
-  const on = availableFilters(properties);
+  // On a category page (/apartments …) the type comes from the page, not the URL.
+  const parsed = readFilters((k) => params.get(k));
+  const filters: PropertyFilters = category ? { ...parsed, type: category } : parsed;
+  const on = filtersOn(properties, category);
   const results = filterProperties(properties, filters);
-  const active = activeFacets(filters, on);
+  // The page's own type is not a removable chip (the Type select switches page instead).
+  const active = activeFacets(filters, on).filter((a) => !(category && a.key === "type"));
 
   const replace = useCallback(
     (next: URLSearchParams) => {
@@ -66,7 +79,12 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
     const clean = readFilters((k) => params.get(k));
     const next = new URLSearchParams(params.toString());
     let changed = false;
+    if (category && params.has("type")) {
+      next.delete("type");
+      changed = true;
+    }
     for (const k of ["type", "area", "developer"] as const) {
+      if (category && k === "type") continue;
       const raw = params.get(k);
       if (raw === null) continue;
       const v = clean[k];
@@ -76,7 +94,7 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
       else next.delete(k);
     }
     if (changed) replace(next);
-  }, [params, replace]);
+  }, [params, replace, category]);
 
   // Search text: typed into local state, written to the URL after a pause.
   // `sentQ` is the last value this component wrote, so a URL change from
@@ -106,7 +124,16 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
 
   const setFilter = useCallback(
     (key: keyof PropertyFilters, value: string) => {
-      if (key === "deal") {
+      if (category && key === "type") {
+        // On a category page the Type select switches page, keeping the other filters.
+        const next = new URLSearchParams(params.toString());
+        next.delete("type");
+        const page = categoryPath(value);
+        if (value && !page) next.set("type", value);
+        const qs = next.toString();
+        const base = page ?? "/properties";
+        router.push(qs ? `${base}?${qs}` : base);
+      } else if (key === "deal") {
         // Sale and rent budgets are different bands: a change of deal clears the budget.
         const next = new URLSearchParams(params.toString());
         if (value) next.set("deal", value);
@@ -116,7 +143,7 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
       } else setParam(key, value);
       track("filter_change", { filter: key, value: value || "any" });
     },
-    [params, replace, setParam],
+    [params, replace, setParam, category, router],
   );
 
   const remove = (key: FacetKey) => {
@@ -178,7 +205,7 @@ export function PropertyBrowser({ properties }: { properties: Property[] }) {
           <AnimatedGrid items={results} />
         ) : (
           <NoResults
-            alternatives={nearestAlternatives(properties, filters, on)}
+            alternatives={nearestAlternatives(properties, filters, on).filter((a) => !(category && a.key === "type"))}
             summary={active.map((a) => filterLabel(a.key, a.value)).join(", ")}
             onRemove={remove}
             onClear={clearAll}
@@ -218,20 +245,21 @@ function AnimatedGrid({ items }: { items: Property[] }) {
  * Suspense fallback: the same layout with no filters applied, so the
  * prerendered HTML lists every listing and nothing shifts when the URL is read.
  */
-export function PropertyBrowserFallback({ properties }: { properties: Property[] }) {
-  const items = filterProperties(properties, {});
+export function PropertyBrowserFallback({ properties, category }: { properties: Property[]; category?: Category }) {
+  const values: PropertyFilters = category ? { type: category } : {};
+  const items = filterProperties(properties, values);
   return (
     <>
       <Filters
         properties={properties}
-        values={{}}
+        values={values}
         text=""
         onText={() => {}}
-        available={availableFilters(properties)}
+        available={filtersOn(properties, category)}
         onChange={() => {}}
       />
       <div className="container-site mt-10 md:mt-14">
-        <p className="text-[11px] font-medium tracking-tagline text-taupe uppercase">{resultsSummary(items.length, {})}</p>
+        <p className="text-[11px] font-medium tracking-tagline text-taupe uppercase">{resultsSummary(items.length, values)}</p>
       </div>
       <div className="container-site mt-8">
         <PropertyGrid items={items} />
