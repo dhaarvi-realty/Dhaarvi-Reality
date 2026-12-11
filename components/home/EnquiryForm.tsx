@@ -83,6 +83,11 @@ export function EnquiryForm({
     if (!picked.current.area) setArea(p.area);
   }, []);
 
+  // ?interest= pre-selects "Interested in", unless the visitor has already chosen.
+  const applyInterest = useCallback((value: string) => {
+    if (!picked.current.interest) setInterest(value);
+  }, []);
+
   function clearProperty() {
     setAbout(undefined);
     // Drop ?property= without a navigation; Next keeps useSearchParams in sync.
@@ -205,7 +210,7 @@ export function EnquiryForm({
     >
       {fromUrl && (
         <Suspense fallback={null}>
-          <PropertyFromUrl onChange={applyProperty} />
+          <PropertyFromUrl onChange={applyProperty} onInterest={applyInterest} />
         </Suspense>
       )}
 

@@ -1,7 +1,8 @@
 import type { Category, Property, PropertyType } from "./types";
-import { formatAmount, formatPrice, formatRent, formatSqft, formatSqYd, PROPERTY_TYPES } from "./format";
+import { formatAmount, formatPrice, formatRent, formatSqft, formatSqYd, plural, PROPERTY_TYPES } from "./format";
 import { properties } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
+import { areas } from "@/content/areas";
 
 // Categories (apartments, villas, plots, commercial) and what is visible.
 // Rule: a category with no listings doesn't exist on the site: no nav item,
@@ -55,12 +56,15 @@ export const liveCategoryPages = (list: Property[] = properties) => PAGE_CATEGOR
 export const categoryNavLinks = (list: Property[] = properties) =>
   liveCategoryPages(list).map((c) => ({ label: CATEGORY_PAGES[c].nav, href: CATEGORY_PAGES[c].path }));
 
-/** Enquiry form "Interested in" options: every type that has listings. */
-export const interestOptions = (list: Property[] = properties) =>
-  PROPERTY_TYPES.filter((t) => list.some((p) => p.type === t.type || p.alsoTypes?.includes(t.type))).map((t) => ({
-    value: t.value,
-    label: t.enquiryLabel,
-  }));
+/**
+ * Enquiry form "Interested in" options: every type, always. They describe what
+ * the visitor is looking for (a requirement), not what is listed, so Plots and
+ * Commercial space are offered before any plot or commercial listing exists.
+ */
+export const interestOptions = () => PROPERTY_TYPES.map((t) => ({ value: t.value, label: t.enquiryLabel }));
+
+/** ?interest= value → a known "Interested in" option ("" when unknown). */
+export const interestFromParam = (v: string | null | undefined) => PROPERTY_TYPES.find((t) => t.value === v)?.value ?? "";
 
 /** Champagne tag on a plot or commercial card: "Plots", "For rent", "Commercial". */
 export function categoryTag(p: Property): string | undefined {
@@ -202,3 +206,47 @@ export function leaseTerms(p: Property): Fact[] {
 /** WhatsApp message: names the listing, and says "for rent" where it applies. */
 export const whatsappMessage = (p: Property) =>
   `Hello Dhaarvi Realty, I'd like to know more about ${p.name}${isRent(p) ? " (for rent)" : isLand(p) ? " (plots)" : ""}.`;
+
+/* ---------- Home "Homes, land and spaces to work" section ---------- */
+
+const withType = (list: Property[], t: PropertyType) => list.filter((p) => p.type === t || p.alsoTypes?.includes(t)).length;
+
+/**
+ * Count line of a "Beyond homes" card, only when that category has listings:
+ * "3 layouts", "2 spaces for rent" ("2 spaces" when some are for sale).
+ */
+export function categoryCountLine(c: PageCategory, list: Property[] = properties): string | undefined {
+  const items = listingsIn(c, list);
+  if (items.length === 0) return undefined;
+  if (c === "plot") return plural(items.length, "layout");
+  return `${plural(items.length, "space")}${items.every(isRent) ? " for rent" : ""}`;
+}
+
+/**
+ * Intro under the heading, from the listings: "9 apartment projects and 2 with
+ * villas across 5 Hyderabad areas, plus plots and commercial spaces on
+ * request." Plots and commercial are counted once they have listings ("plus 3
+ * plot layouts and 2 commercial spaces for rent."); a category without
+ * listings stays "on request", never a count.
+ */
+export function homeCategoriesIntro(list: Property[] = properties): string {
+  const homes = `${plural(withType(list, "Apartment"), "apartment project")} and ${withType(list, "Villa")} with villas across ${areas.length} Hyderabad areas`;
+  const plots = listingsIn("plot", list).length;
+  const spaces = listingsIn("commercial", list);
+  const listed = [
+    plots > 0 && plural(plots, "plot layout"),
+    spaces.length > 0 && `${plural(spaces.length, "commercial space")}${spaces.every(isRent) ? " for rent" : ""}`,
+  ].filter(Boolean);
+  const onRequest = [plots === 0 && "plots", spaces.length === 0 && "commercial spaces"].filter(Boolean);
+  const extra =
+    listed.length === 0
+      ? `plus ${onRequest.join(" and ")} on request`
+      : `plus ${listed.join(" and ")}${onRequest.length ? `, and ${onRequest.join(" and ")} on request` : ""}`;
+  return `${homes}, ${extra}.`;
+}
+
+/** WhatsApp message from a "Beyond homes" card before that category has listings (a requirement). */
+export const requirementMessage = (c: PageCategory) =>
+  c === "plot"
+    ? "Hello Dhaarvi Realty, I'm looking for a plot. Could your team help?"
+    : "Hello Dhaarvi Realty, I'm looking for a commercial space for rent. Could your team help?";

@@ -46,7 +46,7 @@ Never generate, edit, upscale or composite an image yourself; only convert and r
 
 ## Plots: `content/properties.ts`
 
-A plot layout is a `project({ ... })` entry with `type: "Plot"`. The site has no plot pages, nav item, filter option or enquiry option until the first real plot entry exists; then `/plots`, the "Plots" nav item, the Type filter option and the "Plots" enquiry option appear by themselves.
+A plot layout is a `project({ ... })` entry with `type: "Plot"`. The site has no plot pages, nav item or filter option until the first real plot entry exists; then `/plots`, the "Plots" nav item and the Type filter option appear by themselves, and the Home "Plots" card switches from "Tell us your size, area and budget" (a link to `/contact?interest=plot`) to the layout count and `/plots`. The enquiry form always offers "Plots" (a requirement, not a listing).
 
 | Field | Missing → |
 |---|---|
@@ -68,7 +68,7 @@ A plot layout is a `project({ ... })` entry with `type: "Plot"`. The site has no
 
 ## Commercial: `content/properties.ts`
 
-A commercial space is a `project({ ... })` entry with `type: "Commercial"`; add `listing: "rent"` when it is for rent (otherwise it is for sale). Nothing commercial shows until the first real entry exists; then `/commercial`, the "Commercial" nav item, the Type option, the "Commercial space" enquiry option and (for rentals) the Buy / Rent toggle with monthly budgets appear by themselves.
+A commercial space is a `project({ ... })` entry with `type: "Commercial"`; add `listing: "rent"` when it is for rent (otherwise it is for sale). No commercial listing shows until the first real entry exists; then `/commercial`, the "Commercial" nav item, the Type option and (for rentals) the Buy / Rent toggle with monthly budgets appear by themselves, and the Home "Commercial" card switches from the requirement link (`/contact?interest=commercial`) to the count and `/commercial`. The enquiry form always offers "Commercial space".
 
 | Field | Missing → |
 |---|---|

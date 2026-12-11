@@ -132,12 +132,37 @@ export function ProjectCover({
 }
 
 /**
+ * Small square category thumbnail (Home "Beyond homes" cards): olive field,
+ * champagne inset frame and the category motif, centred. Decorative. `zoom`
+ * adds the slow card-hover zoom to the motif (off with reduced motion).
+ */
+export function CategoryArt({ kind, zoom = false, className = "" }: { kind: "plot" | "commercial"; zoom?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={`relative isolate overflow-hidden rounded-sm bg-olive ${className}`}>
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,var(--olive-deep)_0%,transparent_60%)] opacity-60" />
+      <div
+        className={`absolute inset-0 grid place-items-center ${
+          zoom
+            ? "transition-transform duration-[1400ms] ease-luxe group-hover:scale-105 group-focus-within:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-within:scale-100"
+            : ""
+        }`}
+      >
+        <Motif kind={kind} className="w-[62%] text-champagne opacity-70" />
+      </div>
+      <div className="pointer-events-none absolute inset-[6px] border border-champagne/35" />
+    </div>
+  );
+}
+
+/**
  * Category motif in champagne hairlines, upper right inside the frame (the
  * text sits at the bottom left). Plot: a layout of plots either side of a
  * road. Commercial: building outlines with floor lines on a baseline.
  */
-function Motif({ kind }: { kind: "plot" | "commercial" }) {
-  const common = "pointer-events-none absolute top-[clamp(1.25rem,7cqw,3.5rem)] right-[clamp(1.25rem,7cqw,3.5rem)] -z-[5] w-[52%] text-champagne opacity-40";
+function Motif({ kind, className }: { kind: "plot" | "commercial"; className?: string }) {
+  const common =
+    className ??
+    "pointer-events-none absolute top-[clamp(1.25rem,7cqw,3.5rem)] right-[clamp(1.25rem,7cqw,3.5rem)] -z-[5] w-[52%] text-champagne opacity-40";
   if (kind === "plot") {
     const plots: { x: number; y: number }[] = [];
     for (let c = 0; c < 6; c++) for (const y of [0, 42, 104, 146]) plots.push({ x: c * 40, y });

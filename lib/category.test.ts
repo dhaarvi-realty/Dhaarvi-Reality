@@ -8,7 +8,11 @@ import {
   categoryNavLinks,
   hasListings,
   heroFacts,
+  categoryCountLine,
+  homeCategoriesIntro,
+  interestFromParam,
   interestOptions,
+  requirementMessage,
   keyLine,
   leaseTerms,
   liveCategoryPages,
@@ -55,11 +59,30 @@ describe("no plot or commercial listings (today): nothing new is visible", () =>
     expect(filterProperties(properties, { type: "plot" })).toEqual([]);
   });
 
-  it("enquiry form offers only Apartment and Villa", () => {
+  it("enquiry form always offers all four (requirements, not listings); ?interest= pre-selects known values only", () => {
     expect(interestOptions()).toEqual([
       { value: "apartment", label: "Apartment" },
       { value: "villa", label: "Villa" },
+      { value: "plot", label: "Plots" },
+      { value: "commercial", label: "Commercial space" },
     ]);
+    expect(interestFromParam("plot")).toBe("plot");
+    expect(interestFromParam("commercial")).toBe("commercial");
+    expect(interestFromParam("castle")).toBe("");
+    expect(interestFromParam(null)).toBe("");
+  });
+
+  it("Home: plots and commercial are “on request”, never counted; cards ask for the requirement", () => {
+    expect(homeCategoriesIntro()).toBe(
+      `${properties.filter((p) => p.type === "Apartment" || p.alsoTypes?.includes("Apartment")).length} apartment projects and ${
+        properties.filter((p) => p.type === "Villa" || p.alsoTypes?.includes("Villa")).length
+      } with villas across 5 Hyderabad areas, plus plots and commercial spaces on request.`,
+    );
+    expect(homeCategoriesIntro()).toBe("9 apartment projects and 2 with villas across 5 Hyderabad areas, plus plots and commercial spaces on request.");
+    expect(categoryCountLine("plot")).toBeUndefined();
+    expect(categoryCountLine("commercial")).toBeUndefined();
+    expect(requirementMessage("plot")).toBe("Hello Dhaarvi Realty, I'm looking for a plot. Could your team help?");
+    expect(requirementMessage("commercial")).toBe("Hello Dhaarvi Realty, I'm looking for a commercial space for rent. Could your team help?");
   });
 
   it.each(["plot", "plots", "open plot", "land", "venture", "layout", "office", "shop", "showroom", "commercial", "rent", "lease", "warehouse"])(
@@ -75,7 +98,18 @@ describe("with plot and commercial listings (the dev samples)", () => {
   it("nav, category pages and enquiry options appear", () => {
     expect(liveCategoryPages(withSamples)).toEqual(["plot", "commercial"]);
     expect(mainNavFor(withSamples).map((l) => l.label)).toEqual(["Home", "About", "Apartments", "Villas", "Plots", "Commercial", "Contact"]);
-    expect(interestOptions(withSamples).map((o) => o.label)).toEqual(["Apartment", "Villa", "Plots", "Commercial space"]);
+  });
+
+  it("Home counts listings once they exist", () => {
+    expect(homeCategoriesIntro(withSamples)).toBe(
+      "9 apartment projects and 2 with villas across 5 Hyderabad areas, plus 2 plot layouts and 2 commercial spaces for rent.",
+    );
+    expect(categoryCountLine("plot", withSamples)).toBe("2 layouts");
+    expect(categoryCountLine("commercial", withSamples)).toBe("2 spaces for rent");
+    const onlyPlots = [...properties, ...sampleProperties.filter((p) => p.type === "Plot").slice(0, 1)];
+    expect(homeCategoriesIntro(onlyPlots)).toBe(
+      "9 apartment projects and 2 with villas across 5 Hyderabad areas, plus 1 plot layout, and commercial spaces on request.",
+    );
   });
 
   it("Type gains Plot and Commercial; Buy/Rent appears; Rent keeps rent listings only", () => {
