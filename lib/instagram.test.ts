@@ -19,11 +19,11 @@ describe("Instagram", () => {
   });
 
   it("each placement opens in a new tab with rel noopener noreferrer and data-track", () => {
-    for (const f of ["components/layout/Footer.tsx", "components/layout/MobileMenu.tsx", "app/(site)/contact/page.tsx", "components/contact/NextSteps.tsx"]) {
+    for (const f of ["components/layout/Footer.tsx", "components/layout/MobileMenu.tsx", "app/(site)/contact/page.tsx", "components/contact/NextSteps.tsx", "components/home/Enquiry.tsx"]) {
       const src = readFileSync(f, "utf8");
       expect(src, f).toMatch(/instagram\(\)!\.url/);
       expect(src, f).toMatch(/track="instagram"|data-track="instagram"/);
-      if (!f.endsWith("Footer.tsx")) {
+      if (!/Footer|Enquiry/.test(f)) {
         expect(src, f).toContain('target="_blank"');
         expect(src, f).toContain('rel="noopener noreferrer"');
       }
