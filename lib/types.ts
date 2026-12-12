@@ -133,6 +133,11 @@ type PropertyBase = {
    * text here, so it never ships. Never set on a real listing.
    */
   devSample?: string;
+  /**
+   * Other names buyers search for this project (alternative spellings, short
+   * names). Searched like the project name. Not shown on the page.
+   */
+  aliases?: string[];
   /** Area slug */
   area: string;
   /** Neighbourhood within the area, e.g. "Budvel" or "KPHB Phase 4". */

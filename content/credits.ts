@@ -23,6 +23,8 @@ export type CreditBasis =
   | "Developer brochure — marked AI-generated/representational by the developer"
   | "Unsplash Licence"
   | "CC BY 2.0"
+  /** Share-alike: an adapted version (our crop) carries the same licence. */
+  | "CC BY-SA 4.0"
   | "CC BY 3.0"
   | "CC BY 4.0";
 
@@ -59,6 +61,9 @@ const dev = (file: string, sourceUrl: string, sourcePage: string, owner: string,
 
 const TPC = "https://www.prestigeconstructions.com/residential-projects/hyderabad/the-prestige-city-rajendra-nagar/apartment";
 const PGG = "https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-golden-grove";
+// Official pages; their disclaimer: "All plans, renders and models displayed herein are artist's perceptions".
+const PCL = "https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-clairemont";
+const PRW = "https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-vaishnaoi-rainbow-waters";
 const BB = "https://www.brigadegroup.com/residential/projects/hyderabad/brigade-barcelona";
 const BB_PDF = "https://d1di04ifehjy6m.cloudfront.net/media/filer_public/1b/7b/1b7b3c68-2058-4f1d-99c4-7cafe84546c5/brigade_barcelona_digital_brochure.pdf";
 const VSW = "https://www.vaishnaoigroup.com/southwoods";
@@ -88,6 +93,18 @@ export const projectCredits: Credit[] = [
   dev("/projects/prestige-golden-grove/3.webp", `${PRESTIGE_CDN2}2ad32fae-fadf-458a-aea2-647749bc214e.webp`, PGG, PRESTIGE, "Developer official site"),
   dev("/projects/prestige-golden-grove/4.webp", `${PRESTIGE_CDN2}6e6c1aaf-9102-4b5a-bf64-cd9116e6e7f7.webp`, PGG, PRESTIGE, "Developer official site"),
   dev("/projects/prestige-golden-grove/5.webp", `${PRESTIGE_CDN2}099a821c-69c7-4277-9f59-4409e2e2f072.webp`, PGG, PRESTIGE, "Developer official site"),
+
+  dev("/projects/prestige-clairemont/1.webp", `${PRESTIGE_CDN}566f179a-bf98-4739-8dea-67cb887b68bb.jpeg`, PCL, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-clairemont/2.webp", `${PRESTIGE_CDN}188ee253-7520-4a92-8236-80b2de568119.jpeg`, PCL, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-clairemont/3.webp", `${PRESTIGE_CDN}ba8e01cf-a616-4f29-a59c-f0774130d176.jpeg`, PCL, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-clairemont/4.webp", `${PRESTIGE_CDN}ead5eda4-09f6-4d0c-9cd2-34101aaee4fe.jpeg`, PCL, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-clairemont/5.webp", `${PRESTIGE_CDN}0f20ff29-5bd2-4dec-a49d-0de7658899d1.jpeg`, PCL, PRESTIGE, "Developer official site"),
+
+  dev("/projects/prestige-vaishnaoi-rainbow-waters/1.webp", `${PRESTIGE_CDN}469624c0-4af8-4b71-ab1e-ece166f0b0e1.jpeg`, PRW, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-vaishnaoi-rainbow-waters/2.webp", `${PRESTIGE_CDN}bb307132-ad03-40b3-98d9-68f37e4764b2.jpeg`, PRW, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-vaishnaoi-rainbow-waters/3.webp", `${PRESTIGE_CDN}f976a01f-c094-4274-963c-3991300c4192.jpeg`, PRW, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-vaishnaoi-rainbow-waters/4.webp", `${PRESTIGE_CDN}3d93c6fd-0646-431c-b33e-c7e76de80d83.jpeg`, PRW, PRESTIGE, "Developer official site"),
+  dev("/projects/prestige-vaishnaoi-rainbow-waters/5.webp", `${PRESTIGE_CDN}ea3e845e-99a0-48d2-b4ad-f92fe6004e59.jpeg`, PRW, PRESTIGE, "Developer official site"),
 
   dev("/projects/brigade-barcelona/1.webp", BB_PDF, BB, BRIGADE, "Developer brochure", "Brochure page 2"),
   dev("/projects/brigade-barcelona/2.webp", BB_PDF, BB, BRIGADE, "Developer brochure", "Brochure page 8"),
@@ -182,6 +199,17 @@ export const areaCredits: Credit[] = [
     basis: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
     note: "Resized and converted to WebP",
+  },
+  {
+    file: "/areas/gachibowli.webp",
+    usedFor: "Gachibowli area tile",
+    owner: "CityOrdinary",
+    sourceUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Raidurgam_lake.jpg",
+    sourcePage: "https://commons.wikimedia.org/wiki/File:Raidurgam_lake.jpg",
+    basis: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    // Commons: "picture of raidurgam lake looking towards knowledge city", camera at 17.425141, 78.371565 (Raidurg).
+    note: "“Raidurgam lake”. Cropped (top third removed, leaving out a construction crane), resized and converted to WebP. This adaptation is shared under the same CC BY-SA 4.0 licence",
   },
 ];
 

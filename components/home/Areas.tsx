@@ -11,10 +11,11 @@ import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
 /**
- * Bento placement (12 cols on desktop; 2 cols on mobile), five areas:
+ * Bento placement (12 cols on desktop; 2 cols on mobile), six areas:
  *   A A A A A A B B B C C C
  *   A A A A A A D D D D D D
- *   E E E E E E E E E E E E
+ *   E E E E E E F F F F F F
+ * On mobile A is 2×2, B and C share a row, and D, E, F each take a full row.
  * A tile with `image` shows it under a bottom-weighted olive gradient (plus
  * `imageCaption` top-left when the image is a project render). Without one it
  * is typographic: olive tiles carry the emblem watermark, white tiles a
@@ -25,7 +26,8 @@ const TILES = [
   { cls: "col-span-1 lg:col-span-3", sizes: "(min-width: 1024px) 25vw, 50vw", dark: false },
   { cls: "col-span-1 lg:col-span-3", sizes: "(min-width: 1024px) 25vw, 50vw", dark: false },
   { cls: "col-span-2 lg:col-span-6", sizes: "(min-width: 1024px) 50vw, 100vw", dark: true },
-  { cls: "col-span-2 lg:col-span-12", sizes: "100vw", dark: false },
+  { cls: "col-span-2 lg:col-span-6", sizes: "(min-width: 1024px) 50vw, 100vw", dark: false, wide: true },
+  { cls: "col-span-2 lg:col-span-6", sizes: "(min-width: 1024px) 50vw, 100vw", dark: true, wide: true },
 ];
 
 /** Localities with listings in this area, e.g. "Budvel · Gaganpahad". */
@@ -85,7 +87,7 @@ function Tile({ area, index }: { area: Area; index: number }) {
                 className={`mt-3 max-w-[40ch] text-sm leading-snug transition-[opacity,transform] duration-700 ease-luxe ${
                   dark ? "text-sand" : "text-taupe"
                 } ${
-                  t.big || index === 4
+                  t.big || ("wide" in t && t.wide)
                     ? ""
                     : "hidden lg:block lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100"
                 }`}
@@ -125,7 +127,7 @@ export function Areas() {
           </FadeUp>
         </div>
         <ul className="mt-16 grid auto-rows-[180px] grid-cols-2 gap-3 md:mt-20 md:auto-rows-[220px] md:gap-4 lg:auto-rows-[240px] lg:grid-cols-12">
-          {areas.slice(0, TILES.length).map((a, i) => (
+          {areas.map((a, i) => (
             <Tile key={a.slug} area={a} index={i} />
           ))}
         </ul>
