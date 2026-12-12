@@ -3,7 +3,7 @@ import { FadeUp } from "@/components/motion";
 import { PageHero } from "./PageHero";
 import type { Crumb } from "./Breadcrumbs";
 
-export type LegalSection = { heading: string; body: string[] };
+export type LegalSection = { heading: string; body: ReactNode[] };
 
 /**
  * Plain linen page for /privacy, /terms and /credits: the small typographic
