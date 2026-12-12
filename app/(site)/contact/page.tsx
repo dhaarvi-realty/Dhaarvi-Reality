@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
 import { settings } from "@/content/settings";
-import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
 import { buttonClass } from "@/components/ui/Button";
@@ -40,9 +40,21 @@ export default function ContactPage() {
                 WhatsApp
               </a>
               {telHref() && (
-                <a href={telHref()} className={textLink}>
-                  {settings.phone}
-                </a>
+                <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <a href={telHref()} className={textLink}>
+                    {settings.phone}
+                  </a>
+                  {secondaryPhone() && (
+                    <>
+                      <span aria-hidden className="text-sand/60">
+                        ·
+                      </span>
+                      <a href={secondaryPhone()!.href} className={textLink}>
+                        {secondaryPhone()!.label}
+                      </a>
+                    </>
+                  )}
+                </span>
               )}
               {settings.email && (
                 <a href={mailHref()} className={buttonClass("outlineOnDark", "", "sm")}>
