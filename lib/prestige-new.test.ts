@@ -73,6 +73,8 @@ describe("Gachibowli area", () => {
     expect(countByDeveloper("prestige-group")).toBe(5);
     expect(filterProperties(properties, { area: "gachibowli" }).map((p) => p.slug)).toEqual(["prestige-vaishnaoi-rainbow-waters"]);
     expect(filterOptions(properties).beds.map((o) => o.value)).toContain("5");
+    expect(filterOptions(properties).possession.map((o) => o.value)).toContain("2027");
+    expect(filterProperties(properties, { possession: "2027" }).map((p) => p.slug).sort()).toEqual(["prestige-clairemont", "the-prestige-city"]);
   });
 });
 

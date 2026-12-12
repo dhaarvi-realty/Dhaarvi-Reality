@@ -33,6 +33,9 @@ export const heroFocus: Record<string, { portrait?: string; landscape?: string }
   "vaishnaoi-southwoods": { portrait: "45% 50%", landscape: "50% 50%" },
   "godrej-brooklyn-avenue": { portrait: "57% 50%", landscape: "55% 40%" },
   "sonthalia-ecorise-by-sreenivasa": { portrait: "50% 50%", landscape: "60% 50%" },
+  // Towers sit right of centre in both official covers.
+  "prestige-clairemont": { portrait: "70% 50%", landscape: "60% 40%" },
+  "prestige-vaishnaoi-rainbow-waters": { portrait: "60% 50%", landscape: "60% 40%" },
 };
 
 
