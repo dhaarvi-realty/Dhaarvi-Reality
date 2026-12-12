@@ -1,5 +1,7 @@
 import { areas } from "@/content/areas";
 import { settings } from "@/content/settings";
+import { pageQuote } from "@/content/testimonials";
+import { PullQuote } from "@/components/ui/PullQuote";
 
 const STEPS = [
   { title: "Our team contacts you", text: "On WhatsApp or by phone, as you prefer." },
@@ -16,6 +18,7 @@ const small = "text-[11px] font-medium tracking-tagline text-tagline-light upper
  * three columns under the form; phone: a condensed list under the form.
  */
 export function NextSteps() {
+  const quote = pageQuote("contact");
   return (
     <aside aria-labelledby="next-steps" className="rounded-sm bg-sand p-6 md:p-8 lg:p-10">
       <h2 id="next-steps" className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-normal text-olive">
@@ -34,6 +37,7 @@ export function NextSteps() {
           </li>
         ))}
       </ol>
+      {quote && <PullQuote t={quote} size="sm" className="mt-6 md:mt-8" />}
       <div className="mt-6 border-t border-espresso/10 pt-5 md:mt-8 md:pt-6">
         <p className={small}>Areas we cover</p>
         <p className="mt-2 text-sm leading-relaxed text-espresso">{areas.map((a) => a.name).join(" · ")}</p>

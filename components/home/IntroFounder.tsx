@@ -2,6 +2,8 @@ import Link from "next/link";
 import { founder, showFounderOnHome, stats, story } from "@/content/home";
 import { FadeUp, GoldRule, Stagger, Unmask } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
+import { PullQuote } from "@/components/ui/PullQuote";
+import type { Testimonial } from "@/lib/types";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
@@ -16,6 +18,7 @@ export function IntroFounder({
   aboutLink = true,
   founderBlock = false,
   showStats = true,
+  quote = null,
 }: {
   numbered?: boolean;
   aboutLink?: boolean;
@@ -23,6 +26,8 @@ export function IntroFounder({
   founderBlock?: boolean;
   /** False on About, where the stats sit on the hero render. */
   showStats?: boolean;
+  /** About: one approved customer quote under the founder story. */
+  quote?: Testimonial | null;
 }) {
   if (!founderBlock || !founder?.photo) return <StoryOnly numbered={numbered} aboutLink={aboutLink} founderLine={!founderBlock && showFounderOnHome} />;
   return (
@@ -53,6 +58,12 @@ export function IntroFounder({
               <p key={p}>{p}</p>
             ))}
           </Stagger>
+
+          {quote && (
+            <FadeUp className="mt-10 max-w-[52ch]">
+              <PullQuote t={quote} />
+            </FadeUp>
+          )}
 
           {showStats && <Stats />}
 

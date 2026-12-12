@@ -144,18 +144,15 @@ Every enquiry email now says how the visitor wants to be contacted ("Preferred c
 
 ## Testimonials: `content/testimonials.ts`
 
-Real buyers only, in their own words, with **written** permission to publish. Never write, edit or paraphrase a quote.
+Real customers only, in their own words, with permission to publish. Never write, edit or paraphrase a quote. No subtitles, project names, photos, star ratings or Review/AggregateRating JSON-LD.
 
 To add one, append an entry to `testimonials`:
 
 ```ts
 {
   quote: "…exactly as the buyer wrote it…",
-  name: "A. Reddy",                 // as the buyer agreed to be named
-  purchase: "3 BHK, Kokapet",       // what they bought
-  year: 2026,                       // year of purchase
-  photo: img("testimonials/a-reddy.webp", "A. Reddy"), // optional, only with permission; file in public/testimonials/
-  consent: true,                    // only true once written permission is on file
+  name: "A. Reddy",                 // as the customer agreed to be named
+  consent: true,                    // only true once permission is on file
 },
 ```
 
@@ -169,6 +166,8 @@ Only entries with `consent: true` are shown; keep `consent: false` while permiss
 | 6+ | Two marquee rows, opposite directions |
 
 Marquees have a pause button and pause on hover or focus. With reduced motion they become a scrollable row.
+
+`PAGE_QUOTES` picks, by name, one short quote for /about (under the founder story) and one for the /contact "What happens next" panel. Each shows only while that entry has `consent: true`.
 
 **Dev-only samples.** While `testimonials` has no published entries, `npm run dev` shows six clearly fake quotes from `content/testimonials.sample.ts`, with a "Sample testimonials — dev only" badge. Start it with `SAMPLE_TESTIMONIALS=2 npm run dev` to preview another count. Production builds never include them: the section stays hidden, and `npm run check` (`scripts/check-content.mjs`) fails if sample text reaches the build.
 

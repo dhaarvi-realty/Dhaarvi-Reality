@@ -17,6 +17,7 @@ import { placeLine } from "@/lib/format";
 import { areaBySlug } from "@/content/areas";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { founderPerson } from "@/lib/schema";
+import { pageQuote } from "@/content/testimonials";
 
 export const metadata: Metadata = pageMetadata(PAGES.about);
 
@@ -65,7 +66,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <IntroFounder numbered={false} aboutLink={false} founderBlock showStats={false} />
+      <IntroFounder numbered={false} aboutLink={false} founderBlock showStats={false} quote={pageQuote("about")} />
       <Partners />
       <WhyDhaarvi numbered={false} />
       <Process numbered={false} />

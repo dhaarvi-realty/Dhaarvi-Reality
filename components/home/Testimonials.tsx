@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import type { Testimonial } from "@/lib/types";
 import type { TestimonialSet } from "@/lib/testimonials";
 import { FadeUp } from "@/components/motion";
@@ -21,15 +20,7 @@ function Card({ t, className = "w-[300px] shrink-0 md:w-[400px]" }: { t: Testimo
           {t.quote}
         </blockquote>
       </div>
-      <figcaption className="mt-8 flex items-center gap-4 border-t border-espresso/10 pt-5">
-        {t.photo && (
-          <Image src={t.photo.src} alt="" width={44} height={44} sizes="44px" className="h-11 w-11 shrink-0 rounded-full object-cover" />
-        )}
-        <div>
-          <p className="text-sm font-medium text-espresso">{t.name}</p>
-          <p className="mt-1 text-[11px] tracking-tagline text-taupe uppercase">{`${t.purchase} · ${t.year}`}</p>
-        </div>
-      </figcaption>
+      <figcaption className="mt-8 border-t border-espresso/10 pt-5 text-sm font-medium text-espresso">{t.name}</figcaption>
     </figure>
   );
 }
