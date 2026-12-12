@@ -23,8 +23,8 @@ export type CreditBasis =
   | "Developer brochure — marked AI-generated/representational by the developer"
   | "Unsplash Licence"
   | "CC BY 2.0"
-  /** Share-alike: an adapted version would have to carry the same licence; we only resize and convert. */
-  | "CC BY-SA 2.0"
+  /** Share-alike: an adapted version (our crop) carries the same licence. */
+  | "CC BY-SA 4.0"
   | "CC BY 3.0"
   | "CC BY 4.0";
 
@@ -203,12 +203,13 @@ export const areaCredits: Credit[] = [
   {
     file: "/areas/gachibowli.webp",
     usedFor: "Gachibowli area tile",
-    owner: "Srinayan Puppala",
-    sourceUrl: "https://upload.wikimedia.org/wikipedia/commons/9/93/Malkam_Cheruvu%2C_Sunday_dive-.jpg",
-    sourcePage: "https://commons.wikimedia.org/wiki/File:Malkam_Cheruvu,_Sunday_dive-.jpg",
-    basis: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    note: "“Malkam Cheruvu, Sunday dive-” (originally on Flickr). Resized and converted to WebP; not otherwise changed",
+    owner: "CityOrdinary",
+    sourceUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Raidurgam_lake.jpg",
+    sourcePage: "https://commons.wikimedia.org/wiki/File:Raidurgam_lake.jpg",
+    basis: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    // Commons: "picture of raidurgam lake looking towards knowledge city", camera at 17.425141, 78.371565 (Raidurg).
+    note: "“Raidurgam lake”. Cropped (top third removed, leaving out a construction crane), resized and converted to WebP. This adaptation is shared under the same CC BY-SA 4.0 licence",
   },
 ];
 

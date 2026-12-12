@@ -60,12 +60,13 @@ describe("images", () => {
 
 describe("Gachibowli area", () => {
   const g = areaBySlug("gachibowli")!;
-  it("aliases, image and its CC BY-SA 2.0 credit", () => {
+  it("aliases, image and its CC BY-SA 4.0 credit (Commons: Raidurgam lake, camera GPS in Raidurg)", () => {
     expect(g.name).toBe("Gachibowli");
     for (const a of ["Raidurg", "Rai Durg", "Raidurgam", "Financial District", "Gachibowli"]) expect(g.aliases).toContain(a);
     const c = areaCredits.find((x) => x.file === g.image!.src)!;
-    expect(c).toMatchObject({ owner: "Srinayan Puppala", basis: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/" });
-    expect(c.sourcePage).toBe("https://commons.wikimedia.org/wiki/File:Malkam_Cheruvu,_Sunday_dive-.jpg");
+    expect(c).toMatchObject({ owner: "CityOrdinary", basis: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/" });
+    expect(c.sourcePage).toBe("https://commons.wikimedia.org/wiki/File:Raidurgam_lake.jpg");
+    expect(g.image!.alt).toMatch(/^Raidurgam lake/);
   });
   it("counts and filters", () => {
     expect(areas).toHaveLength(6);

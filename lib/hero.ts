@@ -43,13 +43,33 @@ function slideOf(p: Property): HeroSlide | undefined {
   };
 }
 
-/** Hero slides: projects with a real cover at least HERO_MIN_WIDTH wide, featured first, then by order. */
-export const heroSlides: HeroSlide[] = [...properties]
-  .sort(byFeaturedThenOrder)
-  .filter((p) => (imageSizes[coverOf(p)?.src ?? ""]?.[0] ?? 0) >= HERO_MIN_WIDTH)
+const qualifies = (p: Property) => (imageSizes[coverOf(p)?.src ?? ""]?.[0] ?? 0) >= HERO_MIN_WIDTH;
+
+/**
+ * Which projects the hero shows, for variety across developers:
+ * 1. one project per developer: its first qualifying cover, featured first, then by listing order;
+ * 2. remaining slots (up to `max`) filled in the normal order (featured first, then listing order).
+ * Qualifying = a real cover at least HERO_MIN_WIDTH wide. The chosen slides are
+ * shown in the normal order. A project without a developer counts as its own group.
+ */
+export function pickHeroProjects(list: Property[], max = HERO_MAX_SLIDES, ok: (p: Property) => boolean = qualifies): Property[] {
+  const ordered = [...list].sort(byFeaturedThenOrder).filter(ok);
+  const seen = new Set<string>();
+  const chosen = new Set<Property>();
+  for (const p of ordered) {
+    const group = p.developer ?? `project:${p.slug}`;
+    if (seen.has(group) || chosen.size >= max) continue;
+    seen.add(group);
+    chosen.add(p);
+  }
+  for (const p of ordered) if (chosen.size < max) chosen.add(p);
+  return ordered.filter((p) => chosen.has(p));
+}
+
+/** Hero slides: see pickHeroProjects. */
+export const heroSlides: HeroSlide[] = pickHeroProjects(properties)
   .map(slideOf)
-  .filter((s): s is HeroSlide => !!s)
-  .slice(0, HERO_MAX_SLIDES);
+  .filter((s): s is HeroSlide => !!s);
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

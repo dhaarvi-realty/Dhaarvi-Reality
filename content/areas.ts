@@ -51,7 +51,7 @@ export const areas: Area[] = [
     name: "Gachibowli",
     city: "Hyderabad",
     aliases: ["Raidurg", "Rai Durg", "Raidurgam", "Financial District", "Gachibowli"],
-    image: { src: "/areas/gachibowli.webp", alt: "Malkam Cheruvu lake near Raidurg at sunrise, with the city skyline behind" },
+    image: { src: "/areas/gachibowli.webp", alt: "Raidurgam lake, looking towards the towers of Knowledge City, Raidurg" },
   },
 ];
 
