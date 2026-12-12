@@ -2,6 +2,7 @@ import { areas } from "@/content/areas";
 import { settings } from "@/content/settings";
 import { pageQuote } from "@/content/testimonials";
 import { PullQuote } from "@/components/ui/PullQuote";
+import { secondaryPhone, telHref } from "@/lib/whatsapp";
 
 const STEPS = [
   { title: "Our team contacts you", text: "On WhatsApp or by phone, as you prefer." },
@@ -10,6 +11,8 @@ const STEPS = [
 ] as const;
 
 const small = "text-[11px] font-medium tracking-tagline text-tagline-light uppercase";
+const callLink =
+  "rounded-sm underline decoration-clay/40 underline-offset-4 transition-colors duration-500 hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay";
 
 /**
  * The reassurance panel beside the /contact form: what happens next, the
@@ -38,7 +41,27 @@ export function NextSteps() {
         ))}
       </ol>
       {quote && <PullQuote t={quote} size="sm" className="mt-6 md:mt-8" />}
-      <div className="mt-6 border-t border-espresso/10 pt-5 md:mt-8 md:pt-6">
+      {telHref() && (
+        <div className="mt-6 border-t border-espresso/10 pt-5 md:mt-8 md:pt-6">
+          <p className={small}>Call our team</p>
+          <p className="mt-2 flex flex-wrap gap-x-2 text-sm leading-relaxed text-espresso">
+            <a href={telHref()} className={callLink}>
+              {settings.phone}
+            </a>
+            {secondaryPhone() && (
+              <>
+                <span aria-hidden className="text-taupe">
+                  ·
+                </span>
+                <a href={secondaryPhone()!.href} className={callLink}>
+                  {secondaryPhone()!.label}
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+      <div className="mt-5 border-t border-espresso/10 pt-5 md:pt-6">
         <p className={small}>Areas we cover</p>
         <p className="mt-2 text-sm leading-relaxed text-espresso">{areas.map((a) => a.name).join(" · ")}</p>
       </div>

@@ -4,7 +4,7 @@ import { settings } from "@/content/settings";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon, WhatsAppMark, socialLabel } from "@/components/ui/icons";
-import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { HideOn } from "./HideOn";
 import { Logo } from "./Logo";
 import { Year } from "./Year";
@@ -138,6 +138,11 @@ export function Footer() {
               <ContactLine href={telHref()} icon={<PhoneIcon />}>
                 {settings.phone}
               </ContactLine>
+              {secondaryPhone() && (
+                <ContactLine href={secondaryPhone()!.href} icon={<PhoneIcon />}>
+                  {secondaryPhone()!.label}
+                </ContactLine>
+              )}
               <ContactLine href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                 Chat on WhatsApp
               </ContactLine>
