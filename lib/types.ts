@@ -190,15 +190,15 @@ export type Property = PropertyBase &
     | { type: "Plot" | "Commercial"; developer?: string }
   );
 
-/** A real buyer's quote. Shown only when `consent` is true (written permission received). */
+/**
+ * A real customer's quote, exactly as they approved it, with their name as they
+ * agreed to be named. No subtitle, project, photo or rating. Shown only when
+ * `consent` is true (permission received).
+ */
 export type Testimonial = {
   quote: string;
   name: string;
-  /** What they bought, e.g. "3 BHK, Kokapet". */
-  purchase: string;
-  year: number;
-  photo?: ImageRef;
-  /** True only once the buyer has given written permission to publish. */
+  /** True only once the customer has given permission to publish. */
   consent: boolean;
 };
 
