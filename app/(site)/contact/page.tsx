@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
 import { settings } from "@/content/settings";
-import { mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { instagram, mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Enquiry } from "@/components/home/Enquiry";
 import { buttonClass } from "@/components/ui/Button";
 import { FadeUp } from "@/components/motion";
 import { Eyebrow } from "@/components/home/SectionHeading";
-import { MailIcon, PinIcon, WhatsAppMark } from "@/components/ui/icons";
+import { InstagramIcon, MailIcon, PinIcon, WhatsAppMark } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata(PAGES.contact);
 
@@ -55,6 +55,18 @@ export default function ContactPage() {
                     </>
                   )}
                 </span>
+              )}
+              {instagram() && (
+                <a
+                  href={instagram()!.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="instagram"
+                  className={`inline-flex items-center gap-2 ${textLink}`}
+                >
+                  <InstagramIcon tone="onDark" className="h-3.5 w-3.5" />
+                  {instagram()!.handle}
+                </a>
               )}
               {settings.email && (
                 <a href={mailHref()} className={buttonClass("outlineOnDark", "", "sm")}>

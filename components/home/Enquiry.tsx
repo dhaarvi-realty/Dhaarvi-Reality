@@ -1,14 +1,27 @@
 import { enquiryImage } from "@/content/home";
 import { settings } from "@/content/settings";
-import { mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
+import { instagram, mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
-import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { NextSteps } from "@/components/contact/NextSteps";
 import { EnquiryForm } from "./EnquiryForm";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 
-function Contact({ href, icon, children, external }: { href?: string; icon: React.ReactNode; children: React.ReactNode; external?: boolean }) {
+function Contact({
+  href,
+  icon,
+  children,
+  external,
+  track,
+}: {
+  href?: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  external?: boolean;
+  /** data-track for GA (components/analytics/Analytics.tsx). */
+  track?: string;
+}) {
   const body = (
     <>
       <span className="mt-0.5 shrink-0 text-champagne">{icon}</span>
@@ -20,6 +33,7 @@ function Contact({ href, icon, children, external }: { href?: string; icon: Reac
       {href ? (
         <a
           href={href}
+          data-track={track}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="flex items-start gap-3 rounded-sm text-sm text-linen transition-colors duration-500 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
         >
@@ -71,9 +85,19 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
                 <Contact href={telHref()} icon={<PhoneIcon />}>
                   {settings.phone}
                 </Contact>
+                {secondaryPhone() && (
+                  <Contact href={secondaryPhone()!.href} icon={<PhoneIcon />}>
+                    {secondaryPhone()!.label}
+                  </Contact>
+                )}
                 <Contact href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                   Chat on WhatsApp
                 </Contact>
+                {instagram() && (
+                  <Contact href={instagram()!.url} icon={<InstagramIcon tone="onDark" />} external track="instagram">
+                    {instagram()!.handle}
+                  </Contact>
+                )}
                 {settings.email && (
                   <Contact href={mailHref()} icon={<MailIcon />}>
                     {settings.email}

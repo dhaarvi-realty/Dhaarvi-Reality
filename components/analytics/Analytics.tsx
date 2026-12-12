@@ -6,7 +6,8 @@ import { GA_ID, track } from "@/lib/analytics";
 
 /**
  * GA4 plus one delegated click listener: every wa.me link sends
- * `whatsapp_click` and every tel: link sends `call_click`, so new links are
+ * `whatsapp_click`, every tel: link sends `call_click` and every
+ * [data-track="instagram"] link sends `instagram_click`, so new links are
  * tracked without extra wiring. Parameters come from the markup:
  * `placement` from the nearest [data-track-area], `property_name` from the
  * nearest [data-property]. Renders nothing until NEXT_PUBLIC_GA_ID is set.
@@ -18,6 +19,10 @@ export function Analytics() {
       const link = (e.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
       const href = link.getAttribute("href") ?? "";
+      if (link.dataset.track === "instagram") {
+        track("instagram_click", { placement: link.closest<HTMLElement>("[data-track-area]")?.dataset.trackArea ?? "page" });
+        return;
+      }
       const event = href.startsWith("https://wa.me/") ? "whatsapp_click" : href.startsWith("tel:") ? "call_click" : null;
       if (!event) return;
       track(event, {

@@ -3,8 +3,8 @@ import { footerNav, legalNav } from "@/content/navigation";
 import { settings } from "@/content/settings";
 import { FadeUp, LineReveal } from "@/components/motion";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
-import { MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon, WhatsAppMark, socialLabel } from "@/components/ui/icons";
-import { mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon, WhatsAppMark } from "@/components/ui/icons";
+import { instagram, mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { HideOn } from "./HideOn";
 import { Logo } from "./Logo";
 import { Year } from "./Year";
@@ -25,11 +25,14 @@ function ContactLine({
   icon,
   children,
   external = false,
+  track,
 }: {
   href?: string;
   icon: React.ReactNode;
   children: React.ReactNode;
   external?: boolean;
+  /** data-track for GA (components/analytics/Analytics.tsx). */
+  track?: string;
 }) {
   const inner = (
     <>
@@ -43,6 +46,7 @@ function ContactLine({
         <a
           href={href}
           className={`flex items-start gap-3 ${linkClass}`}
+          data-track={track}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {inner}
@@ -100,21 +104,6 @@ export function Footer() {
             <Link href="/" aria-label="Dhaarvi Realty, home" className={`inline-block ${focus}`}>
               <Logo tone="light" placement="footer" />
             </Link>
-            {settings.socials.length > 0 && (
-            <ul className="mt-8 flex gap-3" aria-label="Social media">
-              {settings.socials.map(({ network, url }) => (
-                <li key={network}>
-                  <a
-                    href={url}
-                    aria-label={socialLabel[network]}
-                    className={`grid h-10 w-10 place-items-center rounded-full text-champagne ring-1 ring-champagne/40 transition-colors duration-500 ease-std hover:bg-champagne hover:text-olive ${focus}`}
-                  >
-                    <SocialIcon network={network} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            )}
           </div>
 
           {footerNav.map((col) => (
@@ -146,6 +135,11 @@ export function Footer() {
               <ContactLine href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                 Chat on WhatsApp
               </ContactLine>
+              {instagram() && (
+                <ContactLine href={instagram()!.url} icon={<InstagramIcon tone="onDark" />} external track="instagram">
+                  {instagram()!.handle}
+                </ContactLine>
+              )}
               {settings.email && (
                 <ContactLine href={mailHref()} icon={<MailIcon />}>
                   {settings.email}

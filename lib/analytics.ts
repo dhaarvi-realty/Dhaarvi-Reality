@@ -6,6 +6,8 @@ export type AnalyticsEvent =
   | "generate_lead"
   | "whatsapp_click"
   | "call_click"
+  /** { placement }: links marked data-track="instagram". */
+  | "instagram_click"
   /** { q, filters }: q passes through analyticsQuery() (lib/search.ts), filters is "area=kokapet,type=villa". */
   | "search_submit"
   /** { kind, slug } */
@@ -30,6 +32,7 @@ export const EVENT_PARAMS = {
   generate_lead: ["form_location", "property_name"],
   whatsapp_click: ["placement", "property_name"],
   call_click: ["placement", "property_name"],
+  instagram_click: ["placement"],
   search_submit: ["q", "filters", "placement"],
   search_suggestion_click: ["kind", "slug"],
   filter_change: ["filter", "value"],

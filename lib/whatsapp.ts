@@ -22,6 +22,13 @@ export function secondaryPhone(): { label: string; href: string } | null {
   return settings.phoneSecondary && href ? { label: settings.phoneSecondary, href } : null;
 }
 
+/** The Instagram profile (exact URL from settings) and its "@handle", when set. */
+export function instagram(): { url: string; handle: string } | null {
+  const url = settings.socials.find((s) => s.network === "instagram")?.url;
+  const user = url?.match(/^https:\/\/www\.instagram\.com\/([\w.]+)\/?$/)?.[1];
+  return url && user ? { url, handle: `@${user}` } : null;
+}
+
 export function mailHref(): string | undefined {
   return settings.email?.includes("@") ? `mailto:${settings.email}` : undefined;
 }
