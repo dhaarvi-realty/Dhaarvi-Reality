@@ -37,7 +37,8 @@ const listed: Property[] = [
     locality: "Budvel",
     configuration: "2–4 BHK apartments; villas",
     bhk: [2, 3, 4],
-    possession: "2028",
+    // 2027 (was 2028): client confirmation, 12 Dec 2026.
+    possession: "2027",
     status: "Under construction",
     rera: [
       { number: "P02400007209", label: "Apartments" },
@@ -52,7 +53,7 @@ const listed: Property[] = [
       render("the-prestige-city/5.webp", "Tree-lined walk between the towers at The Prestige City"),
     ],
     order: 1,
-    overview: "A lakefront township by Prestige Group in Budvel, Rajendra Nagar, with 2–4 BHK apartments and villas. Under construction, with possession in 2028.",
+    overview: "A lakefront township by Prestige Group in Budvel, Rajendra Nagar, with 2–4 BHK apartments and villas. Under construction, with possession in 2027.",
   }),
   project({
     slug: "prestige-spring-heights",
