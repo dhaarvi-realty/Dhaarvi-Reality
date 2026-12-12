@@ -21,6 +21,7 @@
   --gold-rich:  #926B28;
   --gold-light: #D9B375;
   --champagne:  #E8D3A6; /* text and buttons on olive (6.3:1) */
+  --instagram-black: #000000; /* Instagram glyph on light surfaces only (Instagram brand: glyph in black, white or its gradient, never other colours) */
   --whatsapp:   #25D366; /* WhatsApp's own green, for its glyph only (Meta: "You shouldn't modify any colors in our logos") */
 
   /* Tagline */

@@ -7,8 +7,8 @@ import { enquireLink, mainNav } from "@/content/navigation";
 import { settings } from "@/content/settings";
 import { DURATION, EASE_LUXE, STAGGER } from "@/components/motion";
 import { buttonClass } from "@/components/ui/Button";
-import { CloseIcon, PhoneIcon, SearchIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { CloseIcon, InstagramIcon, PhoneIcon, SearchIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { instagram, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { useModal } from "./useModal";
 
@@ -155,6 +155,18 @@ export function MobileMenu({
                 <WhatsAppIcon className="h-4 w-4" />
                 Chat on WhatsApp
               </a>
+              {instagram() && (
+                <a
+                  href={instagram()!.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="instagram"
+                  className="flex items-center gap-3 rounded-sm text-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  <InstagramIcon tone="onDark" />
+                  {instagram()!.handle}
+                </a>
+              )}
             </div>
             <p className="mt-8 text-[10px] uppercase tracking-tagline text-tagline-dark">{TAGLINE}</p>
           </motion.div>

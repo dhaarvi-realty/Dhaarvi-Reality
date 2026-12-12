@@ -27,5 +27,5 @@ export const settings: Settings = {
   phoneSecondary: "+91 91603 04234",
   whatsapp: "919581588858",
   city: "Hyderabad",
-  socials: [],
+  socials: [{ network: "instagram", url: "https://www.instagram.com/dhaarvirealty" }],
 };

@@ -2,7 +2,8 @@ import { areas } from "@/content/areas";
 import { settings } from "@/content/settings";
 import { pageQuote } from "@/content/testimonials";
 import { PullQuote } from "@/components/ui/PullQuote";
-import { secondaryPhone, telHref } from "@/lib/whatsapp";
+import { instagram, secondaryPhone, telHref } from "@/lib/whatsapp";
+import { InstagramIcon } from "@/components/ui/icons";
 
 const STEPS = [
   { title: "Our team contacts you", text: "On WhatsApp or by phone, as you prefer." },
@@ -58,6 +59,17 @@ export function NextSteps() {
                 </a>
               </>
             )}
+          </p>
+        </div>
+      )}
+      {instagram() && (
+        <div className="mt-5 border-t border-espresso/10 pt-5 md:pt-6">
+          <p className={small}>Follow us</p>
+          <p className="mt-2 text-sm leading-relaxed text-espresso">
+            <a href={instagram()!.url} target="_blank" rel="noopener noreferrer" data-track="instagram" className={`inline-flex items-center gap-2 ${callLink}`}>
+              <InstagramIcon tone="onLight" />
+              {instagram()!.handle} on Instagram
+            </a>
           </p>
         </div>
       )}

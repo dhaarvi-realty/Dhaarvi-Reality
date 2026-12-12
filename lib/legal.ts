@@ -17,7 +17,7 @@ export const ANALYTICS_DISCLOSURE = {
   cookies:
     "Google Analytics stores small files called cookies in your browser (named _ga and _ga_ followed by letters) so it can tell a new visit from a returning one. They don't contain your name, phone number or email. We don't use advertising cookies.",
   events:
-    "We also count a few actions: clicks on the WhatsApp and call buttons, searches and property filters, and enquiry forms sent successfully. Each record says only which button, page or filter was used and which project it was about. It never includes your name, phone number, email or message, and search text that looks like a phone number or email address isn't recorded.",
+    "We also count a few actions: clicks on the WhatsApp, call and Instagram links, searches and property filters, and enquiry forms sent successfully. Each record says only which button, page or filter was used and which project it was about. It never includes your name, phone number, email or message, and search text that looks like a phone number or email address isn't recorded.",
   optOut:
     "You can opt out of Google Analytics on every website by installing Google's opt-out add-on for your browser. You can also block or delete cookies in your browser settings, or browse in a private window. The site works the same either way.",
   optOutLink: "Google Analytics opt-out add-on",
