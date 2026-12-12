@@ -14,7 +14,7 @@ const phones = [settings.phone, settings.phoneSecondary].filter((n): n is string
 
 /**
  * Home only: the business. Name, logo, url, telephone (plus a ContactPoint
- * for each call number, main and secondary), the five areas we
+ * for each call number, main and secondary), the areas we
  * cover and the founder (name, title, About link). No address, ratings or reviews; sameAs only once socials are set in
  * content/settings.ts. Typed with schema-dts so only real schema.org
  * properties compile; lib/seo.test.ts parses it as JSON-LD.

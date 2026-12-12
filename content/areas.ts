@@ -46,6 +46,13 @@ export const areas: Area[] = [
     aliases: ["KPHB"],
     image: { src: "/areas/kukatpally.webp", alt: "Residential towers at Malaysian Township, Kukatpally" },
   },
+  {
+    slug: "gachibowli",
+    name: "Gachibowli",
+    city: "Hyderabad",
+    aliases: ["Raidurg", "Rai Durg", "Raidurgam", "Financial District", "Gachibowli"],
+    image: { src: "/areas/gachibowli.webp", alt: "Malkam Cheruvu lake near Raidurg at sunrise, with the city skyline behind" },
+  },
 ];
 
 export const areaBySlug = (slug: string) => areas.find((a) => a.slug === slug);

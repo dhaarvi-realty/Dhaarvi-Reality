@@ -84,6 +84,14 @@ export const PROPERTY_TYPES: { value: string; label: string; enquiryLabel: strin
   { value: "commercial", label: "Commercial", enquiryLabel: "Commercial space", noun: "commercial space", type: "Commercial" },
 ];
 
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** "six" for 6 (up to ten), else the digits: for counts inside sentences. */
+export const countWord = (n: number) => WORDS[n] ?? String(n);
+
+/** "A, B and C". */
+export const listAnd = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
 export function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }
