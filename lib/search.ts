@@ -58,7 +58,7 @@ export function buildIndex(properties: Property[], developers: Developer[], area
     return {
       property: p,
       fields: {
-        name: [field(p.name)],
+        name: [field(p.name), ...(p.aliases ?? []).map(field)],
         developer: dev ? [field(dev.name)] : [],
         area: area ? [field(area.name)] : [],
         locality: [field(p.locality)],

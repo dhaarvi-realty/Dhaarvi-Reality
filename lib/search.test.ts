@@ -47,7 +47,7 @@ describe("searchProperties", () => {
     expect(three).toContain("prestige-spring-heights");
     expect(three).not.toContain("vaishnaoi-southwoods"); // 4, 5 BHK
     expect(slugs("3.5 bhk").sort()).toEqual(["brigade-barcelona", "godrej-epoque"]);
-    expect(slugs("5bhk")).toEqual(["vaishnaoi-southwoods"]);
+    expect(slugs("5bhk").sort()).toEqual(["prestige-vaishnaoi-rainbow-waters", "vaishnaoi-southwoods"]);
     expect(slugs("2 bhk")).toContain("godrej-regal-pavilion"); // 2, 3, 4 BHK (official page)
   });
 

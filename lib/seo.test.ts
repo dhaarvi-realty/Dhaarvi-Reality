@@ -128,9 +128,9 @@ describe("sitemap.xml and robots.txt", () => {
     expect(urls.some((u) => u.includes("/tokens"))).toBe(false);
   });
 
-  it("21 URLs on the apex, every lastmod 2026-12-12 or later", () => {
+  it("23 URLs on the apex, every lastmod 2026-12-12 or later", () => {
     expect(CONTENT_UPDATED).toBe("2026-12-12");
-    expect(entries).toHaveLength(21);
+    expect(entries).toHaveLength(23);
     for (const e of entries) expect(new Date(e.lastModified!).getTime()).toBeGreaterThanOrEqual(Date.parse("2026-12-12"));
   });
 
@@ -188,7 +188,7 @@ describe("titles and descriptions", () => {
     const d = PAGES.home.description;
     expect(d.length).toBeGreaterThanOrEqual(120);
     expect(d.length).toBeLessThanOrEqual(160);
-    expect(d).toMatch(/^Dhaarvi Realty, authorised sales partner: \d+ apartment projects and \d+ with villas across 5 Hyderabad areas, plus plots and commercial spaces/);
+    expect(d).toMatch(/^Dhaarvi Realty, authorised sales partner: \d+ apartment projects and \d+ with villas across 6 Hyderabad areas, plus plots and commercial spaces/);
   });
 
   it.each(properties.map((p) => [p.slug, p] as const))("%s: title format and facts from content", (_, p) => {
@@ -238,7 +238,7 @@ describe("JSON-LD", () => {
     if (!settings.socials.length) expect(agent).not.toHaveProperty(S("sameAs"));
     const served = (agent[S("areaServed")] as { [k: string]: { "@value": string }[] }[]).map((a) => a[S("name")][0]["@value"]);
     expect(served).toEqual(areas.map((a) => `${a.name}, ${a.city}`));
-    expect(served).toHaveLength(5);
+    expect(served).toHaveLength(6);
   });
 
   it("Home names the founder: name, title and the About page only", async () => {

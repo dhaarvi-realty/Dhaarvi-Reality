@@ -1,9 +1,14 @@
 import type { Stat, TeamMember } from "@/lib/types";
 import { atmosphere } from "./credits";
 import { properties } from "./properties";
+import { areas } from "./areas";
+import { countWord, listAnd } from "@/lib/format";
+
+/** The areas as named in running text, from content/areas.ts: "Mamidipally – RGIA Road" reads "Mamidipally". */
+const areaNames = listAnd(areas.map((a) => a.name.split(" – ")[0]));
 
 // Homepage and About copy. Facts only from what the client has confirmed:
-// Hyderabad, the five developers and the five areas, plus `clientFacts`
+// Hyderabad, the developers and the areas (from the data), plus `clientFacts`
 // below. Anything not yet supplied (founder, quotes) is left empty and its
 // block hides itself.
 //
@@ -28,6 +33,9 @@ export const heroFocus: Record<string, { portrait?: string; landscape?: string }
   "vaishnaoi-southwoods": { portrait: "45% 50%", landscape: "50% 50%" },
   "godrej-brooklyn-avenue": { portrait: "57% 50%", landscape: "55% 40%" },
   "sonthalia-ecorise-by-sreenivasa": { portrait: "50% 50%", landscape: "60% 50%" },
+  // Towers sit right of centre in both official covers.
+  "prestige-clairemont": { portrait: "70% 50%", landscape: "60% 40%" },
+  "prestige-vaishnaoi-rainbow-waters": { portrait: "60% 50%", landscape: "60% 40%" },
 };
 
 
@@ -62,11 +70,12 @@ export const showFounderOnHome = true;
 /**
  * Founder story, approved by the client on 10 Dec 2026 together with portrait
  * (b). Facts are the client's own: 5+ years, 80+ client deals, the five
- * developers, the five areas. Change the wording only with the client.
+ * developers. Change the wording only with the client. The area list is built
+ * from content/areas.ts (agreed 12 Dec 2026), so a new area appears by itself.
  */
 const founderStory = (shortName: string) => [
   `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
-  `His work centres on the neighbourhoods where Hyderabad is growing fastest: Kokapet, Kollur, Rajendra Nagar, Mamidipally and Kukatpally. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with our team beside them at every step.`,
+  `His work centres on the neighbourhoods where Hyderabad is growing fastest: ${areaNames}. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with our team beside them at every step.`,
   `For ${shortName}, every deal rests on the same thing: honest advice, so that clients come back and refer their families and friends.`,
 ];
 
@@ -107,7 +116,7 @@ export const whyDhaarvi: { quote?: { text: string; attribution: string }; reason
   reasons: [
     { title: "Curated selection", text: "Projects from the developers we work with, matched to your brief rather than every listing in the city." },
     { title: "Personal guidance", text: "One team to talk to, by phone or WhatsApp, from the first call onwards." },
-    { title: "Location insight", text: "We focus on five Hyderabad areas, so we can talk you through each one." },
+    { title: "Location insight", text: `We focus on ${countWord(areas.length)} Hyderabad areas, so we can talk you through each one.` },
     { title: "Transparency", text: "RERA numbers shown where a project has them, and straight answers on price and possession." },
     { title: "End-to-end support", text: "Help with site visits, booking and the developer’s paperwork through to handover." },
   ],

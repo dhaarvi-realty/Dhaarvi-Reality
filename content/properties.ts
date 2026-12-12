@@ -96,6 +96,71 @@ const listed: Property[] = [
     order: 3,
     overview: "2, 3 and 4 BHK apartments by Prestige Group in Velimela, near ORR Exit 2, from 1,169 to 3,013 sq.ft. Under construction, with possession in 2031.",
   }),
+  // Official sources only (docs/CONTENT.md):
+  //   [P] https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-clairemont
+  //   [R] TS RERA registration certificate (Form C), linked from [P]:
+  //       https://d1t2fddy6amcvs.cloudfront.net/reraregistration/53e55021-d125-4832-befb-af5188e9750d.pdf
+  // Left out: price (site shows "Price on request"); status ([P] says both
+  // "Ready to move in" and "under construction, nearing possession").
+  // Official map pin [P]: 17.405845, 78.305176. Not set as `location` yet, so
+  // the page keeps the "Search on Google Maps" link like every other project.
+  project({
+    slug: "prestige-clairemont",
+    name: "Prestige Clairemont", // [P], [R]
+    // Prestige also spells it "Clairmont"; "Clear mount" is how the client wrote it.
+    aliases: ["Prestige Clairmont", "Clairmont", "Clear mount"],
+    type: "Apartment", // [P]
+    developer: "prestige-group",
+    area: "kokapet",
+    locality: "Neopolis", // [P] "in Neopolis, Kokapet"; [R] "koKapet, Gandipet"
+    configuration: "3, 4 BHK", // [P]
+    bhk: [3, 4], // [P]
+    areaSqft: { min: 1989, max: 4060 }, // [P] plans: Type A 1,989 to Type N 4,060 sq.ft
+    // [R] registration valid to 26/11/2027, the completion date declared to TS RERA.
+    possession: "2027",
+    rera: [{ number: "P02400005677" }], // [P], [R]
+    images: [
+      render("prestige-clairemont/1.webp", "Prestige Clairemont's four towers seen from the road"),
+      render("prestige-clairemont/2.webp", "Two of Prestige Clairemont's towers against the sky"),
+      render("prestige-clairemont/3.webp", "Street-level entrance below the towers at Prestige Clairemont"),
+      render("prestige-clairemont/4.webp", "Living and dining room in a Prestige Clairemont apartment"),
+      render("prestige-clairemont/5.webp", "Bedroom in a Prestige Clairemont apartment"),
+    ],
+    order: 4,
+    // [P]: 7.56 acres, 928 units, four high-rise towers, 3 and 4 BHK in Neopolis, Kokapet.
+    overview:
+      "3 and 4 BHK apartments by Prestige Group in Neopolis, Kokapet, from 1,989 to 4,060 sq.ft, in four high-rise towers on 7.56 acres (928 homes). Possession in 2027.",
+  }),
+  // Official sources only (docs/CONTENT.md):
+  //   [P] https://www.prestigeconstructions.com/residential-projects/hyderabad/prestige-vaishnaoi-rainbow-waters
+  // Left out: price ("Price on request"); possession (not on [P]; the TS RERA
+  // record needs a captcha, so it waits for a manual download).
+  // Official map pin [P]: 17.419572, 78.385168. Not set as `location` yet (see Clairemont).
+  project({
+    slug: "prestige-vaishnaoi-rainbow-waters",
+    name: "Prestige Vaishnaoi Rainbow Waters", // [P]
+    aliases: ["Prestige Rainbow Waters", "Rainbow Waters"],
+    type: "Apartment", // [P]
+    developer: "prestige-group",
+    area: "gachibowli",
+    locality: "Raidurgam", // [P] "Chitrapuri Hills Road, near KIMS Hospital, At Raidurg, Gachibowli"
+    configuration: "4, 5 BHK", // [P]
+    bhk: [4, 5], // [P]
+    areaSqft: { min: 4955, max: 8001 }, // [P] plans: Unit 1 4,955 to Unit 6 (5 BHK) 8,001 sq.ft
+    status: "Under construction", // [P] badge
+    rera: [{ number: "P02400006240" }], // [P] "Reg No: P02400006240 (Telangana)"
+    images: [
+      render("prestige-vaishnaoi-rainbow-waters/1.webp", "Prestige Vaishnaoi Rainbow Waters tower in daylight"),
+      render("prestige-vaishnaoi-rainbow-waters/2.webp", "Aerial view of Prestige Vaishnaoi Rainbow Waters beside Malkam Cheruvu"),
+      render("prestige-vaishnaoi-rainbow-waters/3.webp", "Prestige Vaishnaoi Rainbow Waters tower at dusk"),
+      render("prestige-vaishnaoi-rainbow-waters/4.webp", "Terrace lounge at Prestige Vaishnaoi Rainbow Waters"),
+      render("prestige-vaishnaoi-rainbow-waters/5.webp", "Courtyard café at Prestige Vaishnaoi Rainbow Waters"),
+    ],
+    order: 5,
+    // [P]: joint project with Vaishnaoi Group; 2.42 acres; around 150 homes; next to Malkam Cheruvu; 4 BHK and sky villas, 5 BHK too.
+    overview:
+      "4 and 5 BHK apartments and sky villas by Prestige Group with Vaishnaoi Group in Raidurgam, Gachibowli, from 4,955 to 8,001 sq.ft. A low-density community of around 150 homes on 2.42 acres beside Malkam Cheruvu. Under construction.",
+  }),
   project({
     slug: "godrej-regal-pavilion",
     name: "Godrej Regal Pavilion",
@@ -110,7 +175,7 @@ const listed: Property[] = [
     possession: "July 2030",
     status: "Under construction",
     rera: [{ number: "P02400009910" }],
-    order: 4,
+    order: 6,
     overview: "2, 3 and 4 BHK apartments by Godrej Properties in Gaganpahad, Rajendra Nagar. Under construction, with possession in July 2030.",
   }),
   project({
@@ -134,7 +199,7 @@ const listed: Property[] = [
       representational("godrej-epoque/3.webp", "Arrival driveway at the tower entrance, lit at dusk"),
       representational("godrej-epoque/4.webp", "Children's play area with the towers behind"),
     ],
-    order: 5,
+    order: 7,
     overview: "3, 3.5 and 4 BHK apartments by Godrej Properties in Neopolis, Kokapet. A new launch.",
   }),
   project({
@@ -157,7 +222,7 @@ const listed: Property[] = [
       render("godrej-brooklyn-avenue/4.webp", "Landscaped podium with a skating path and play area"),
       render("godrej-brooklyn-avenue/5.webp", "Home theatre room with tiered lounge seating"),
     ],
-    order: 6,
+    order: 8,
     overview: "3 and 4 BHK apartments by Godrej Properties in KPHB Phase 4, Kukatpally. A new launch, with possession in 2031.",
   }),
   project({
@@ -178,7 +243,7 @@ const listed: Property[] = [
       render("sonthalia-ecorise-by-sreenivasa/2.webp", "Clubhouse at Sonthalia Ecorise"),
       render("sonthalia-ecorise-by-sreenivasa/3.webp", "Shared workspace from above, Sonthalia Ecorise"),
     ],
-    order: 7,
+    order: 9,
     overview: "3 and 4 BHK apartments by Sreenivasa Constructions in Gaganpahad, Rajendra Nagar, from 2,250 to 4,695 sq.ft. A new launch, with possession in 2031.",
   }),
   project({
@@ -201,7 +266,7 @@ const listed: Property[] = [
       render("brigade-barcelona/4.webp", "Deep planted balcony at Brigade Barcelona"),
       render("brigade-barcelona/5.webp", "Brick and stone façade under a banyan tree at Brigade Barcelona"),
     ],
-    order: 8,
+    order: 10,
     overview: "3, 3.5 and 4 BHK apartments by Brigade Group in Neopolis, Kokapet. A new launch, with possession in 2031.",
   }),
   project({
@@ -221,7 +286,7 @@ const listed: Property[] = [
       render("vaishnaoi-southwoods/2.webp", "Clubhouse at dusk, Vaishnaoi Southwoods"),
       render("vaishnaoi-southwoods/3.webp", "Central park between villa streets at Vaishnaoi Southwoods"),
     ],
-    order: 9,
+    order: 11,
     overview: "4 and 5 BHK villas by Vaishnaoi Group on the Shamshabad–Mamidipally Road. Under construction.",
   }),
   project({
@@ -244,7 +309,7 @@ const listed: Property[] = [
       render("vaishnaoi-garuda/4.webp", "Community plaza at Vaishnaoi Garuda"),
       render("vaishnaoi-garuda/5.webp", "Clubhouse frontage on the road, Vaishnaoi Garuda"),
     ],
-    order: 10,
+    order: 12,
     overview: "2 and 3 BHK apartments by Vaishnaoi Group in Mamidipally, from 1,303 to 2,113 sq.ft. Under construction, with possession in 2030.",
   }),
 ];
