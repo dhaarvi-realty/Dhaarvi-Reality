@@ -83,7 +83,7 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
               </ul>
             </div>
           </div>
-          <div className="p-7 md:p-12 lg:col-span-7 lg:min-h-[640px] lg:p-16">
+          <div className="p-5 sm:p-7 md:p-12 lg:col-span-7 lg:min-h-[640px] lg:p-16">
             <EnquiryForm />
           </div>
         </FadeUp>

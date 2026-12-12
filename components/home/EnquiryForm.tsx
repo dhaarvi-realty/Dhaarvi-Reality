@@ -29,8 +29,6 @@ import { WhatsAppMark } from "@/components/ui/icons";
 import { TURNSTILE_SITE_KEY, Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { PropertyFromUrl } from "./PropertyFromUrl";
 
-/** How long to wait for an invisible Turnstile check before giving up. */
-const TOKEN_TIMEOUT_MS = 15000;
 
 function ErrorText({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
@@ -131,11 +129,18 @@ export function EnquiryForm({
   const form = useRef<HTMLFormElement>(null);
   const turnstile = useRef<TurnstileHandle>(null);
   const token = useRef<string | null>(null);
-  const tokenTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Send stays disabled ("Verifying…") until Turnstile hands over a token.
+  const [verified, setVerified] = useState(!TURNSTILE_SITE_KEY);
+  // A widget problem before the visitor has touched the form waits until they
+  // do: the message then appears with their own input (no unexpected layout shift).
+  const [widgetProblem, setWidgetProblem] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const touch = () => {
+    if (!touched) setTouched(true);
+  };
 
   const [errors, setErrors] = useState<FieldErrors>({});
   const [result, setResult] = useState<EnquiryState>({ status: "idle" });
-  const [waiting, setWaiting] = useState(false);
   const [sending, startSending] = useTransition();
   const [about, setAbout] = useState<EnquiryProperty>();
   const [interest, setInterest] = useState(presetInterest);
@@ -165,7 +170,8 @@ export function EnquiryForm({
     url.searchParams.delete("property");
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
   }
-  const busy = sending || waiting;
+  const busy = sending;
+  const verifying = !verified && !sending;
 
   const err = (f: EnquiryField) => `${id}-${f}-error`;
   const whatsapp = whatsappHref(
@@ -175,12 +181,6 @@ export function EnquiryForm({
   function focusFirst(found: FieldErrors) {
     const first = FIELD_ORDER.find((f) => found[f]);
     if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-  }
-
-  function stopWaiting() {
-    if (tokenTimer.current) clearTimeout(tokenTimer.current);
-    tokenTimer.current = null;
-    setWaiting(false);
   }
 
   function submit(el: HTMLFormElement) {
@@ -194,6 +194,7 @@ export function EnquiryForm({
       }
       // Each Turnstile token works once: get a fresh one for the next try.
       token.current = null;
+      if (TURNSTILE_SITE_KEY) setVerified(false);
       turnstile.current?.reset();
       if (next.status === "invalid") {
         setErrors(next.errors);
@@ -217,18 +218,12 @@ export function EnquiryForm({
       focusFirst(found);
       return;
     }
-    setResult({ status: "idle" });
-    // The invisible check usually finishes while the visitor types. If not,
-    // wait for the token and submit as soon as it arrives.
+    // Send is disabled until the token arrives; this catches Enter in a field.
     if (TURNSTILE_SITE_KEY && !token.current) {
-      if (waiting) return;
-      setWaiting(true);
-      tokenTimer.current = setTimeout(() => {
-        stopWaiting();
-        setResult({ status: "unverified" });
-      }, TOKEN_TIMEOUT_MS);
+      setResult({ status: "unverified" });
       return;
     }
+    setResult({ status: "idle" });
     submit(el);
   }
 
@@ -258,8 +253,8 @@ export function EnquiryForm({
   }
 
   const failure =
-    result.status === "unverified"
-      ? "Couldn't verify, please try again."
+    result.status === "unverified" || (widgetProblem && touched)
+      ? "Please tick the verification box above."
       : result.status === "error"
         ? "We couldn't send your enquiry just now. Please try again, or message us on WhatsApp."
         : null;
@@ -277,6 +272,8 @@ export function EnquiryForm({
       ref={form}
       noValidate
       onSubmit={onSubmit}
+      onPointerDownCapture={touch}
+      onKeyDownCapture={touch}
       onFocusCapture={() => void loadValidator()}
       aria-label="Enquiry"
       data-enquiry-form
@@ -452,32 +449,32 @@ export function EnquiryForm({
       )}
 
       <div className="md:col-span-2">
-        {/* Above Send; takes no space unless Cloudflare needs the visitor to click. */}
+        {/* Above Send, always visible: Cloudflare may ask some visitors to tick it. */}
         <Turnstile
           ref={turnstile}
           className="mb-5"
           onToken={(t) => {
             token.current = t;
-            if (tokenTimer.current) {
-              stopWaiting();
-              if (form.current) submit(form.current);
-            }
+            setVerified(true);
+            setWidgetProblem(false);
+            setResult((r) => (r.status === "unverified" ? { status: "idle" } : r));
           }}
-          onExpire={() => {
+          onProblem={() => {
+            // Already reset by the widget for a fresh attempt.
             token.current = null;
-          }}
-          onError={() => {
-            token.current = null;
-            if (tokenTimer.current) {
-              stopWaiting();
-              setResult({ status: "unverified" });
-            }
+            setVerified(false);
+            setWidgetProblem(true);
           }}
         />
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <p className="max-w-[40ch] text-xs leading-relaxed text-taupe">We use your details only to reply to this enquiry.</p>
-          <button type="submit" aria-disabled={busy || undefined} className={buttonClass("primary", `w-full sm:w-auto ${busy ? "cursor-wait opacity-80" : ""}`)}>
-            {busy ? "Sending…" : "Send enquiry"}
+          <button
+            type="submit"
+            disabled={verifying}
+            aria-disabled={busy || undefined}
+            className={buttonClass("primary", `w-full sm:w-auto ${busy || verifying ? "cursor-wait opacity-80" : ""}`)}
+          >
+            {busy ? "Sending…" : verifying ? "Verifying…" : "Send enquiry"}
           </button>
         </div>
       </div>
