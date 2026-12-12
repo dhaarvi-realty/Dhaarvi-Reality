@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PAGES, pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { settings } from "@/content/settings";
-import { LEGAL_UPDATED } from "@/lib/legal";
+import { ANALYTICS_DISCLOSURE as GA, GA_OPT_OUT_URL, PRIVACY_UPDATED } from "@/lib/legal";
 
 export const metadata: Metadata = pageMetadata(PAGES.privacy);
 
@@ -11,7 +11,10 @@ export const metadata: Metadata = pageMetadata(PAGES.privacy);
 // when enabled, Vercel hosting, WhatsApp/phone links) with the basics of
 // India's Digital Personal Data Protection Act, 2023. It is not legal advice:
 // the client (ideally with their adviser) must confirm it, especially the
-// sharing-with-developers and retention sections, and update LEGAL_UPDATED.
+// sharing-with-developers and retention sections, and update PRIVACY_UPDATED.
+
+const link =
+  "rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors duration-500 hover:text-clay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay";
 
 export default function PrivacyPage() {
   const phone = settings.phone;
@@ -20,7 +23,7 @@ export default function PrivacyPage() {
       crumb={{ name: "Privacy policy", href: "/privacy" }}
       eyebrow="Legal"
       title={["Privacy", "policy."]}
-      updated={LEGAL_UPDATED}
+      updated={PRIVACY_UPDATED}
       sections={[
         {
           heading: "Who we are",
@@ -34,7 +37,7 @@ export default function PrivacyPage() {
           body: [
             "When you send the enquiry form we receive your name, phone number, your email address if you add one, the property type and area you're interested in, the project you're asking about (if any) and your message.",
             "If you message or call us, we receive your phone number and whatever you choose to tell us.",
-            "If analytics is switched on (see below), we receive general usage information such as pages visited, device type and approximate location. It does not include your name, phone number or email.",
+            "Through Google Analytics (see Cookies and analytics below), we receive general usage information such as pages visited, device type and approximate location. It does not include your name, phone number or email.",
           ],
         },
         {
@@ -54,15 +57,24 @@ export default function PrivacyPage() {
           heading: "Who we share it with",
           body: [
             "If you ask about a particular project, we may share your name and phone number with that project's developer to register your interest or arrange a visit. We'll tell you before we do.",
-            "We also use a few service providers to run the website: Vercel hosts the site; Resend delivers enquiry form emails to our inbox; Cloudflare Turnstile checks that a form was sent by a person and not a bot; Google Analytics 4 measures site usage when it's switched on. They process data on our behalf and may store it outside India.",
+            "We also use a few service providers to run the website: Vercel hosts the site; Resend delivers enquiry form emails to our inbox; Cloudflare Turnstile checks that a form was sent by a person and not a bot; Google Analytics 4 measures how the site is used. They process data on our behalf and may store it outside India.",
             "We may disclose details if the law requires it.",
           ],
         },
         {
           heading: "Cookies and analytics",
           body: [
-            "The site doesn't use advertising cookies. Cloudflare Turnstile may set a cookie or read browser signals to tell people from bots when you use the form.",
-            "When Google Analytics 4 is switched on it sets cookies to count visits and see which pages are useful. We also record clicks on the WhatsApp and call buttons and successful form submissions, without any personal details. You can block these cookies in your browser settings and the site will still work.",
+            GA.what,
+            GA.cookies,
+            GA.events,
+            "Cloudflare Turnstile may set a cookie or read browser signals to tell people from bots when you use the form.",
+            <>
+              {GA.optOut}{" "}
+              <a href={GA_OPT_OUT_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                {GA.optOutLink}
+              </a>
+              .
+            </>,
           ],
         },
         {

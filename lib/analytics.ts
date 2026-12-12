@@ -22,11 +22,40 @@ export function filtersParam(filters: Record<string, string | undefined>): strin
 }
 
 /**
- * Sends a GA4 event (client only). No-op until NEXT_PUBLIC_GA_ID is set.
- * Never pass personal details (name, phone, email) as parameters.
+ * The only parameters each event may carry: page areas, project names, slugs
+ * and option values. Nothing a visitor types into the enquiry form (name,
+ * phone, email, message) is ever a parameter; lib/analytics.test.ts checks it.
  */
-export function track(event: AnalyticsEvent, params: Record<string, string | undefined> = {}) {
+export const EVENT_PARAMS = {
+  generate_lead: ["form_location", "property_name"],
+  whatsapp_click: ["placement", "property_name"],
+  call_click: ["placement", "property_name"],
+  search_submit: ["q", "filters", "placement"],
+  search_suggestion_click: ["kind", "slug"],
+  filter_change: ["filter", "value"],
+} as const satisfies Record<AnalyticsEvent, readonly string[]>;
+
+export type EventParams<E extends AnalyticsEvent> = Partial<Record<(typeof EVENT_PARAMS)[E][number], string>>;
+
+/** True for text that could identify someone: an email address or a phone-like run of 7+ digits. */
+export const looksPersonal = (v: string) => /@/.test(v) || /\d[\d\s().+-]{5,}\d/.test(v);
+
+/**
+ * The parameters actually sent: allowed keys only, empty values dropped,
+ * anything that looks like an email or phone number dropped, capped at 100
+ * characters (GA4's limit).
+ */
+export function eventParams<E extends AnalyticsEvent>(event: E, params: EventParams<E> = {}): Record<string, string> {
+  const allowed: readonly string[] = EVENT_PARAMS[event];
+  return Object.fromEntries(
+    Object.entries(params as Record<string, string | undefined>)
+      .filter((e): e is [string, string] => allowed.includes(e[0]) && typeof e[1] === "string" && e[1].trim() !== "" && !looksPersonal(e[1]))
+      .map(([k, v]) => [k, v.slice(0, 100)]),
+  );
+}
+
+/** Sends a GA4 event (client only). No-op until NEXT_PUBLIC_GA_ID is set. */
+export function track<E extends AnalyticsEvent>(event: E, params: EventParams<E> = {}) {
   if (!GA_ID || typeof window === "undefined") return;
-  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v));
-  sendGAEvent("event", event, clean);
+  sendGAEvent("event", event, eventParams(event, params));
 }
